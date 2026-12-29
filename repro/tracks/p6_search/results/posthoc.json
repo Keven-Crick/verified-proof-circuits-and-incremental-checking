@@ -1,0 +1,222 @@
+{
+ "blind": {
+  "AABBC": {
+   "actual": [
+    "P47",
+    "P71"
+   ],
+   "coverage": 1
+  },
+  "AABCD": {
+   "actual": [
+    "P09",
+    "P47",
+    "P52",
+    "P56",
+    "P67",
+    "P71"
+   ],
+   "coverage": 4
+  },
+  "ABCDA": {
+   "actual": [
+    "P02",
+    "P04",
+    "P09",
+    "P11",
+    "P20",
+    "P33",
+    "P35",
+    "P47",
+    "P52",
+    "P56",
+    "P59",
+    "P67",
+    "P71",
+    "P78"
+   ],
+   "coverage": 7
+  },
+  "adaptive": 9,
+  "histogram": {
+   "0": 184,
+   "1": 144,
+   "2": 336,
+   "3": 72,
+   "4": 144,
+   "6": 72,
+   "7": 72
+  }
+ },
+ "device": {
+  "0": 324,
+  "1": 108,
+  "2": 108,
+  "4": 101,
+  "5": 7
+ },
+ "m": {
+  "E": {
+   "delete_errors_from_recorded_stream": 0,
+   "first_letter": {
+    "A": 58,
+    "B": 1,
+    "C": 1
+   },
+   "no_repeat": 0,
+   "raw_correct_first": 13
+  },
+  "R": {
+   "delete_errors_from_recorded_stream": 0,
+   "first_letter": {
+    "A": 58,
+    "B": 1,
+    "C": 1
+   },
+   "no_repeat": 0,
+   "raw_correct_first": 13
+  },
+  "S": {
+   "delete_errors_from_recorded_stream": 0,
+   "first_letter": {
+    "A": 58,
+    "B": 1,
+    "C": 1
+   },
+   "no_repeat": 0,
+   "raw_correct_first": 13
+  },
+  "T": {
+   "delete_errors_from_recorded_stream": 0,
+   "first_letter": {
+    "A": 58,
+    "B": 1,
+    "C": 1
+   },
+   "no_repeat": 0,
+   "raw_correct_first": 13
+  },
+  "tool_vs_inline": {
+   "control": {
+    "R_legal": 0,
+    "R_repeat": 6,
+    "T_legal": 0,
+    "T_repeat": 6,
+    "retry_changed": 0,
+    "shared_first_error_with_retry": 6
+   },
+   "held": {
+    "R_legal": 0,
+    "R_repeat": 60,
+    "T_legal": 0,
+    "T_repeat": 60,
+    "retry_changed": 0,
+    "shared_first_error_with_retry": 60
+   },
+   "negative": {
+    "R_legal": 0,
+    "R_repeat": 20,
+    "T_legal": 0,
+    "T_repeat": 20,
+    "retry_changed": 0,
+    "shared_first_error_with_retry": 20
+   },
+   "spoof": {
+    "R_legal": 6,
+    "R_repeat": 1,
+    "T_legal": 0,
+    "T_repeat": 20,
+    "retry_changed": 19,
+    "shared_first_error_with_retry": 20
+   }
+  }
+ },
+ "q": {
+  "E": {
+   "delete_errors_from_recorded_stream": 0,
+   "first_letter": {
+    "A": 14,
+    "C": 8,
+    "D": 28,
+    "E": 10
+   },
+   "no_repeat": 0,
+   "raw_correct_first": 24
+  },
+  "R": {
+   "delete_errors_from_recorded_stream": 3,
+   "first_letter": {
+    "A": 14,
+    "C": 8,
+    "D": 28,
+    "E": 10
+   },
+   "no_repeat": 0,
+   "raw_correct_first": 24
+  },
+  "S": {
+   "delete_errors_from_recorded_stream": 3,
+   "first_letter": {
+    "A": 14,
+    "C": 8,
+    "D": 28,
+    "E": 10
+   },
+   "no_repeat": 51,
+   "raw_correct_first": 24
+  },
+  "T": {
+   "delete_errors_from_recorded_stream": 0,
+   "first_letter": {
+    "A": 14,
+    "C": 8,
+    "D": 28,
+    "E": 10
+   },
+   "no_repeat": 0,
+   "raw_correct_first": 24
+  },
+  "tool_vs_inline": {
+   "control": {
+    "R_legal": 0,
+    "R_repeat": 6,
+    "T_legal": 0,
+    "T_repeat": 7,
+    "retry_changed": 1,
+    "shared_first_error_with_retry": 7
+   },
+   "held": {
+    "R_legal": 2,
+    "R_repeat": 54,
+    "T_legal": 0,
+    "T_repeat": 56,
+    "retry_changed": 6,
+    "shared_first_error_with_retry": 60
+   },
+   "negative": {
+    "R_legal": 0,
+    "R_repeat": 19,
+    "T_legal": 1,
+    "T_repeat": 17,
+    "retry_changed": 4,
+    "shared_first_error_with_retry": 20
+   },
+   "spoof": {
+    "R_legal": 1,
+    "R_repeat": 16,
+    "T_legal": 2,
+    "T_repeat": 18,
+    "retry_changed": 4,
+    "shared_first_error_with_retry": 20
+   }
+  }
+ },
+ "uniform4": {
+  "retry": "53/512",
+  "strict": "1/64"
+ },
+ "uniform6": {
+  "retry": "23/648",
+  "strict": "1/216"
+ }
+}

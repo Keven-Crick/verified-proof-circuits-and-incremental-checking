@@ -1,0 +1,27 @@
+{
+  "title": "Verified Proof Circuits and Incremental Checking in Language-Model Inference",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Version 1.0.0. Formalization, Rediscovery + Extension, and Independent Verification package separating untrusted proof-step proposal generation from deterministic machine-checked acceptance authority across six isolated pure-Init Lean 4.37.0 packages (p1_wire, p3_direct, p4_transactions, p6_search, pr3_batch, pr5_service; packages = [], zero Mathlib, sorry, axiom, native_decide, or unsafe) and two target models: Qwen/Qwen4-35B-A3B (Q) and meta-models/Muse-Glimmer-1.5-30B (M) (Apache-2.0; zero pretrained weights bundled, zero GitHub Actions workflows). Clean-slate leanchecker --fresh runs on x86_64 and aarch64 yield bit-identical sorted axiom inventories (standard axioms propext, Classical.choice, Quot.sound only) over 42,197 public declarations and 393 Dual-ISA negative controls. Under explicit four-bucket anti-inflation accounting, 42,197 decomposes with zero remainder into 39,226 (92.96%) generated concrete-instance rechecks, 2,633 (6.24%) non-theorem definitions/recursors, and 338 (0.80%) raw handwritten theorems reducing (minus 65 cross-root copies and 42 shared-library theorems) to 231 unique handwritten paper-native theorems (139 core, 92 bridge/service/admission; 31 proved by rfl); the 393 controls comprise 122 source mutations, 88 ill-typed derivations, and 183 batched concrete decide false-claim refutations. Separate non-Dual-ISA appendix_sparse (30 theorems, 95 single-host controls, 43,408-byte SWSP file / 43,536-byte bank) is strictly excluded from 42,197 and 393. Track 1 (p1_wire, PW.wireSound) verifies a 124-byte row wire format for bounded dependent type theory and RUP-with-deletion (10,464 accept / 96,672 reject / 7,584 inconclusive). Track 2A (p3_direct, Direct.exactKernel/refSound/antiSpoof) evaluates a 512-byte BF16 gate table (32 opcodes, 6 Boolean functions) over simply-typed/indexed-tag Direct.D and RUP-with-deletion requests in an added width-2048 Q layer (118,283 CPU frames, 121 GB10 frames, byte-identical across 496,640 clean logits; 1.70034 proof IDs vs 92.4203 private positions per valid RUP hint; no p1_wire -> p3_direct refinement). Track 2B (pr5_service, Unified.service/endToEnd) verifies a standalone 845-byte dual-plane BF16/NVFP4 CPU service with a shifted 1..256 stack (15,748 slots / 65,536 state bytes; 110,003 records, 0 diffs; never executed in a pretrained checkpoint). Track 3A (p4_transactions, ProofWeight.bisimulation/certified, Live.online) runs live incremental common-divisor shear sessions with host proof-state rollback only (2,690 attempts, 50 .pw-cert ports; 0.20-0.46 ms GPU admission across 1,650 requests, 8.84-10.21 ms 6-permutation 50-pack install/uninstall readback check); on model-free matched per-attempt checker replay wall time and energy at length 1,000, visits drop from 526,000 to 1,050 (500.95x) with paired-median ratios 17.84x (Q, marginal 17.53x) and 19.84x (M, marginal 19.44x), while emulated scalar RV32IM (~7 us) still beats single-lane GPU checking by >50x bulk and >2,200x sync. Track 3B (p6_search, Backwards.closed/noFalse) falsifies primary autonomous 5-proposal solving: 0/60 clean solves on both models (final Q [0,3,0,0], M [0,0,0,0]; 0/120 checked false certificates per model), while post-hoc blind ABCDA closes 14/60 including the three Q-R goal IDs. Separate closed-grammar K8 control (pr3_batch) closes 5/5 provable and 0/3 refuted per model at 2.12x/2.07x wall gain (prefill ceilings 2.75x/2.73x, missing 5x target) and does not rescue p6_search. Ships Tier-1 Git repro/ (<3 MB; 30/30 in-memory damaged-copy refusals) plus 7 SHA-256-pinned Tier-2 companion .tar.xz release assets (10.34 MB / 9.86 MiB). Original Discovery and global priority are not claimed; credits QLean, Leanify/1, TinyLRAT, Valeev, Beveridge, Huang, Gavier et al., and December 2026 comparators.",
+  "creators": [
+    {
+      "name": "Crick, Keven",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0005-1705-5205"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "proof checking",
+    "LRAT",
+    "weight-space programming",
+    "incremental proof checking",
+    "Qwen4-35B-A3B",
+    "Muse-Glimmer-1.5-30B",
+    "bfloat16",
+    "NVFP4"
+  ],
+  "license": "apache-2.0",
+  "version": "1.0.0"
+}

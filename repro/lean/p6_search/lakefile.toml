@@ -1,0 +1,19 @@
+name = "p6_search"
+version = "1.0.0"
+defaultTargets = ["Sound", "Emitted"]
+moreLeanArgs = ["-DElab.async=false", "-Dlinter.defProp=false"]
+
+[[lean_lib]]
+name = "Sound"
+
+[[lean_lib]]
+name = "Primitives"
+
+[[lean_lib]]
+name = "Library"
+
+[[lean_lib]]
+name = "Oracle"
+
+[[lean_lib]]
+name = "Emitted"

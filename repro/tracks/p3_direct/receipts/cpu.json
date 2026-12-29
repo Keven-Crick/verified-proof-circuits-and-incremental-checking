@@ -1,0 +1,16 @@
+{
+ "seconds": 11.009384748991579,
+ "rssKiB": 12544,
+ "user": 3.5852019999999998,
+ "system": 0.053929,
+ "package_uj": [
+  "Permission denied",
+  "Permission denied"
+ ],
+ "command": [
+  "./cpu",
+  "cases.wire",
+  "receipts/answers"
+ ],
+ "rc": 0
+}

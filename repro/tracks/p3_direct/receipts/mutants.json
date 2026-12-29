@@ -1,0 +1,354 @@
+[
+ {
+  "module": "DTT",
+  "line": 45,
+  "old": "same i j) yes",
+  "new": "same i i) yes",
+  "target": "tyS",
+  "error": "Bad0.lean:72:64: error: unsolved goals"
+ },
+ {
+  "module": "DTT",
+  "line": 46,
+  "old": "eqT a c) (eqT b d",
+  "new": "eqT a a) (eqT b d",
+  "target": "tyS",
+  "error": "Bad1.lean:72:64: error: unsolved goals"
+ },
+ {
+  "module": "DTT",
+  "line": 46,
+  "old": "eqT a c) (eqT b d",
+  "new": "eqT a c) (eqT b b",
+  "target": "tyS",
+  "error": "Bad2.lean:72:64: error: unsolved goals"
+ },
+ {
+  "module": "DTT",
+  "line": 48,
+  "old": "same i k) (same j l",
+  "new": "same i i) (same j l",
+  "target": "tyS",
+  "error": "Bad3.lean:72:64: error: unsolved goals"
+ },
+ {
+  "module": "DTT",
+  "line": 48,
+  "old": "same i k) (same j l",
+  "new": "same i k) (same j j",
+  "target": "tyS",
+  "error": "Bad4.lean:72:64: error: unsolved goals"
+ },
+ {
+  "module": "DTT",
+  "line": 49,
+  "old": ".beta j => same i j",
+  "new": ".beta j => same j j",
+  "target": "tyS",
+  "error": "Bad5.lean:72:64: error: unsolved goals"
+ },
+ {
+  "module": "DTT",
+  "line": 50,
+  "old": "_,_ => .gate .fail",
+  "new": "_,_ => .gate .pass",
+  "target": "tyS",
+  "error": "Bad6.lean:72:64: error: unsolved goals"
+ },
+ {
+  "module": "DTT",
+  "line": 77,
+  "old": "none => no",
+  "new": "none => yes",
+  "target": "sound",
+  "error": "Bad7.lean:98:6: error: Tactic `contradiction` failed"
+ },
+ {
+  "module": "DTT",
+  "line": 78,
+  "old": ".variable (eqT u t)",
+  "new": ".variable (eqT t t)",
+  "target": "sound",
+  "error": "Bad8.lean:101:6: error: Tactic `subst` failed: did not find equation for eliminating 't'"
+ },
+ {
+  "module": "DTT",
+  "line": 79,
+  "old": "check (a::g) p b",
+  "new": "check (b::g) p b",
+  "target": "sound",
+  "error": "Bad9.lean:105:23: error: Application type mismatch: The argument"
+ },
+ {
+  "module": "DTT",
+  "line": 80,
+  "old": ".lam _,_ => no",
+  "new": ".lam _,_ => yes",
+  "target": "sound",
+  "error": "Bad10.lean:105:23: error: Application type mismatch: The argument"
+ },
+ {
+  "module": "DTT",
+  "line": 81,
+  "old": "p (.arr a t)",
+  "new": "p (.arr t a)",
+  "target": "sound",
+  "error": "Bad11.lean:108:23: error: Application type mismatch: The argument"
+ },
+ {
+  "module": "DTT",
+  "line": 81,
+  "old": "check g q a",
+  "new": "check g q t",
+  "target": "sound",
+  "error": "Bad12.lean:108:36: error: Application type mismatch: The argument"
+ },
+ {
+  "module": "DTT",
+  "line": 82,
+  "old": ".sort (eqT .univ t)",
+  "new": ".sort (eqT .prop t)",
+  "target": "sound",
+  "error": "Bad13.lean:109:38: error: Type mismatch"
+ },
+ {
+  "module": "DTT",
+  "line": 83,
+  "old": ".pi (eqT .prop t)",
+  "new": ".pi (eqT .nat t)",
+  "target": "sound",
+  "error": "Bad14.lean:110:40: error: Type mismatch"
+ },
+ {
+  "module": "DTT",
+  "line": 84,
+  "old": ".natT (eqT .univ t)",
+  "new": ".natT (eqT .prop t)",
+  "target": "sound",
+  "error": "Bad15.lean:111:37: error: Type mismatch"
+ },
+ {
+  "module": "DTT",
+  "line": 85,
+  "old": ".zero (eqT .nat t)",
+  "new": ".zero (eqT .prop t)",
+  "target": "sound",
+  "error": "Bad16.lean:112:38: error: Type mismatch"
+ },
+ {
+  "module": "DTT",
+  "line": 86,
+  "old": "check g p .nat",
+  "new": "check g p .prop",
+  "target": "sound",
+  "error": "Bad17.lean:116:24: error: Application type mismatch: The argument"
+ },
+ {
+  "module": "DTT",
+  "line": 87,
+  "old": "check g p (.eqn 0 0)",
+  "new": "check g p (.eqn i i)",
+  "target": "sound",
+  "error": "Bad18.lean:120:26: error: Application type mismatch: The argument"
+ },
+ {
+  "module": "DTT",
+  "line": 88,
+  "old": ".refl (eqT (.eqn i i)",
+  "new": ".refl (eqT (.eqn i 0)",
+  "target": "sound",
+  "error": "Bad19.lean:121:40: error: Type mismatch"
+ },
+ {
+  "module": "DTT",
+  "line": 89,
+  "old": "check g e (.eqn i j)",
+  "new": "check g e (.eqn i i)",
+  "target": "sound",
+  "error": "Bad20.lean:125:25: error: Application type mismatch: The argument"
+ },
+ {
+  "module": "DTT",
+  "line": 89,
+  "old": "check g p (.eqn k i)",
+  "new": "check g p (.eqn k k)",
+  "target": "sound",
+  "error": "Bad21.lean:125:40: error: Application type mismatch: The argument"
+ },
+ {
+  "module": "DTT",
+  "line": 89,
+  "old": "eqT (.eqn k j) t",
+  "new": "eqT (.eqn j k) t",
+  "target": "sound",
+  "error": "Bad22.lean:125:4: error: Type mismatch"
+ },
+ {
+  "module": "DTT",
+  "line": 90,
+  "old": ".constN (eqT (.eqn i i)",
+  "new": ".constN (eqT (.eqn 0 i)",
+  "target": "sound",
+  "error": "Bad23.lean:126:40: error: Type mismatch"
+ },
+ {
+  "module": "DTT",
+  "line": 91,
+  "old": "eqT (.beta i) t",
+  "new": "eqT (.eqn i i) t",
+  "target": "sound",
+  "error": "Bad24.lean:130:4: error: Type mismatch"
+ },
+ {
+  "module": "LRAT",
+  "line": 12,
+  "old": "(x.1,!x.2)",
+  "new": "(x.1,x.2)",
+  "target": "propagate",
+  "error": "Bad25.lean:69:8: error: unsolved goals"
+ },
+ {
+  "module": "LRAT",
+  "line": 13,
+  "old": "same x.1 y.1",
+  "new": "same x.1 x.1",
+  "target": "eqLS",
+  "error": "Bad26.lean:20:66: error: unsolved goals"
+ },
+ {
+  "module": "LRAT",
+  "line": 13,
+  "old": "(.raw y.2)",
+  "new": "(.raw x.2)",
+  "target": "eqLS",
+  "error": "Bad27.lean:20:66: error: unsolved goals"
+ },
+ {
+  "module": "LRAT",
+  "line": 15,
+  "old": "[] => no",
+  "new": "[] => yes",
+  "target": "hitS",
+  "error": "Bad28.lean:26:8: error: unsolved goals"
+ },
+ {
+  "module": "LRAT",
+  "line": 16,
+  "old": ".anyHint (eqL x y)",
+  "new": ".both (eqL x y)",
+  "target": "hitS",
+  "error": "Bad29.lean:28:4: error: 'change' tactic failed, pattern"
+ },
+ {
+  "module": "LRAT",
+  "line": 18,
+  "old": "[] => yes",
+  "new": "[] => no",
+  "target": "subS",
+  "error": "Bad30.lean:32:8: error: unsolved goals"
+ },
+ {
+  "module": "LRAT",
+  "line": 19,
+  "old": ".allHint (hit x a)",
+  "new": ".either (hit x a)",
+  "target": "subS",
+  "error": "Bad31.lean:34:4: error: 'change' tactic failed, pattern"
+ },
+ {
+  "module": "LRAT",
+  "line": 42,
+  "old": ".clash (sub a c)",
+  "new": ".clash (sub c a)",
+  "target": "propagate",
+  "error": "Bad32.lean:55:6: error: 'change' tactic failed, pattern"
+ },
+ {
+  "module": "LRAT",
+  "line": 45,
+  "old": ".unit (both (hit x c)",
+  "new": ".either (both (hit x c)",
+  "target": "propagate",
+  "error": "Bad33.lean:62:6: error: 'change' tactic failed, pattern"
+ },
+ {
+  "module": "LRAT",
+  "line": 45,
+  "old": "sub (x::a) c)) (rup",
+  "new": "sub (x::a) a)) (rup",
+  "target": "propagate",
+  "error": "Bad34.lean:62:6: error: 'change' tactic failed, pattern"
+ },
+ {
+  "module": "LRAT",
+  "line": 45,
+  "old": "rup d (flip x::a) h)",
+  "new": "rup d (x::a) h)",
+  "target": "propagate",
+  "error": "Bad35.lean:62:6: error: 'change' tactic failed, pattern"
+ },
+ {
+  "module": "LRAT",
+  "line": 81,
+  "old": ".finish (rup d [] h)",
+  "new": ".either (rup d [] h)",
+  "target": "noModel",
+  "error": "Bad36.lean:90:4: error: 'change' tactic failed, pattern"
+ },
+ {
+  "module": "LRAT",
+  "line": 82,
+  "old": ".add (rup d a h)",
+  "new": ".either (rup d a h)",
+  "target": "noModel",
+  "error": "Bad37.lean:94:4: error: 'change' tactic failed, pattern"
+ },
+ {
+  "module": "LRAT",
+  "line": 85,
+  "old": ".del yes (check",
+  "new": ".either yes (check",
+  "target": "noModel",
+  "error": "Bad38.lean:106:6: error: 'change' tactic failed, pattern"
+ },
+ {
+  "module": "LRAT",
+  "line": 79,
+  "old": "if j=i then x",
+  "new": "if j=i then some []",
+  "target": "noModel",
+  "error": "Bad39.lean:100:15: error: Type mismatch"
+ },
+ {
+  "module": "Latch",
+  "line": 11,
+  "old": ".malformed => no",
+  "new": ".malformed => yes",
+  "target": "refSound",
+  "error": "Bad40.lean:23:17: error: Tactic `contradiction` failed"
+ },
+ {
+  "module": "Latch",
+  "line": 28,
+  "old": "id = 248040 then",
+  "new": "id = 248041 then",
+  "target": "clean",
+  "error": "Bad41.lean:30:32: error: unsolved goals"
+ },
+ {
+  "module": "Latch",
+  "line": 28,
+  "old": "else none)",
+  "new": "else some true)",
+  "target": "clean",
+  "error": "Bad42.lean:30:32: error: unsolved goals"
+ },
+ {
+  "module": "Latch",
+  "line": 28,
+  "old": "some (checker r)",
+  "new": "some true",
+  "target": "antiSpoof",
+  "error": "Bad43.lean:38:13: error: Application type mismatch: The argument"
+ }
+]

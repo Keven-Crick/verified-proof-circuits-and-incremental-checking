@@ -1,0 +1,13 @@
+name = "appendix_sparse"
+version = "1.0.0"
+defaultTargets = ["Sparse", "Registers", "Tape"]
+moreLeanArgs = ["-DElab.async=false", "-Dlinter.defProp=false"]
+
+[[lean_lib]]
+name = "Sparse"
+
+[[lean_lib]]
+name = "Registers"
+
+[[lean_lib]]
+name = "Tape"

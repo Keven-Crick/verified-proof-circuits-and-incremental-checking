@@ -1,0 +1,338 @@
+[
+  {
+    "name": "combine",
+    "line": 5,
+    "column": 70,
+    "exit": 1,
+    "reason": ""
+  },
+  {
+    "name": "reversed",
+    "line": 6,
+    "column": 50,
+    "exit": 1,
+    "reason": ""
+  },
+  {
+    "name": "beta",
+    "line": 7,
+    "column": 69,
+    "exit": 1,
+    "reason": ""
+  },
+  {
+    "name": "delta",
+    "line": 8,
+    "column": 67,
+    "exit": 1,
+    "reason": ""
+  },
+  {
+    "name": "base",
+    "line": 9,
+    "column": 55,
+    "exit": 1,
+    "reason": ""
+  },
+  {
+    "name": "recursive",
+    "line": 10,
+    "column": 95,
+    "exit": 1,
+    "reason": ""
+  },
+  {
+    "name": "transport",
+    "line": 11,
+    "column": 77,
+    "exit": 1,
+    "reason": ""
+  },
+  {
+    "name": "underBinder",
+    "line": 12,
+    "column": 77,
+    "exit": 1,
+    "reason": ""
+  },
+  {
+    "name": "piHead",
+    "line": 13,
+    "column": 73,
+    "exit": 1,
+    "reason": ""
+  },
+  {
+    "name": "bothSides",
+    "line": 14,
+    "column": 82,
+    "exit": 1,
+    "reason": ""
+  },
+  {
+    "name": "liftSucc",
+    "line": 15,
+    "column": 70,
+    "exit": 1,
+    "reason": ""
+  },
+  {
+    "name": "liftApp",
+    "line": 16,
+    "column": 74,
+    "exit": 1,
+    "reason": ""
+  },
+  {
+    "name": "changeMotive",
+    "line": 17,
+    "column": 98,
+    "exit": 1,
+    "reason": ""
+  },
+  {
+    "name": "changeProof",
+    "line": 18,
+    "column": 105,
+    "exit": 1,
+    "reason": ""
+  },
+  {
+    "name": "varLift",
+    "line": 19,
+    "column": 79,
+    "exit": 1,
+    "reason": ""
+  },
+  {
+    "name": "constant",
+    "line": 20,
+    "column": 70,
+    "exit": 1,
+    "reason": ""
+  },
+  {
+    "name": "natType",
+    "line": 21,
+    "column": 48,
+    "exit": 1,
+    "reason": ""
+  },
+  {
+    "name": "natZero",
+    "line": 22,
+    "column": 41,
+    "exit": 1,
+    "reason": ""
+  },
+  {
+    "name": "natSucc",
+    "line": 23,
+    "column": 70,
+    "exit": 1,
+    "reason": ""
+  },
+  {
+    "name": "natSelf",
+    "line": 24,
+    "column": 103,
+    "exit": 1,
+    "reason": ""
+  },
+  {
+    "name": "natEquality",
+    "line": 25,
+    "column": 125,
+    "exit": 1,
+    "reason": ""
+  },
+  {
+    "name": "natArrow",
+    "line": 26,
+    "column": 96,
+    "exit": 1,
+    "reason": ""
+  },
+  {
+    "name": "natApp",
+    "line": 27,
+    "column": 101,
+    "exit": 1,
+    "reason": ""
+  },
+  {
+    "name": "natPi",
+    "line": 28,
+    "column": 92,
+    "exit": 1,
+    "reason": ""
+  },
+  {
+    "name": "natCast",
+    "line": 29,
+    "column": 105,
+    "exit": 1,
+    "reason": ""
+  },
+  {
+    "name": "firstLemma",
+    "line": 30,
+    "column": 77,
+    "exit": 1,
+    "reason": ""
+  },
+  {
+    "name": "closedSound",
+    "line": 31,
+    "column": 92,
+    "exit": 1,
+    "reason": ""
+  },
+  {
+    "name": "extension",
+    "line": 32,
+    "column": 100,
+    "exit": 1,
+    "reason": ""
+  },
+  {
+    "name": "prefixStable",
+    "line": 33,
+    "column": 84,
+    "exit": 1,
+    "reason": ""
+  },
+  {
+    "name": "goodBatch",
+    "line": 34,
+    "column": 60,
+    "exit": 1,
+    "reason": ""
+  },
+  {
+    "name": "firstPage",
+    "line": 35,
+    "column": 100,
+    "exit": 1,
+    "reason": ""
+  },
+  {
+    "name": "packetValid",
+    "line": 36,
+    "column": 161,
+    "exit": 1,
+    "reason": ""
+  },
+  {
+    "name": "liftZero",
+    "line": 37,
+    "column": 47,
+    "exit": 1,
+    "reason": ""
+  },
+  {
+    "name": "dropOne",
+    "line": 38,
+    "column": 48,
+    "exit": 1,
+    "reason": ""
+  },
+  {
+    "name": "underLam",
+    "line": 39,
+    "column": 75,
+    "exit": 1,
+    "reason": ""
+  },
+  {
+    "name": "protectBound",
+    "line": 40,
+    "column": 73,
+    "exit": 1,
+    "reason": ""
+  },
+  {
+    "name": "propLevel",
+    "line": 41,
+    "column": 36,
+    "exit": 1,
+    "reason": ""
+  },
+  {
+    "name": "stepLevel",
+    "line": 42,
+    "column": 36,
+    "exit": 1,
+    "reason": ""
+  },
+  {
+    "name": "impredicative",
+    "line": 43,
+    "column": 82,
+    "exit": 1,
+    "reason": ""
+  },
+  {
+    "name": "sortBound",
+    "line": 44,
+    "column": 55,
+    "exit": 1,
+    "reason": ""
+  },
+  {
+    "name": "rup_filter",
+    "line": 26,
+    "column": 11,
+    "exit": 1,
+    "reason": ""
+  },
+  {
+    "name": "rup_force",
+    "line": 39,
+    "column": 18,
+    "exit": 1,
+    "reason": ""
+  },
+  {
+    "name": "rup_conflict",
+    "line": 66,
+    "column": 22,
+    "exit": 1,
+    "reason": ""
+  },
+  {
+    "name": "rup_propagate",
+    "line": 69,
+    "column": 20,
+    "exit": 1,
+    "reason": ""
+  },
+  {
+    "name": "rup_delete",
+    "line": 107,
+    "column": 6,
+    "exit": 1,
+    "reason": ""
+  },
+  {
+    "name": "rup_learn",
+    "line": 120,
+    "column": 21,
+    "exit": 1,
+    "reason": ""
+  },
+  {
+    "name": "rup_advance",
+    "line": 135,
+    "column": 4,
+    "exit": 1,
+    "reason": ""
+  },
+  {
+    "name": "rup_refutation",
+    "line": 179,
+    "column": 19,
+    "exit": 1,
+    "reason": ""
+  }
+]

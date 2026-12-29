@@ -1,0 +1,117 @@
+{
+ "GPU_meter_J_during_samples": 359.472,
+ "GPU_meter_errors": [],
+ "GPU_private_J_bracket": 18.208,
+ "GPU_private_meter_bracket": [
+  [
+   7.216329951072112,
+   13558431527,
+   7178
+  ],
+  [
+   8.666664129006676,
+   13558449735,
+   11984
+  ]
+ ],
+ "GPU_sample_count": 79,
+ "bf16_bytes": 1702334848,
+ "composition": {
+  "mean_inputs": 23.0,
+  "mean_wire_bytes": 102.0,
+  "position_flops_total": 7097753600,
+  "positions_per_frame": 50.0,
+  "theoretical_levels_per_frame": 11.0
+ },
+ "depthwise_convolution_macs_per_position": 32768,
+ "full_cpu_programs_projected_linear_flops_if_dense": 4654121955983360,
+ "higher": {
+  "mean_inputs": 112.0,
+  "mean_wire_bytes": 542.0,
+  "position_flops_total": 19623869153280,
+  "positions_per_frame": 270.0,
+  "theoretical_levels_per_frame": 33.0
+ },
+ "ideal_byte_stream_sparse_image_nonzero_bytes": 272,
+ "identity": {
+  "mean_inputs": 7.0,
+  "mean_wire_bytes": 22.0,
+  "position_flops_total": 1419550720,
+  "positions_per_frame": 10.0,
+  "theoretical_levels_per_frame": 6.0
+ },
+ "illtyped": {
+  "mean_inputs": 7.0,
+  "mean_wire_bytes": 22.0,
+  "position_flops_total": 1419550720,
+  "positions_per_frame": 10.0,
+  "theoretical_levels_per_frame": 6.0
+ },
+ "linear_macs_by_parameter": {
+  "attn_hyper_connection.block_inject_weight.weight": 32768,
+  "attn_hyper_connection.input_mix_weight_down.weight": 2097152,
+  "attn_hyper_connection.input_mix_weight_up.weight": 2097152,
+  "linear_attn.in_proj_a.weight": 65536,
+  "linear_attn.in_proj_b.weight": 65536,
+  "linear_attn.in_proj_qkv.weight": 16777216,
+  "linear_attn.in_proj_z.weight": 8388608,
+  "linear_attn.out_proj.weight": 8388608,
+  "mlp.experts.down_proj": 8388608,
+  "mlp.experts.gate_up_proj": 16777216,
+  "mlp.gate.weight": 524288,
+  "mlp.shared_expert.down_proj.weight": 1048576,
+  "mlp.shared_expert.gate_proj.weight": 1048576,
+  "mlp.shared_expert.up_proj.weight": 1048576,
+  "mlp.shared_expert_gate.weight": 2048,
+  "mlp_hyper_connection.block_inject_weight.weight": 32768,
+  "mlp_hyper_connection.input_mix_weight_down.weight": 2097152,
+  "mlp_hyper_connection.input_mix_weight_up.weight": 2097152
+ },
+ "nonzero_BF16_image_words": 168,
+ "nonzero_value_bytes": 21638,
+ "one_off_probe_flops": 18170249216,
+ "package_readings": {
+  "build": [
+   "Permission denied",
+   "Permission denied"
+  ],
+  "cpu": [
+   "Permission denied",
+   "Permission denied"
+  ],
+  "external": [
+   "Permission denied",
+   "Permission denied"
+  ],
+  "lower": [
+   "Permission denied",
+   "Permission denied"
+  ]
+ },
+ "panel_positions": 35056,
+ "panel_projection_flops": 4976377004032,
+ "parameter_elements": 851167424,
+ "private_HC_control_values": 3,
+ "private_calls": 64,
+ "private_seconds": 1.4469188801012933,
+ "projection_flops_per_position": 141955072,
+ "rup": {
+  "all_ids_per_hint": 4.500244259892526,
+  "mean_inputs": 44.98046875,
+  "mean_wire_bytes": 1849.50390625,
+  "position_flops_total": 268556851232768,
+  "positions_per_frame": 923.751953125,
+  "positions_per_hint": 92.42032242305814,
+  "proof_ids_per_hint": 1.700341963849536,
+  "theoretical_levels_per_frame": 23.990234375
+ },
+ "seconds_by_segment": [
+  7.219744128989987,
+  1.4469188801012933,
+  34.39123112289235,
+  6.214623601059429,
+  0.22746306494809687,
+  1.5555232700426131
+ ],
+ "whole_corpus_input_ids": 6260656
+}

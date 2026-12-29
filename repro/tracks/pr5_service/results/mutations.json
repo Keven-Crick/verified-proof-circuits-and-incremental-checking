@@ -1,0 +1,620 @@
+[
+ {
+  "bad": "u16 pinned 0 = 2049",
+  "good": "u16 pinned 0 = 2048",
+  "group": "image",
+  "line": 5
+ },
+ {
+  "bad": "u16 pinned 1 = 5",
+  "good": "u16 pinned 1 = 4",
+  "group": "image",
+  "line": 6
+ },
+ {
+  "bad": "u16 pinned 2 = 33",
+  "good": "u16 pinned 2 = 32",
+  "group": "image",
+  "line": 7
+ },
+ {
+  "bad": "u16 pinned 3 = 9",
+  "good": "u16 pinned 3 = 8",
+  "group": "image",
+  "line": 8
+ },
+ {
+  "bad": "u16 pinned 4 = 31",
+  "good": "u16 pinned 4 = 30",
+  "group": "image",
+  "line": 9
+ },
+ {
+  "bad": "u16 pinned 5 = 128",
+  "good": "u16 pinned 5 = 127",
+  "group": "image",
+  "line": 10
+ },
+ {
+  "bad": "u16 pinned 6 = 125",
+  "good": "u16 pinned 6 = 124",
+  "group": "image",
+  "line": 11
+ },
+ {
+  "bad": "u16 pinned 7 = 34",
+  "good": "u16 pinned 7 = 33",
+  "group": "image",
+  "line": 12
+ },
+ {
+  "bad": "u16 pinned 8 = 44",
+  "good": "u16 pinned 8 = 43",
+  "group": "image",
+  "line": 13
+ },
+ {
+  "bad": "u16 pinned 9 = 1",
+  "good": "u16 pinned 9 = 0",
+  "group": "image",
+  "line": 14
+ },
+ {
+  "bad": "u16 pinned 10 = 1",
+  "good": "u16 pinned 10 = 0",
+  "group": "image",
+  "line": 15
+ },
+ {
+  "bad": "u16 pinned 11 = 1",
+  "good": "u16 pinned 11 = 0",
+  "group": "image",
+  "line": 16
+ },
+ {
+  "bad": "u16 pinned 12 = 16257",
+  "good": "u16 pinned 12 = 16256",
+  "group": "image",
+  "line": 17
+ },
+ {
+  "bad": "u16 pinned 13 = 15873",
+  "good": "u16 pinned 13 = 15872",
+  "group": "image",
+  "line": 18
+ },
+ {
+  "bad": "u16 pinned 14 = 17153",
+  "good": "u16 pinned 14 = 17152",
+  "group": "image",
+  "line": 19
+ },
+ {
+  "bad": "u16 pinned 15 = 17537",
+  "good": "u16 pinned 15 = 17536",
+  "group": "image",
+  "line": 20
+ },
+ {
+  "bad": "u16 pinned 16 = 17",
+  "good": "u16 pinned 16 = 16",
+  "group": "image",
+  "line": 21
+ },
+ {
+  "bad": "u16 pinned 17 = 9",
+  "good": "u16 pinned 17 = 8",
+  "group": "image",
+  "line": 22
+ },
+ {
+  "bad": "u16 pinned 18 = 512",
+  "good": "u16 pinned 18 = 511",
+  "group": "image",
+  "line": 23
+ },
+ {
+  "bad": "u16 pinned 19 = 15749",
+  "good": "u16 pinned 19 = 15748",
+  "group": "image",
+  "line": 24
+ },
+ {
+  "bad": "((compileUnified .qwen4).data[4]?.getD 0).toNat = 5",
+  "good": "((compileUnified .qwen4).data[4]?.getD 0).toNat = 4",
+  "group": "image",
+  "line": 25
+ },
+ {
+  "bad": "((compileUnified .glimmer).data[4]?.getD 0).toNat = 16",
+  "good": "((compileUnified .glimmer).data[4]?.getD 0).toNat = 15",
+  "group": "image",
+  "line": 26
+ },
+ {
+  "bad": "(decodeImage \u27e8#[80,87,55,1,0]\u27e9).isSome = true",
+  "good": "(decodeImage \u27e8#[80,87,55,1,0]\u27e9).isSome = false",
+  "group": "image",
+  "line": 27
+ },
+ {
+  "bad": "(decodeImage \u27e8#[80,87,55,1,1]\u27e9).isSome = true",
+  "good": "(decodeImage \u27e8#[80,87,55,1,1]\u27e9).isSome = false",
+  "group": "image",
+  "line": 28
+ },
+ {
+  "bad": "(decodeImage \u27e8#[80,87,55,1,2]\u27e9).isSome = true",
+  "good": "(decodeImage \u27e8#[80,87,55,1,2]\u27e9).isSome = false",
+  "group": "image",
+  "line": 29
+ },
+ {
+  "bad": "(decodeImage \u27e8#[80,87,55,1,3]\u27e9).isSome = true",
+  "good": "(decodeImage \u27e8#[80,87,55,1,3]\u27e9).isSome = false",
+  "group": "image",
+  "line": 30
+ },
+ {
+  "bad": "(decodeImage \u27e8#[80,87,55,1,4]\u27e9).isSome = true",
+  "good": "(decodeImage \u27e8#[80,87,55,1,4]\u27e9).isSome = false",
+  "group": "image",
+  "line": 31
+ },
+ {
+  "bad": "PW.twice 0 = (1)",
+  "good": "PW.twice 0 = (0)",
+  "group": "formats",
+  "line": 32
+ },
+ {
+  "bad": "PW.twice 1 = (2)",
+  "good": "PW.twice 1 = (1)",
+  "group": "formats",
+  "line": 33
+ },
+ {
+  "bad": "PW.twice 4 = (5)",
+  "good": "PW.twice 4 = (4)",
+  "group": "formats",
+  "line": 34
+ },
+ {
+  "bad": "PW.twice 6 = (9)",
+  "good": "PW.twice 6 = (8)",
+  "group": "formats",
+  "line": 35
+ },
+ {
+  "bad": "PW.twice 7 = (13)",
+  "good": "PW.twice 7 = (12)",
+  "group": "formats",
+  "line": 36
+ },
+ {
+  "bad": "PW.twice 8 = (1)",
+  "good": "PW.twice 8 = (0)",
+  "group": "formats",
+  "line": 37
+ },
+ {
+  "bad": "PW.twice 11 = (-2)",
+  "good": "PW.twice 11 = (-3)",
+  "group": "formats",
+  "line": 38
+ },
+ {
+  "bad": "PW.twice 12 = (-3)",
+  "good": "PW.twice 12 = (-4)",
+  "group": "formats",
+  "line": 39
+ },
+ {
+  "bad": "PW.twice 15 = (-11)",
+  "good": "PW.twice 15 = (-12)",
+  "group": "formats",
+  "line": 40
+ },
+ {
+  "bad": "PW.nv 4 16 = some 65",
+  "good": "PW.nv 4 16 = some 64",
+  "group": "formats",
+  "line": 41
+ },
+ {
+  "bad": "PW.nv 4 48 = some 1025",
+  "good": "PW.nv 4 48 = some 1024",
+  "group": "formats",
+  "line": 42
+ },
+ {
+  "bad": "PW.nv 4 49 = some 1153",
+  "good": "PW.nv 4 49 = some 1152",
+  "group": "formats",
+  "line": 43
+ },
+ {
+  "bad": "PW.scale 127 = some 0",
+  "good": "PW.scale 127 = none",
+  "group": "formats",
+  "line": 44
+ },
+ {
+  "bad": "PW.scale 128 = some 0",
+  "good": "PW.scale 128 = none",
+  "group": "formats",
+  "line": 45
+ },
+ {
+  "bad": "PW.scale 255 = some 0",
+  "good": "PW.scale 255 = none",
+  "group": "formats",
+  "line": 46
+ },
+ {
+  "bad": "PW.code 1 (-134) = 1",
+  "good": "PW.code 1 (-134) = 0",
+  "group": "formats",
+  "line": 47
+ },
+ {
+  "bad": "PW.code 3 (-134) = 3",
+  "good": "PW.code 3 (-134) = 2",
+  "group": "formats",
+  "line": 48
+ },
+ {
+  "bad": "PW.code 511 119 = 32641",
+  "good": "PW.code 511 119 = 32640",
+  "group": "formats",
+  "line": 49
+ },
+ {
+  "bad": "PW.readNat 257 = 257",
+  "good": "PW.readNat 257 = 256",
+  "group": "formats",
+  "line": 50
+ },
+ {
+  "bad": "PW.readNat 259 = 261",
+  "good": "PW.readNat 259 = 260",
+  "group": "formats",
+  "line": 51
+ },
+ {
+  "bad": "store 1 255 = 257",
+  "good": "store 1 255 = 256",
+  "group": "RAM",
+  "line": 52
+ },
+ {
+  "bad": "paired (store 1 255) = 256",
+  "good": "paired (store 1 255) = 255",
+  "group": "RAM",
+  "line": 53
+ },
+ {
+  "bad": "store 256 0 = 2",
+  "good": "store 256 0 = 1",
+  "group": "RAM",
+  "line": 54
+ },
+ {
+  "bad": "paired (store 256 0) = 1",
+  "good": "paired (store 256 0) = 0",
+  "group": "RAM",
+  "line": 55
+ },
+ {
+  "bad": "store 256 255 = 257",
+  "good": "store 256 255 = 256",
+  "group": "RAM",
+  "line": 56
+ },
+ {
+  "bad": "paired (store 256 255) = 256",
+  "good": "paired (store 256 255) = 255",
+  "group": "RAM",
+  "line": 57
+ },
+ {
+  "bad": "store 256 254 = 256",
+  "good": "store 256 254 = 255",
+  "group": "RAM",
+  "line": 58
+ },
+ {
+  "bad": "paired (store 256 254) = 255",
+  "good": "paired (store 256 254) = 254",
+  "group": "RAM",
+  "line": 59
+ },
+ {
+  "bad": "store 1 0 = 2",
+  "good": "store 1 0 = 1",
+  "group": "RAM",
+  "line": 60
+ },
+ {
+  "bad": "paired (store 1 0) = 1",
+  "good": "paired (store 1 0) = 0",
+  "group": "RAM",
+  "line": 61
+ },
+ {
+  "bad": "store 128 127 = 129",
+  "good": "store 128 127 = 128",
+  "group": "RAM",
+  "line": 62
+ },
+ {
+  "bad": "paired (store 128 127) = 128",
+  "good": "paired (store 128 127) = 127",
+  "group": "RAM",
+  "line": 63
+ },
+ {
+  "bad": "store 2 128 = 130",
+  "good": "store 2 128 = 129",
+  "group": "RAM",
+  "line": 64
+ },
+ {
+  "bad": "paired (store 2 128) = 129",
+  "good": "paired (store 2 128) = 128",
+  "group": "RAM",
+  "line": 65
+ },
+ {
+  "bad": "store 255 1 = 3",
+  "good": "store 255 1 = 2",
+  "group": "RAM",
+  "line": 66
+ },
+ {
+  "bad": "paired (store 255 1) = 2",
+  "good": "paired (store 255 1) = 1",
+  "group": "RAM",
+  "line": 67
+ },
+ {
+  "bad": "r32 16777217 = 16777217",
+  "good": "r32 16777217 = 16777216",
+  "group": "RAM",
+  "line": 68
+ },
+ {
+  "bad": "r32 16777219 = 16777221",
+  "good": "r32 16777219 = 16777220",
+  "group": "RAM",
+  "line": 69
+ },
+ {
+  "bad": "r32 8589934336 = 8589934593",
+  "good": "r32 8589934336 = 8589934592",
+  "group": "RAM",
+  "line": 70
+ },
+ {
+  "bad": "r32 8589934335 = 8589934081",
+  "good": "r32 8589934335 = 8589934080",
+  "group": "RAM",
+  "line": 71
+ },
+ {
+  "bad": "Direct.truth .same true false = true",
+  "good": "Direct.truth .same true false = false",
+  "group": "logic",
+  "line": 72
+ },
+ {
+  "bad": "Direct.truth .either false true = false",
+  "good": "Direct.truth .either false true = true",
+  "group": "logic",
+  "line": 73
+ },
+ {
+  "bad": "Direct.truth .invert false true = false",
+  "good": "Direct.truth .invert false true = true",
+  "group": "logic",
+  "line": 74
+ },
+ {
+  "bad": "Direct.truth .clash true false = true",
+  "good": "Direct.truth .clash true false = false",
+  "group": "logic",
+  "line": 75
+ },
+ {
+  "bad": "Direct.truth .pass false false = false",
+  "good": "Direct.truth .pass false false = true",
+  "group": "logic",
+  "line": 76
+ },
+ {
+  "bad": "Direct.truth .fail true true = true",
+  "good": "Direct.truth .fail true true = false",
+  "group": "logic",
+  "line": 77
+ },
+ {
+  "bad": "Direct.L.validate (Direct.L.db [[]]) (.finish (.clash 0)) = false",
+  "good": "Direct.L.validate (Direct.L.db [[]]) (.finish (.clash 0)) = true",
+  "group": "logic",
+  "line": 78
+ },
+ {
+  "bad": "Direct.L.validate (Direct.L.db []) (.finish (.clash 0)) = true",
+  "good": "Direct.L.validate (Direct.L.db []) (.finish (.clash 0)) = false",
+  "group": "logic",
+  "line": 79
+ },
+ {
+  "bad": "Direct.D.infer [] .zero .nat = false",
+  "good": "Direct.D.infer [] .zero .nat = true",
+  "group": "logic",
+  "line": 80
+ },
+ {
+  "bad": "Direct.D.infer [] (.var 0) .nat = true",
+  "good": "Direct.D.infer [] (.var 0) .nat = false",
+  "group": "logic",
+  "line": 81
+ },
+ {
+  "bad": "Direct.D.infer [] (.lam (.var 0)) (.arr .nat .nat) = false",
+  "good": "Direct.D.infer [] (.lam (.var 0)) (.arr .nat .nat) = true",
+  "group": "logic",
+  "line": 82
+ },
+ {
+  "bad": "Direct.D.infer [] (.lam (.var 1)) (.arr .nat .nat) = true",
+  "good": "Direct.D.infer [] (.lam (.var 1)) (.arr .nat .nat) = false",
+  "group": "logic",
+  "line": 83
+ },
+ {
+  "bad": "(unframe [0,0,1,0]).isSome = true",
+  "good": "(unframe [0,0,1,0]).isSome = false",
+  "group": "logic",
+  "line": 84
+ },
+ {
+  "bad": "published \u27e8.Reject,8,255\u27e9 73 = 74",
+  "good": "published \u27e8.Reject,8,255\u27e9 73 = 73",
+  "group": "interface",
+  "line": 85
+ },
+ {
+  "bad": "published \u27e8.Inconclusive,7,255\u27e9 73 = 74",
+  "good": "published \u27e8.Inconclusive,7,255\u27e9 73 = 73",
+  "group": "interface",
+  "line": 86
+ },
+ {
+  "bad": "published \u27e8.Abort,9,255\u27e9 73 = 74",
+  "good": "published \u27e8.Abort,9,255\u27e9 73 = 73",
+  "group": "interface",
+  "line": 87
+ },
+ {
+  "bad": "published \u27e8.Frame,0,0\u27e9 73 = 74",
+  "good": "published \u27e8.Frame,0,0\u27e9 73 = 73",
+  "group": "interface",
+  "line": 88
+ },
+ {
+  "bad": "published \u27e8.Accept,1,255\u27e9 73 = 256",
+  "good": "published \u27e8.Accept,1,255\u27e9 73 = 255",
+  "group": "interface",
+  "line": 89
+ },
+ {
+  "bad": "port pinned \u27e832705,65535,65408\u27e9 0 = 1",
+  "good": "port pinned \u27e832705,65535,65408\u27e9 0 = 0",
+  "group": "interface",
+  "line": 90
+ },
+ {
+  "bad": "port pinned \u27e80,1,2\u27e9 255 = 256",
+  "good": "port pinned \u27e80,1,2\u27e9 255 = 255",
+  "group": "interface",
+  "line": 91
+ },
+ {
+  "bad": "S5.second 20 = 182",
+  "good": "S5.second 20 = 181",
+  "group": "interface",
+  "line": 92
+ },
+ {
+  "bad": "S5.second 21 = 181",
+  "good": "S5.second 21 = 180",
+  "group": "interface",
+  "line": 93
+ },
+ {
+  "bad": "ratio32 187 = 10780674",
+  "good": "ratio32 187 = 10780673",
+  "group": "interface",
+  "line": 94
+ },
+ {
+  "bad": "ratio32 188 = 10780673",
+  "good": "ratio32 188 = 10780672",
+  "group": "interface",
+  "line": 95
+ },
+ {
+  "bad": "PW.code (ratio32 188) (-27) = 15781",
+  "good": "PW.code (ratio32 188) (-27) = 15780",
+  "group": "interface",
+  "line": 96
+ },
+ {
+  "bad": "PW.code (ratio32 187) (-27) = 15782",
+  "good": "PW.code (ratio32 187) (-27) = 15781",
+  "group": "interface",
+  "line": 97
+ },
+ {
+  "bad": "PW.nibble 91 0 = 12",
+  "good": "PW.nibble 91 0 = 11",
+  "group": "interface",
+  "line": 98
+ },
+ {
+  "bad": "PW.nibble 90 0 = 11",
+  "good": "PW.nibble 90 0 = 10",
+  "group": "interface",
+  "line": 99
+ },
+ {
+  "bad": "threshold false 0 = true",
+  "good": "threshold false 0 = false",
+  "group": "interface",
+  "line": 100
+ },
+ {
+  "bad": "threshold true 0 = false",
+  "good": "threshold true 0 = true",
+  "group": "interface",
+  "line": 101
+ },
+ {
+  "bad": "threshold false 511 = true",
+  "good": "threshold false 511 = false",
+  "group": "interface",
+  "line": 102
+ },
+ {
+  "bad": "threshold true 511 = false",
+  "good": "threshold true 511 = true",
+  "group": "interface",
+  "line": 103
+ },
+ {
+  "bad": "threshold false 512 = false",
+  "good": "threshold false 512 = true",
+  "group": "interface",
+  "line": 104
+ },
+ {
+  "bad": "threshold true 512 = false",
+  "good": "threshold true 512 = true",
+  "group": "interface",
+  "line": 105
+ },
+ {
+  "bad": "threshold false 513 = false",
+  "good": "threshold false 513 = true",
+  "group": "interface",
+  "line": 106
+ },
+ {
+  "bad": "threshold true 513 = true",
+  "good": "threshold true 513 = false",
+  "group": "interface",
+  "line": 107
+ }
+]

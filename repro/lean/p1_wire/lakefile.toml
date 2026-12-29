@@ -1,0 +1,31 @@
+name = "p1_wire"
+version = "1.0.0"
+defaultTargets = ["Kernel", "Codec", "Rup", "Wire", "Main", "Weak", "Increment", "Laws"]
+moreLeanArgs = ["-DElab.async=false", "-Dlinter.defProp=false"]
+
+[[lean_lib]]
+name = "Kernel"
+
+[[lean_lib]]
+name = "Codec"
+
+[[lean_lib]]
+name = "Rup"
+
+[[lean_lib]]
+name = "Wire"
+
+[[lean_lib]]
+name = "Main"
+
+[[lean_lib]]
+name = "Weak"
+
+[[lean_lib]]
+name = "Increment"
+
+[[lean_lib]]
+name = "Laws"
+
+[[lean_lib]]
+name = "Study"

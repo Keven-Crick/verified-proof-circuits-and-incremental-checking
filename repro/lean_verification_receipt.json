@@ -1,0 +1,1710 @@
+{
+  "what": "Unified Dual-ISA Lean 4.37.0 verification receipt covering all 6 pure-Init packages (p1_wire, p3_direct, p4_transactions, p6_search, pr3_batch, pr5_service; 42,197 total public declarations = 39,226 [92.96%] generated concrete rechecks + 2,633 [6.24%] non-theorem definitions/recursors + 338 [0.80%] raw handwritten theorems -> 231 unique paper-native handwritten theorems [139 core + 92 bridge], plus 393 localized negative controls). All .lean files are 100% byte-identical to the Dual-ISA verified source archive. The separate appendix_sparse Lean package (30 theorems) is NOT Dual-ISA replayed and is fenced separately.",
+  "date": "2026-12-29",
+  "toolchain": "leanprover/lean4:v4.37.0",
+  "lean_version": "4.37.0",
+  "lean_commit": "8ace68f13a4e75a6379035dc8cb6366221ca8c1d",
+  "init_sha256": "b169f478e14243e0acc14d96a55f381b4b7627a1ee1d30266666311c75602c5c",
+  "dependencies": [],
+  "disposition": "VERIFIED",
+  "verdict": "PASS",
+  "exit_code": 0,
+  "complete": true,
+  "leanchecker_mode": "leanchecker --fresh -v JointAudit (6 Dual-ISA roots) + lake env leanchecker -v --fresh",
+  "leanchecker_fresh_pass": true,
+  "leanchecker_fresh_roots": 6,
+  "leanchecker_fresh_isa": [
+    "x86_64",
+    "aarch64"
+  ],
+  "cross_isa_axiom_inventory_identical": true,
+  "audited_count": 42197,
+  "unique_handwritten_theorems": 231,
+  "dual_isa_negative_controls_passed": 393,
+  "axioms_reported": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "nonstandard_axioms": [],
+  "forbidden_tokens_in_code": [],
+  "dual_isa_runs": [
+    {
+      "isa": "x86_64",
+      "verdict": "PASS",
+      "exit_code": 0,
+      "complete": true,
+      "fresh_roots": 6,
+      "wall_s": 1418.243,
+      "active_s": 1418.238,
+      "paused_s": 0.0,
+      "peak_rss_kib": 1814772,
+      "driver_sha256": "5dc4eb7627a0d8a83af45397fd05bc0380112b055f12ca2d6e22e253aaf94162",
+      "source_archive_sha256": "ea7adee1c6868c80d7f9e3e7869e5e3d07ce697344012a89e9e44e95eafcfe4f",
+      "result_json_sha256": "f10aad52d379952b7ec47c33990333f03c7b3ae8d776d81f9cf9a1978e62dd9c",
+      "negative_controls_passed": 393
+    },
+    {
+      "isa": "aarch64",
+      "verdict": "PASS",
+      "exit_code": 0,
+      "complete": true,
+      "fresh_roots": 6,
+      "wall_s": 2140.851,
+      "active_s": 641.812,
+      "paused_s": 1499.018,
+      "peak_rss_kib": 1799364,
+      "driver_sha256": "5dc4eb7627a0d8a83af45397fd05bc0380112b055f12ca2d6e22e253aaf94162",
+      "source_archive_sha256": "ea7adee1c6868c80d7f9e3e7869e5e3d07ce697344012a89e9e44e95eafcfe4f",
+      "result_json_sha256": "1f3e29b393c97f73b1a093df759cba9a5b3f9a6391c72a9467bc6b332d3fcc3c",
+      "negative_controls_passed": 393
+    }
+  ],
+  "anti_inflation_decomposition": {
+    "dual_isa_roots": 6,
+    "total_public_declarations": 42197,
+    "bucket_c_generated_concrete_declarations": 39226,
+    "bucket_c_share_pct": 92.96,
+    "non_theorem_defs_inductives_recursors": 2633,
+    "non_theorem_share_pct": 6.24,
+    "raw_handwritten_theorems": 338,
+    "raw_handwritten_share_pct": 0.8,
+    "intra_paper_cross_root_duplicates_removed": 65,
+    "sibling_paper_inherited_theorems_removed": 42,
+    "sibling_inherited_modules": [
+      "Format.lean",
+      "Checker.lean",
+      "Interface.lean",
+      "Witness.lean"
+    ],
+    "unique_paper_native_handwritten_theorems": 231,
+    "bucket_a_core_kernel_logic_gate_tx_theorems": 139,
+    "bucket_b_bridge_service_serialization_admission_theorems": 92,
+    "bucket_d_dual_isa_negative_controls_total": 393,
+    "bucket_d_breakdown": {
+      "source_code_mutations": 122,
+      "source_code_mutations_by_root": {
+        "p1_wire": 48,
+        "p3_direct": 44,
+        "pr3_batch": 30
+      },
+      "ill_typed_derivations": 88,
+      "ill_typed_derivations_by_root": {
+        "p6_search": 88
+      },
+      "batched_false_claim_decide_refutations": 183,
+      "batched_false_claim_decide_by_root": {
+        "p4_transactions": 80,
+        "pr5_service": 103
+      }
+    },
+    "by_root": {
+      "p1_wire": {
+        "public_declarations": 17795,
+        "generated_concrete": 17314,
+        "non_theorem_defs": 414,
+        "raw_handwritten_theorems": 67,
+        "unique_core": 64,
+        "unique_bridge": 3,
+        "negative_controls": 48,
+        "negative_control_kind": "single_line_source_mutations",
+        "axiom_inventory_sha256": "28fb92a4d587ef3a8052b76cc32200aad385911e7f38a172749b2eea4890bd74"
+      },
+      "p3_direct": {
+        "public_declarations": 604,
+        "generated_concrete": 0,
+        "non_theorem_defs": 554,
+        "raw_handwritten_theorems": 50,
+        "unique_core": 43,
+        "unique_bridge": 7,
+        "negative_controls": 44,
+        "negative_control_kind": "localized_definition_spec_mutations",
+        "axiom_inventory_sha256": "7ce5c4859ea00023fff9968ff75b01ab175c6c397afc0bb2cc8c0586b8e6aa7b"
+      },
+      "p4_transactions": {
+        "public_declarations": 179,
+        "generated_concrete": 0,
+        "non_theorem_defs": 154,
+        "raw_handwritten_theorems": 25,
+        "unique_core": 10,
+        "unique_bridge": 15,
+        "negative_controls": 80,
+        "negative_control_kind": "batched_false_claim_decide",
+        "axiom_inventory_sha256": "a1dc391e8ead1f80102f2858b1a2c73059e3d5cbdf2410bb7a7b98ef003ad4ae"
+      },
+      "p6_search": {
+        "public_declarations": 1806,
+        "generated_concrete": 1771,
+        "non_theorem_defs": 30,
+        "raw_handwritten_theorems": 5,
+        "unique_core": 5,
+        "unique_bridge": 0,
+        "negative_controls": 88,
+        "negative_control_kind": "per_task_ill_typed_derivations",
+        "axiom_inventory_sha256": "97ee6fbf190ce97682f16d066414827579dce6b88e44ca7448ebdbe2ce8387f9"
+      },
+      "pr3_batch": {
+        "public_declarations": 214,
+        "generated_concrete": 137,
+        "non_theorem_defs": 66,
+        "raw_handwritten_theorems": 11,
+        "unique_core": 11,
+        "unique_bridge": 0,
+        "negative_controls": 30,
+        "negative_control_kind": "isolated_namespace_source_mutations",
+        "axiom_inventory_sha256": "44b3e83e258b2c506aad7c43cd781d12f5bc859f86144e66b20d1360fca2580d"
+      },
+      "pr5_service": {
+        "public_declarations": 21599,
+        "generated_concrete": 20004,
+        "non_theorem_defs": 1415,
+        "raw_handwritten_theorems": 180,
+        "intra_duplicates_from_p1_and_p3": 65,
+        "sibling_inherited_theorems": 42,
+        "unique_core": 6,
+        "unique_bridge": 67,
+        "negative_controls": 103,
+        "negative_control_kind": "paired_false_claim_decide_kernel",
+        "axiom_inventory_sha256": "1b35628f48a9e6c3f61f06878aca0fd8a23889e40fbc788193a78c92812f8dfc"
+      }
+    },
+    "appendix_non_dual_isa_separate": {
+      "package": "appendix_sparse",
+      "dual_isa_replayed": false,
+      "handwritten_theorems": 30,
+      "files": {
+        "Sparse.lean": 18,
+        "Registers.lean": 6,
+        "Tape.lean": 6
+      },
+      "single_host_controls": {
+        "numerical_false_examples": 60,
+        "statement_perturbations": 35
+      },
+      "note": "Excluded from the 42,197 Dual-ISA declaration count and 393 Dual-ISA negative-control count; single-host sealed provenance only."
+    }
+  },
+  "preserved_namespace_note": "Unmodified file lean/pr5_service/Interface.lean declares `namespace S5` (referenced as S5.Route/S5.route_iff by unmodified Bridge.lean and Join.lean, inherited from a shared noninterference library module) strictly to preserve 100% byte-identity with the settled Dual-ISA Lean 4.37.0 verification receipts.",
+  "scope": {
+    "covers": "Pure-Init Lean 4.37.0 machine-checked soundness and rollback implications across six separate artifact tracks: (1) p1_wire (PW.wireSound, PW.LRAT.sound, PW.sound) for a bounded DTT + RUP-with-deletion wire format; (2) p3_direct (Direct.exactKernel, Direct.refSound, Direct.antiSpoof) for the 512-byte BF16 gate table and sequential abstract gate machine; (3) pr5_service (Unified.service, Unified.endToEnd, Unified.bytesToJudgments) from canonical 845-byte dual-plane BF16/NVFP4 images through nearest-even rounding and a shifted 1..256 recurrent operand stack to paired LRAT/DTT judgments; (4) p4_transactions (ProofWeight.bisimulation, ProofWeight.certified, Live.online) for incremental common-divisor shear checking with host-side proof-state rollback; (5) p6_search (Backwards.closed, Backwards.noFalse) for backward-walk soundness; and (6) pr3_batch (PW.equivalent, PW.rollback, PW.certified) for batched candidate selection.",
+    "does_not_cover": "No Lean theorem covers pretrained Qwen4-35B-A3B or Muse-Glimmer-1.5-30B weights, learned routers, CUDA or PyTorch runtime kernels, arbitrary long-context logits, full Lean or unrestricted RAT checking, model KV/DeltaNet state rollback (rollback cancels only an unpublished proof step), or refinement from p1_wire to p3_direct. Direct.isolate and Unified.retention are definitional rfl on disjoint pairs. Dual-ISA formal jobs were CPU-only (no GPU forward pass re-execution), and appendix_sparse (30 theorems) was not part of the Dual-ISA formal replay."
+  },
+  "packages": {
+    "p1_wire": {
+      "path": "lean/p1_wire",
+      "dual_isa_fresh": true,
+      "public_declarations": 17795,
+      "handwritten_theorems": 67,
+      "generated_shards_in_asset": "p1-generated-lean.tar.xz",
+      "generated_shard_count": 60,
+      "axiom_inventory_sha256": "28fb92a4d587ef3a8052b76cc32200aad385911e7f38a172749b2eea4890bd74",
+      "negative_controls": 48,
+      "negative_control_kind": "single_line_source_mutations",
+      "files_sha256": {
+        "Codec.lean": "b3054ff87801715f407cb5d43840fa71bbd949ed4c415a83fbf10e4d7fe627c2",
+        "Increment.lean": "d4ba9bc28049c2e259c029d1710506e4d99d74804d2792b5397b8c5a7bc91cf3",
+        "Kernel.lean": "92bc7f8d3d63898e8bffd9ffc81e9b1eaa5049d7f170d85ea077bb887f2fa2bd",
+        "Laws.lean": "3a83da2fbf4a6249719a8e1294801c77d13956fa5c22d7e0f452427658d89582",
+        "Main.lean": "0be9f19b80b1020e5bfcce225c63ffe3852cd68b1e5998a584fa40747f1ff0d1",
+        "Rup.lean": "e77fd9cced64271b461c279ce04a559226838599eb7588dd707e04e66ef18b40",
+        "Study.lean": "da2c70597f392c0a84a846c57da594f3aee84ee85562a4b74f9b59848ca28cfe",
+        "Weak.lean": "f1dd7a394ba300c9b40d7f98f011e9707c5955a9a3b2dea4c95b73361d9dd3af",
+        "Wire.lean": "e3b07a8ac445ab4371768e27cd33d282ff584fdc9cd481c1f745188a82bdd266"
+      },
+      "theorems_by_file": {
+        "Codec.lean": 2,
+        "Increment.lean": 3,
+        "Kernel.lean": 4,
+        "Laws.lean": 40,
+        "Main.lean": 0,
+        "Rup.lean": 11,
+        "Study.lean": 0,
+        "Weak.lean": 6,
+        "Wire.lean": 1
+      },
+      "axioms_by_theorem": {
+        "PW.sound": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.addLemma": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.reuse": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.packetSound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PW.grown": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.LRAT.startLive": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PW.LRAT.remaining": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PW.LRAT.noEmpty": [],
+        "PW.LRAT.force": [
+          "propext"
+        ],
+        "PW.LRAT.rupSound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PW.LRAT.deleted": [
+          "propext"
+        ],
+        "PW.LRAT.stepSound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PW.LRAT.rollback": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PW.LRAT.incremental": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PW.LRAT.runSound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PW.LRAT.sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PW.wireSound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "main": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PW.preserveEntry": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.Conv.weaken": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.HasType.weaken": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.storedBody": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.reusableBody": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.universal": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.checkDTTSound": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.installSound": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.installRollback": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.Laws.combine": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.Laws.reversed": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.Laws.beta": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.Laws.delta": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.Laws.base": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.Laws.recursive": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.Laws.transport": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.Laws.underBinder": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.Laws.piHead": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.Laws.bothSides": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.Laws.liftSucc": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.Laws.liftApp": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.Laws.changeMotive": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.Laws.changeProof": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.Laws.varLift": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.Laws.constant": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.Laws.natType": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.Laws.natZero": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.Laws.natSucc": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.Laws.natSelf": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.Laws.natEquality": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.Laws.natArrow": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.Laws.natApp": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.Laws.natPi": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.Laws.natCast": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.Laws.firstLemma": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.Laws.closedSound": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.Laws.extension": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.Laws.prefixStable": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.Laws.goodBatch": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.Laws.firstPage": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.Laws.packetValid": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PW.Laws.liftZero": [],
+        "PW.Laws.dropOne": [],
+        "PW.Laws.underLam": [],
+        "PW.Laws.protectBound": [],
+        "PW.Laws.propLevel": [],
+        "PW.Laws.stepLevel": [],
+        "PW.Laws.impredicative": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.Laws.sortBound": [
+          "Classical.choice",
+          "propext"
+        ]
+      }
+    },
+    "p3_direct": {
+      "path": "lean/p3_direct",
+      "dual_isa_fresh": true,
+      "public_declarations": 604,
+      "handwritten_theorems": 50,
+      "axiom_inventory_sha256": "7ce5c4859ea00023fff9968ff75b01ab175c6c397afc0bb2cc8c0586b8e6aa7b",
+      "negative_controls": 44,
+      "negative_control_kind": "localized_definition_spec_mutations",
+      "files_sha256": {
+        "Audit.lean": "098ef5b47df0e48bf7994dc8bfcb26d9ff3ce42979a70688ae8d48159d94314f",
+        "Compare.lean": "e0f0f9bc777d77c0b3a467c023b2cb2ddb48478ee171ac061016eedf88982a73",
+        "DTT.lean": "472d73a80389ccbad5871b19352e909e54988edb17bf7b84abfd817ae433ba10",
+        "Emit.lean": "994a906fea14df78d46774eccb1833ce1a8cf646a2e16f8d0b07147009c6d719",
+        "Gate.lean": "bec109b9837dcd71261fcfa72b750e86622a1431f4d1b8e5e42f659d24126700",
+        "LRAT.lean": "3c7bb4d78a0631cdcdd631a94bdf7c83547065acf8c9a6088c446ff951cc3788",
+        "Latch.lean": "857493cb90d278a212b17f3e387b0a7a1161b80305d414cb5d64f623b25a9e73"
+      },
+      "theorems_by_file": {
+        "Audit.lean": 0,
+        "Compare.lean": 1,
+        "DTT.lean": 23,
+        "Emit.lean": 1,
+        "Gate.lean": 12,
+        "LRAT.lean": 7,
+        "Latch.lean": 6
+      },
+      "axioms_by_theorem": {
+        "Direct.andS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.orS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.notS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.margins": [],
+        "Direct.capacity": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Direct.group": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.replicas": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Direct.image": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.machine": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.runGate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Direct.stack": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Direct.equivalent": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Direct.sameS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.D.atomS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.D.arrowS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.D.eqS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.D.variableS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.D.lambdaS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.D.applyS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.D.natTS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.D.zeroS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.D.succS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.D.recNS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.D.reflS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.D.substS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.D.convS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.D.constNS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.D.sortS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.D.piS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.D.pos": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.D.negS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.D.passS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.D.failS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.D.tyS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.D.sound": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.D.compiled": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Direct.L.eqLS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.L.hitS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.L.subS": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Direct.L.propagate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Direct.L.noModel": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Direct.L.sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Direct.L.compiled": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Direct.exactKernel": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Direct.refSound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Direct.safety": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Direct.clean": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.isolate": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.antiSpoof": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "parserSafe": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "p4_transactions": {
+      "path": "lean/p4_transactions",
+      "dual_isa_fresh": true,
+      "public_declarations": 179,
+      "handwritten_theorems": 25,
+      "axiom_inventory_sha256": "a1dc391e8ead1f80102f2858b1a2c73059e3d5cbdf2410bb7a7b98ef003ad4ae",
+      "negative_controls": 80,
+      "negative_control_kind": "batched_false_claim_decide",
+      "files_sha256": {
+        "Admission.lean": "5071094c7fde20cf41e7872ff82b35bbd17b38cafb1ce34a32097eb706df5997",
+        "Live.lean": "a87e980d282306165d25c2ccb5154262ea6e6d496bc611969aa0ddcd0d87a595",
+        "ProofWeight.lean": "6a57de257a5d5da39118cec81bbda341e7c743471611dd8e35482fdfb780530e"
+      },
+      "theorems_by_file": {
+        "Admission.lean": 11,
+        "Live.lean": 4,
+        "ProofWeight.lean": 10
+      },
+      "axioms_by_theorem": {
+        "ProofWeight.certified": [
+          "propext"
+        ],
+        "ProofWeight.sound": [
+          "propext"
+        ],
+        "ProofWeight.bisimulation": [
+          "propext"
+        ],
+        "ProofWeight.nested": [
+          "propext"
+        ],
+        "ProofWeight.library": [
+          "propext"
+        ],
+        "PWCert.admissionSound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PWCert.safeCommon": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PWCert.exactGate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PWCert.commutation": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PWCert.byteInverse": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Live.choice": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Live.online": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "p6_search": {
+      "path": "lean/p6_search",
+      "dual_isa_fresh": true,
+      "public_declarations": 1806,
+      "handwritten_theorems": 5,
+      "generated_task_theorems_in_emitted": 1311,
+      "axiom_inventory_sha256": "97ee6fbf190ce97682f16d066414827579dce6b88e44ca7448ebdbe2ce8387f9",
+      "negative_controls": 88,
+      "negative_control_kind": "per_task_ill_typed_derivations",
+      "files_sha256": {
+        "Emitted.lean": "883e1eea5ce8421f393397a2f9e3701f48d5e685bfc7f7a9a542d8c0c1622d65",
+        "Library.lean": "743fca77d362568b2426af0e34f83405ff39127dce724f8af3bab6902f175526",
+        "Oracle.lean": "64dfa4350d99094a672f75d9e17685daf4132ca022db0692e5d31bb60496c50c",
+        "Primitives.lean": "bb70be7e90602ca796765bfb6bf82999812ccdac0f431d7ea4d0cada6aacf344",
+        "Sound.lean": "e9dd63917d9903326effdc64151c9a7ba8f525d5e5f0d6da11fa38e7f555d522"
+      },
+      "theorems_by_file": {
+        "Emitted.lean": 1316,
+        "Library.lean": 440,
+        "Oracle.lean": 0,
+        "Primitives.lean": 352,
+        "Sound.lean": 5
+      },
+      "axioms_by_theorem": {}
+    },
+    "pr3_batch": {
+      "path": "lean/pr3_batch",
+      "dual_isa_fresh": true,
+      "public_declarations": 214,
+      "handwritten_theorems": 11,
+      "generated_emitted_theorems": 78,
+      "axiom_inventory_sha256": "44b3e83e258b2c506aad7c43cd781d12f5bc859f86144e66b20d1360fca2580d",
+      "negative_controls": 30,
+      "negative_control_kind": "isolated_namespace_source_mutations",
+      "files_sha256": {
+        "All.lean": "39dc481757db69056226e84b8a95d6bc7fa5c9dd745db97669149f1a680f8296",
+        "Batch.lean": "9756d989453e8c46b9c7a17357a1c98b2d16783aa44ab3dcedcc5325f0ced765",
+        "Closure.lean": "65697e159ed77818d003bd5ec96a4b5822db49a6c3af8de849c4d0a30605e4e1",
+        "Emitted.lean": "05fc27811ea30f509e6bedc59bed3fd694e4173e8f5ee640fbdae806d6a36dba"
+      },
+      "theorems_by_file": {
+        "All.lean": 0,
+        "Batch.lean": 11,
+        "Closure.lean": 0,
+        "Emitted.lean": 78
+      },
+      "axioms_by_theorem": {
+        "PW.equivalent": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.masking": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PW.sound": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.rollback": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.emptyRollback": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.commit": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.skip": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.priority": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.bounded": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PW.transfer": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PW.certified": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "P01.q1": [],
+        "P01.q3": [],
+        "P01.q4": [],
+        "P01.q6": [],
+        "P01.q7": [],
+        "P01.q8": [],
+        "P01.m2": [],
+        "P01.m3": [],
+        "P01.m7": [],
+        "P01.m8": [],
+        "P09.q8": [],
+        "P09.q3": [],
+        "P09.m6": [],
+        "P09.m8": [],
+        "P09.m3": [],
+        "P47.q2": [],
+        "P47.q3": [],
+        "P47.q6": [],
+        "P47.q7": [],
+        "P47.q8": [],
+        "P47.m1": [],
+        "P47.m2": [],
+        "P47.m3": [],
+        "P47.m6": [],
+        "P47.m7": [],
+        "P47.m8": [],
+        "P56.q6": [],
+        "P56.q7": [],
+        "P56.q8": [],
+        "P56.q1": [],
+        "P56.q2": [],
+        "P56.q3": [],
+        "P56.m6": [],
+        "P56.m7": [],
+        "P56.m8": [],
+        "P56.m1": [],
+        "P56.m2": [],
+        "P56.m3": [],
+        "P83.q8": [],
+        "P83.q3": [],
+        "P83.m8": [],
+        "P83.m3": [],
+        "P83.m6": []
+      }
+    },
+    "pr5_service": {
+      "path": "lean/pr5_service",
+      "dual_isa_fresh": true,
+      "public_declarations": 21599,
+      "raw_handwritten_theorems": 180,
+      "unique_paper_native_handwritten_theorems": 73,
+      "intra_duplicates_removed": 65,
+      "sibling_inherited_removed": 42,
+      "generated_external_declarations": 20004,
+      "axiom_inventory_sha256": "1b35628f48a9e6c3f61f06878aca0fd8a23889e40fbc788193a78c92812f8dfc",
+      "negative_controls": 103,
+      "negative_control_kind": "paired_false_claim_decide_kernel",
+      "files_sha256": {
+        "All.lean": "03fd67f0d0ef0a9b0af3aafbba3b28dce34e08e8966a1fa3098b25d9f53d4934",
+        "Bridge.lean": "f31b38c0bde8f828366c48d5b040b213d19d838ec8768e9b90b2d6da7e666b29",
+        "Checker.lean": "b790c9fb1547aa412b8d1ea0c07bc3941f0f03166fc1353e42baf3265476e76c",
+        "Compare.lean": "e0f0f9bc777d77c0b3a467c023b2cb2ddb48478ee171ac061016eedf88982a73",
+        "DTT.lean": "472d73a80389ccbad5871b19352e909e54988edb17bf7b84abfd817ae433ba10",
+        "Format.lean": "2a0f94b2bae9e452f0b7c47767b74e7e583ae4efa548b7fab218cd8a37f2cff6",
+        "Full.lean": "37b2a37d5cafaa5e0ac77cd24bc0df3906a5ce6f973c2677025555b8314f020b",
+        "Gate.lean": "bec109b9837dcd71261fcfa72b750e86622a1431f4d1b8e5e42f659d24126700",
+        "Image.lean": "62badd555ffc84d412cc5bc41a45050fcc8d2689b41196c1be3e4de64d876563",
+        "Independent.lean": "68b355ffad0028ca4c0316dae842b0892a1f10e14127e6ce89d13c074f3c46db",
+        "Interface.lean": "9b2abd16e9f6e736bf24eb4dc42ae846523fefbbf6b68db41ece5da79eb7f13b",
+        "Join.lean": "6954dddb3a617dec8312f568cb33872e83aad2e98ddd233f26d9d02d86b4d916",
+        "LRAT.lean": "3c7bb4d78a0631cdcdd631a94bdf7c83547065acf8c9a6088c446ff951cc3788",
+        "Latch.lean": "857493cb90d278a212b17f3e387b0a7a1161b80305d414cb5d64f623b25a9e73",
+        "Main.lean": "0b0e28e5caae46ee84f7bf9f4f42091414b930c9d5bd8c441136c14aac3f8a6d",
+        "Parser.lean": "863d82073d0aece4a59a452f7cf280e716e555c8059e69ac69d38bee9086fa47",
+        "Physical.lean": "33210c443a7128bacb728e3fd8a2c8410f53286abdc356c7c85e1572b783a026",
+        "Port.lean": "49c73bd15419850f6913d71222b3be7dea1bb4ea027a5366e71bd948c847a3ae",
+        "Readout.lean": "8a0d920cbcef8e37ca0a2b444e65b84b7b3fcc6481f5fefc8de8ba9dc7a2ac92",
+        "Rup.lean": "cc13c526a8e1e43f6fb14bd86869992fe5483893de54e80b48869f9deb26fedb",
+        "Stack.lean": "e752ca70fb440fae180560d630bccead8d112f778ca3fe3d5bbfefd5782ca948",
+        "Witness.lean": "454c8935366a09c45f786b8492732769e935e9d0075e2ed4d2f5f3e27969879f"
+      },
+      "theorems_by_file": {
+        "All.lean": 0,
+        "Bridge.lean": 7,
+        "Checker.lean": 11,
+        "Compare.lean": 1,
+        "DTT.lean": 23,
+        "Format.lean": 9,
+        "Full.lean": 4,
+        "Gate.lean": 12,
+        "Image.lean": 6,
+        "Independent.lean": 6,
+        "Interface.lean": 15,
+        "Join.lean": 8,
+        "LRAT.lean": 7,
+        "Latch.lean": 6,
+        "Main.lean": 1,
+        "Parser.lean": 1,
+        "Physical.lean": 7,
+        "Port.lean": 11,
+        "Readout.lean": 9,
+        "Rup.lean": 11,
+        "Stack.lean": 18,
+        "Witness.lean": 7
+      },
+      "axioms_by_theorem": {
+        "Unified.oneRow": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Unified.binades": [],
+        "Unified.unselected": [],
+        "Unified.captured": [],
+        "Unified.iffCut": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Unified.fixedCut": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Unified.offsetGain": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PW.taps": [],
+        "PW.exactPath": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PW.sharpMargin": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PW.marginCliff": [],
+        "PW.block": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PW.wireList": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PW.deployed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PW.guarded": [
+          "propext"
+        ],
+        "PW.bridge": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PW.hornSound": [
+          "Classical.choice",
+          "propext"
+        ],
+        "PW.noSpoof": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Direct.sameS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.D.atomS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.D.arrowS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.D.eqS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.D.variableS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.D.lambdaS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.D.applyS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.D.natTS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.D.zeroS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.D.succS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.D.recNS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.D.reflS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.D.substS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.D.convS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.D.constNS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.D.sortS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.D.piS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.D.pos": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.D.negS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.D.passS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.D.failS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.D.tyS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.D.sound": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.D.compiled": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PW.halfUnit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PW.width": [
+          "propext"
+        ],
+        "PW.consecutive": [],
+        "PW.scalarCliff": [],
+        "PW.exceptional": [
+          "propext"
+        ],
+        "PW.integerExact": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PW.alphabet": [],
+        "PW.group16": [],
+        "PW.rowBudget": [],
+        "Deep.got": [],
+        "Deep.sound": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Deep.addLemma": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Deep.reuse": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.andS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.orS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.notS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.margins": [],
+        "Direct.capacity": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Direct.group": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.replicas": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Direct.image": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.machine": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.runGate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Direct.stack": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Direct.equivalent": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Unified.parseCompile": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Unified.onlyImage": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Unified.table": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Unified.fromBank": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Unified.housing": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Unified.masked": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.D.direct": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Direct.D.propSound": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.L.byHints": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Direct.L.direct": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Direct.finalBridge": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Direct.arbitraryProps": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "S5.route_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "S5.pullback": [],
+        "S5.allSteps": [
+          "propext"
+        ],
+        "S5.reachable": [
+          "propext"
+        ],
+        "S5.readOnly": [
+          "Quot.sound",
+          "propext"
+        ],
+        "S5.selectedOnly": [
+          "Quot.sound"
+        ],
+        "S5.cells": [
+          "Quot.sound"
+        ],
+        "S5.denominator": [],
+        "S5.renorm": [
+          "propext"
+        ],
+        "S5.early": [],
+        "S5.shield": [],
+        "S5.obstruction": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "S5.radial": [
+          "propext"
+        ],
+        "S5.eps": [],
+        "S5.scaleMid": [],
+        "Unified.unified": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Unified.rawSafety": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Unified.bytesToJudgments": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Unified.injection": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Unified.retention": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Unified.transcript": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Unified.midpoint": [],
+        "Unified.fullSafety": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Direct.L.eqLS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.L.hitS": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.L.subS": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Direct.L.propagate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Direct.L.noModel": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Direct.L.sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Direct.L.compiled": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Direct.exactKernel": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Direct.refSound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Direct.safety": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Direct.clean": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.isolate": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Direct.antiSpoof": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Unified.publication": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "parserSafe": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Unified.slotBound": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Unified.preserves": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Unified.validPrefix": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Unified.indexed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Unified.embodied": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Unified.ballast": [],
+        "Unified.endToEnd": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Unified.localGrid": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Unified.corridor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Unified.bytePorts": [],
+        "Unified.signedExact": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Unified.exactPulse": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Unified.put": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Unified.fetch": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Unified.roundtrip": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Unified.selected": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Unified.disjoint": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Unified.footprint": [],
+        "Unified.smallSquare": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Unified.stable": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Unified.rms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Unified.scaled": [],
+        "Unified.readRefines": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Unified.writeRead": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Unified.replicas": [],
+        "Unified.routed": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Unified.service": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Deep.LRAT.startLive": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Deep.LRAT.remaining": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Deep.LRAT.noEmpty": [],
+        "Deep.LRAT.force": [
+          "propext"
+        ],
+        "Deep.LRAT.rupSound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Deep.LRAT.deleted": [
+          "propext"
+        ],
+        "Deep.LRAT.stepSound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Deep.LRAT.rollback": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Deep.LRAT.incremental": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Deep.LRAT.runSound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Deep.LRAT.sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Unified.bound": [],
+        "Unified.legal": [],
+        "Unified.recover": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Unified.overwrite": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Unified.allocate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Unified.stack": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Unified.perToken": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Unified.room": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Unified.capacity": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Unified.logical": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Unified.sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Unified.margin": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Unified.cliff": [],
+        "Unified.limit": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Unified.operational": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Unified.iffAccept": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Unified.rollback": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Unified.publish": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GB10.flip": [],
+        "GB10.strict": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "GB10.nibbles": [],
+        "GB10.erasedColumn": [
+          "propext"
+        ],
+        "GB10.dyadic": [],
+        "GB10.quiet": [],
+        "GB10.power": []
+      }
+    },
+    "appendix_sparse": {
+      "path": "lean/appendix_sparse",
+      "dual_isa_fresh": false,
+      "provenance_tier": "single_host_sealed_appendix_only",
+      "handwritten_theorems": 30,
+      "single_host_controls": 95,
+      "files_sha256": {
+        "Registers.lean": "3f0f94d5cc3c2102505489d9f66069498a36e73bb26ecbdec3a84f782e85745a",
+        "Sparse.lean": "e84b8f093bc48f9f2aa26fd871a6b8bf8106b93fba988fb9439ed85c744e2cd4",
+        "Tape.lean": "9fc7d3375721458b0e762a06d756aa24b08dadb6c13394f5a6eb548d582949c0"
+      },
+      "theorems_by_file": {
+        "Registers.lean": 6,
+        "Sparse.lean": 18,
+        "Tape.lean": 6
+      }
+    }
+  }
+}

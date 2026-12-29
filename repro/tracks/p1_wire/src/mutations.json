@@ -1,0 +1,202 @@
+{
+  "combine": [
+    5,
+    ".tr h k",
+    ".tr k h"
+  ],
+  "reversed": [
+    6,
+    ".sym h",
+    "h"
+  ],
+  "beta": [
+    7,
+    ".beta",
+    ".id"
+  ],
+  "delta": [
+    8,
+    ".delta h",
+    ".sym (.delta h)"
+  ],
+  "base": [
+    9,
+    ".iz",
+    ".isucc"
+  ],
+  "recursive": [
+    10,
+    ".isucc",
+    ".iz"
+  ],
+  "transport": [
+    11,
+    ".irefl",
+    ".id"
+  ],
+  "underBinder": [
+    12,
+    ".clam .id h",
+    ".clam h .id"
+  ],
+  "piHead": [
+    13,
+    ".cpi h .id",
+    ".cpi .id h"
+  ],
+  "bothSides": [
+    14,
+    ".ceq .id h h",
+    ".ceq .id h .id"
+  ],
+  "liftSucc": [
+    15,
+    ".cs h",
+    ".cs (.sym h)"
+  ],
+  "liftApp": [
+    16,
+    ".cap h .id",
+    ".cap .id h"
+  ],
+  "changeMotive": [
+    17,
+    ".cind h .id .id .id",
+    ".cind .id .id .id h"
+  ],
+  "changeProof": [
+    18,
+    ".csub .id .id .id h .id",
+    ".csub .id .id .id .id h"
+  ],
+  "varLift": [
+    19,
+    ".var h",
+    ".var (i := 0) h"
+  ],
+  "constant": [
+    20,
+    ".con h",
+    ".con (a := v) h"
+  ],
+  "natType": [
+    21,
+    ".nat",
+    ".zero"
+  ],
+  "natZero": [
+    22,
+    ".zero",
+    ".nat"
+  ],
+  "natSucc": [
+    23,
+    ".succ h .id",
+    "h"
+  ],
+  "natSelf": [
+    24,
+    ".refl .nat .id h .id",
+    ".refl .nat .id .zero .id"
+  ],
+  "natEquality": [
+    25,
+    ".eq .nat .id h .id k .id",
+    ".eq .nat .id k .id h .id"
+  ],
+  "natArrow": [
+    26,
+    ".lam .nat .id h",
+    ".lam .zero .id h"
+  ],
+  "natApp": [
+    27,
+    ".app h .id .zero .id",
+    ".app h .id .nat .id"
+  ],
+  "natPi": [
+    28,
+    ".pi .nat .id h .id",
+    ".pi .nat .id .nat .id"
+  ],
+  "natCast": [
+    29,
+    ".cast h .nat .id k",
+    ".cast h .nat .id (.sym k)"
+  ],
+  "firstLemma": [
+    30,
+    ".extend .empty h",
+    ".extend .empty .zero"
+  ],
+  "closedSound": [
+    31,
+    "sound g [] v a n h",
+    "sound g [] a v n h"
+  ],
+  "extension": [
+    32,
+    "addLemma h k",
+    "addLemma .empty k"
+  ],
+  "prefixStable": [
+    33,
+    "reuse h more c",
+    "reuse h [] c"
+  ],
+  "goodBatch": [
+    34,
+    "grown h .empty",
+    ".empty"
+  ],
+  "firstPage": [
+    35,
+    "by cases h with | push ht _ => exact ht",
+    "by cases h with | push ht _ => exact HasType.zero"
+  ],
+  "packetValid": [
+    36,
+    "packetSound bytes h",
+    "packetSound ByteArray.empty h"
+  ],
+  "liftZero": [
+    37,
+    "rfl",
+    "(show shift 1 1 (.v 0) = .v 0 from rfl)"
+  ],
+  "dropOne": [
+    38,
+    "rfl",
+    "(show inst .nat 1 (.v 1) = .nat from rfl)"
+  ],
+  "underLam": [
+    39,
+    "rfl",
+    "(show inst .z 0 (.lam .nat (.v 1)) = .lam .nat .z from rfl)"
+  ],
+  "protectBound": [
+    40,
+    "rfl",
+    "(show inst .z 0 (.v 0) = .z from rfl)"
+  ],
+  "propLevel": [
+    41,
+    "rfl",
+    "(show max 2 0 = 2 from rfl)"
+  ],
+  "stepLevel": [
+    42,
+    "rfl",
+    "(show lev 2 0 = 0 from rfl)"
+  ],
+  "impredicative": [
+    43,
+    ".pi (.sort (by decide)) .id (.eq .nat .id .zero .id .zero .id) .id",
+    ".pi (i := 2) (j := 1) (.sort (u := 1) (by decide)) .id .nat .id"
+  ],
+  "sortBound": [
+    44,
+    ".sort (by decide)",
+    ".sort (u := 1) (by decide)"
+  ]
+}

@@ -1,0 +1,70 @@
+name = "pr5_service"
+version = "1.0.0"
+defaultTargets = ["Gate", "Compare", "LRAT", "DTT", "Latch", "Parser", "Independent", "Format", "Checker", "Interface", "Witness", "Full", "Rup", "Port", "Image", "Stack", "Join", "Main", "Bridge", "Physical", "Readout"]
+moreLeanArgs = ["-DElab.async=false", "-Dlinter.defProp=false"]
+
+[[lean_lib]]
+name = "Gate"
+
+[[lean_lib]]
+name = "Compare"
+
+[[lean_lib]]
+name = "LRAT"
+
+[[lean_lib]]
+name = "DTT"
+
+[[lean_lib]]
+name = "Latch"
+
+[[lean_lib]]
+name = "Parser"
+
+[[lean_lib]]
+name = "Independent"
+
+[[lean_lib]]
+name = "Format"
+
+[[lean_lib]]
+name = "Checker"
+
+[[lean_lib]]
+name = "Interface"
+
+[[lean_lib]]
+name = "Witness"
+
+[[lean_lib]]
+name = "Full"
+
+[[lean_lib]]
+name = "Rup"
+
+[[lean_lib]]
+name = "Port"
+
+[[lean_lib]]
+name = "Image"
+
+[[lean_lib]]
+name = "Stack"
+
+[[lean_lib]]
+name = "Join"
+
+[[lean_lib]]
+name = "Main"
+
+[[lean_lib]]
+name = "Bridge"
+
+[[lean_lib]]
+name = "Physical"
+
+[[lean_lib]]
+name = "Readout"
+
+[[lean_lib]]
+name = "All"

@@ -1,0 +1,16 @@
+{
+ "seconds": 37.18224794790149,
+ "rssKiB": 36900,
+ "user": 18.117133,
+ "system": 0.35989699999999997,
+ "package_uj": [
+  "Permission denied",
+  "Permission denied"
+ ],
+ "command": [
+  "./lower",
+  "cases",
+  "panel"
+ ],
+ "rc": 0
+}

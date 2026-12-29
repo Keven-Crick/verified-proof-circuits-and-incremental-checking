@@ -1,0 +1,26 @@
+q first continuation after same singleton action, all eight histories
+arm 0, feedback 161, sum ns 789467868, P0/time 1.000
+arm 1, feedback 16, sum ns 495494683, P0/time 1.593
+arm 4, feedback 0, sum ns 443836965, P0/time 1.779
+arm 5, feedback 0, sum ns 450303240, P0/time 1.753
+K4 weighted >=100us 0/48, inclusive >=100us 0/48
+K8 weighted >=100us 0/42, inclusive >=100us 3/42
+arm 0, commits 6, below top one 0, initial ns 1906196403
+arm 2, commits 10, below top one 6, initial ns 1720074020
+arm 3, commits 18, below top one 12, initial ns 1724452082
+arm 6, commits 11, below top one 5, initial ns 1685464781
+arm 7, commits 11, below top one 6, initial ns 1700520055
+arm 8, commits 18, below top one 11, initial ns 1643355042
+m first continuation after same singleton action, all eight histories
+arm 0, feedback 179, sum ns 1454116165, P0/time 1.000
+arm 1, feedback 16, sum ns 1307955591, P0/time 1.112
+arm 4, feedback 0, sum ns 689448100, P0/time 2.109
+arm 5, feedback 0, sum ns 683492827, P0/time 2.127
+K4 weighted >=100us 2/62, inclusive >=100us 5/62
+K8 weighted >=100us 0/42, inclusive >=100us 3/42
+arm 0, commits 4, below top one 0, initial ns 3552910044
+arm 2, commits 16, below top one 9, initial ns 3578307316
+arm 3, commits 18, below top one 11, initial ns 3589346472
+arm 6, commits 16, below top one 7, initial ns 3566149345
+arm 7, commits 16, below top one 9, initial ns 3602920296
+arm 8, commits 18, below top one 11, initial ns 3553869227

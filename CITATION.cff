@@ -1,0 +1,211 @@
+cff-version: 1.2.0
+message: "If you use this manuscript, its six pure-Init Lean 4.37.0 verification packages, or its offline reproducibility suite, please cite it as below together with the foundational prior art listed under references."
+type: software
+title: "Verified Proof Circuits and Incremental Checking in Language-Model Inference"
+version: 1.0.0
+date-released: "2026-12-29"
+doi: "10.5281/zenodo.25762553"
+license: Apache-2.0
+repository-code: "https://github.com/Keven-Crick/verified-proof-circuits-and-incremental-checking"
+authors:
+  - family-names: "Crick"
+    given-names: "Keven"
+    email: "kevencrick@icloud.com"
+    orcid: "https://orcid.org/0009-0005-1705-5205"
+    affiliation: "Independent Researcher"
+keywords:
+  - "Lean 4"
+  - "formal verification"
+  - "proof checking"
+  - "LRAT"
+  - "weight-space programming"
+  - "incremental proof checking"
+  - "Qwen4-35B-A3B"
+  - "Muse-Glimmer-1.5-30B"
+  - "bfloat16"
+  - "NVFP4"
+references:
+  - type: software
+    title: "QLean: Training-Free In-Weights Lean 4 Proof Checker Compiled into Qwen3.5-4B"
+    authors:
+      - family-names: "Aslanoglu"
+        given-names: "Goktug"
+    year: 2026
+    url: "https://github.com/GoktugAslanoglu/QLean"
+  - type: software
+    title: "Leanify/1: Freestanding Lean 4 Kernel Compiled as RV32IM+Zba Firmware in Transformer Weights"
+    authors:
+      - family-names: "Dunn"
+        given-names: "Jarett"
+    year: 2026
+    url: "https://huggingface.co/staccs/Leanify-1-Kernel"
+  - type: article
+    title: "Succinct Certificates for Boolean Unsatisfiability: Tiny LRAT Proofs Using STARKs"
+    authors:
+      - family-names: "Katz"
+        given-names: "Guy"
+    year: 2026
+    url: "https://arxiv.org/abs/2612.12743v1"
+  - type: conference-paper
+    title: "Efficient Certified RAT Verification"
+    authors:
+      - family-names: "Cruz-Filipe"
+        given-names: "Luis"
+      - family-names: "Heule"
+        given-names: "Marijn J. H."
+      - family-names: "Hunt"
+        given-names: "Warren A."
+      - family-names: "Kaufmann"
+        given-names: "Matt"
+      - family-names: "Schneider-Kamp"
+        given-names: "Peter"
+    year: 2017
+    doi: "10.1007/978-3-319-63046-5_14"
+  - type: conference-paper
+    title: "The Lean 4 Theorem Prover and Programming Language"
+    authors:
+      - family-names: "de Moura"
+        given-names: "Leonardo"
+      - family-names: "Ullrich"
+        given-names: "Sebastian"
+    year: 2021
+    doi: "10.1007/978-3-030-79876-5_37"
+  - type: article
+    title: "Correct and Complete Type Checking and Certified Erasure for Coq, in Coq"
+    authors:
+      - family-names: "Sozeau"
+        given-names: "Matthieu"
+      - family-names: "Forster"
+        given-names: "Yannick"
+      - family-names: "Lennon-Bertrand"
+        given-names: "Meven"
+      - family-names: "Nielsen"
+        given-names: "Jakob"
+      - family-names: "Tabareau"
+        given-names: "Nicolas"
+      - family-names: "Winterhalter"
+        given-names: "Theo"
+    year: 2025
+    doi: "10.1145/3706056"
+  - type: article
+    title: "Verified Propagation Redundancy and Compositional UNSAT Checking in CakeML"
+    authors:
+      - family-names: "Tan"
+        given-names: "Yong Kiam"
+      - family-names: "Heule"
+        given-names: "Marijn J. H."
+      - family-names: "Myreen"
+        given-names: "Magnus O."
+    year: 2023
+    doi: "10.1007/s10009-022-00690-y"
+  - type: conference-paper
+    title: "Neural Network Compiler for Parallel High-Throughput Simulation of Digital Circuits"
+    authors:
+      - family-names: "Gavier"
+        given-names: "Ignacio"
+      - family-names: "Russell"
+        given-names: "Joshua"
+      - family-names: "Patel"
+        given-names: "Devdhar"
+      - family-names: "Rietman"
+        given-names: "Edward"
+      - family-names: "Siegelmann"
+        given-names: "Hava"
+    year: 2023
+    doi: "10.1109/ipdps54959.2023.00067"
+  - type: software
+    title: "Verified by Construction: Machine-Checked Proofs for Hand-Written Transformer Circuits and Their Composition"
+    authors:
+      - family-names: "Huang"
+        given-names: "Xintian"
+    year: 2026
+    doi: "10.5281/zenodo.23979055"
+  - type: software
+    title: "Grafting a Machine-Checked Adder and Multiplier into Qwen3.5-0.8B and -4B without Gradients or Weight Changes"
+    authors:
+      - family-names: "Huang"
+        given-names: "Xintian"
+    year: 2026
+    doi: "10.5281/zenodo.24519209"
+  - type: software
+    title: "Broken Gauge Invariance and a Single Activation Code in a Quantized Mixture of Experts"
+    authors:
+      - family-names: "Valeev"
+        given-names: "Amir"
+    year: 2026
+    doi: "10.5281/zenodo.25144534"
+  - type: software
+    title: "WeightForge: Prefill Routing and Route-Gated Steering for Local Language Model Inference"
+    authors:
+      - family-names: "Beveridge"
+        given-names: "David J."
+    year: 2026
+    doi: "10.5281/zenodo.24963068"
+  - type: software
+    title: "Machine-Checked Compilation and Weight-Editing Certificates for Block-Scaled NVFP4 Transformers"
+    authors:
+      - family-names: "Crick"
+        given-names: "Keven"
+    year: 2026
+    doi: "10.5281/zenodo.25734298"
+  - type: article
+    title: "QwenQPU: A Large Language Model with an Internal Quantum Processing Unit"
+    authors:
+      - family-names: "Zhao"
+        given-names: "Xi"
+      - family-names: "Lv"
+        given-names: "Jianhong"
+      - family-names: "Zhang"
+        given-names: "Xuejun"
+      - family-names: "Wu"
+        given-names: "Qisen"
+      - family-names: "Mu"
+        given-names: "Xiangxu"
+      - family-names: "Wang"
+        given-names: "Jingbo"
+      - family-names: "Wang"
+        given-names: "Ximo"
+      - family-names: "Yu"
+        given-names: "Yunlong"
+      - family-names: "Qin"
+        given-names: "Ji-Qian"
+    year: 2026
+    url: "https://arxiv.org/abs/2612.44012v1"
+  - type: article
+    title: "ModelRx: A Structured and Auditable Weight-Space Programming Framework for LLM Repair"
+    authors:
+      - family-names: "Zhu"
+        given-names: "Erenkai"
+      - family-names: "Li"
+        given-names: "Yang"
+      - family-names: "Wang"
+        given-names: "Xiaoxing"
+      - family-names: "Lin"
+        given-names: "Zehao"
+      - family-names: "Li"
+        given-names: "Yuexian"
+      - family-names: "Chen"
+        given-names: "Kai"
+      - family-names: "Yan"
+        given-names: "Junchi"
+    year: 2026
+    url: "https://arxiv.org/abs/2612.32829v1"
+  - type: article
+    title: "Weight-Space Programming Doesn't Replace Thinking, But It Can Decide When to Think: Steerable Activation Nudge Decoding"
+    authors:
+      - family-names: "Halloran"
+        given-names: "John T."
+    year: 2026
+    url: "https://arxiv.org/abs/2612.35187v1"
+  - type: software
+    title: "Qwen/Qwen4-35B-A3B"
+    authors:
+      - name: "Qwen Team"
+    year: 2026
+    url: "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+  - type: software
+    title: "meta-models/Muse-Glimmer-1.5-30B"
+    authors:
+      - name: "Meta Models"
+    year: 2026
+    url: "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"

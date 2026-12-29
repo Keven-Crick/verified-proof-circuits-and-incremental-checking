@@ -1,0 +1,3448 @@
+[
+ {
+  "context": "",
+  "tier": 3,
+  "goal": "∀ n : Nat, stride 20 34 n = 34 + 20*n",
+  "domain": "recursive Nat",
+  "rules": [
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ n : Nat, stride 20 34 n = 34 + 20*n → stride 20 34 (n+1) = 34 + 20*(n+1)",
+    "pre": [],
+    "term": "by\n  intro n ih\n  rw [stride, ih, Nat.mul_succ 20 n, Nat.add_assoc]"
+   },
+   {
+    "out": "stride 20 34 0 = 34 + 20*0",
+    "pre": [],
+    "term": "rfl"
+   },
+   {
+    "out": "∀ n : Nat, stride 20 34 n = 34 + 20*n",
+    "pre": [
+     "stride 20 34 0 = 34 + 20*0",
+     "∀ n : Nat, stride 20 34 n = 34 + 20*n → stride 20 34 (n+1) = 34 + 20*(n+1)"
+    ],
+    "term": "fun b s n => Nat.rec (motive := fun n => stride 20 34 n = 34 + 20*n) b s n"
+   }
+  ],
+  "types": [
+   "∀ n : Nat, stride 20 34 n = 34 + 20*n",
+   "∀ n : Nat, stride 20 34 n = 34 + 20*n → stride 20 34 (n+1) = 34 + 20*(n+1)",
+   "∀ n : Nat, n = n",
+   "stride 20 34 0 = 34 + 20*0"
+  ],
+  "neg": null,
+  "id": "P00"
+ },
+ {
+  "context": "",
+  "tier": 3,
+  "goal": "∀ n : Nat, stride 22 50 n = 50 + 22*n",
+  "domain": "recursive Nat",
+  "rules": [
+   {
+    "out": "∀ n : Nat, stride 22 50 n = 50 + 22*n",
+    "pre": [
+     "stride 22 50 0 = 50 + 22*0",
+     "∀ n : Nat, stride 22 50 n = 50 + 22*n → stride 22 50 (n+1) = 50 + 22*(n+1)"
+    ],
+    "term": "fun b s n => Nat.rec (motive := fun n => stride 22 50 n = 50 + 22*n) b s n"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ n : Nat, stride 22 50 n = 50 + 22*n → stride 22 50 (n+1) = 50 + 22*(n+1)",
+    "pre": [],
+    "term": "by\n  intro n ih\n  rw [stride, ih, Nat.mul_succ 22 n, Nat.add_assoc]"
+   },
+   {
+    "out": "stride 22 50 0 = 50 + 22*0",
+    "pre": [],
+    "term": "rfl"
+   }
+  ],
+  "types": [
+   "∀ n : Nat, stride 22 50 n = 50 + 22*n",
+   "stride 22 50 0 = 50 + 22*0",
+   "∀ n : Nat, stride 22 50 n = 50 + 22*n → stride 22 50 (n+1) = 50 + 22*(n+1)",
+   "∀ n : Nat, n = n"
+  ],
+  "neg": null,
+  "id": "P01"
+ },
+ {
+  "context": "",
+  "tier": 4,
+  "goal": "∀ v : Nat → Prop, (¬ v 721) → (¬(¬ v 721) ∨ (¬ v 877)) → ¬(¬ v 877) → False",
+  "domain": "unit resolution",
+  "rules": [
+   {
+    "out": "∀ v : Nat → Prop, (¬ v 721) → (¬(¬ v 721) ∨ (¬ v 877)) → ¬(¬ v 877) → ¬ v 721",
+    "pre": [],
+    "term": "fun _ h _ _ => h"
+   },
+   {
+    "out": "∀ v : Nat → Prop, (¬ v 721) → (¬(¬ v 721) ∨ (¬ v 877)) → ¬(¬ v 877) → False",
+    "pre": [
+     "∀ v : Nat → Prop, (¬ v 721) → (¬(¬ v 721) ∨ (¬ v 877)) → ¬(¬ v 877) → ¬ v 877"
+    ],
+    "term": "fun g v a c d => d (g v a c d)"
+   },
+   {
+    "out": "∀ v : Nat → Prop, (¬ v 721) → (¬(¬ v 721) ∨ (¬ v 877)) → ¬(¬ v 877) → ¬ v 877",
+    "pre": [
+     "∀ v : Nat → Prop, (¬ v 721) → (¬(¬ v 721) ∨ (¬ v 877)) → ¬(¬ v 877) → ¬ v 721"
+    ],
+    "term": "fun f v a c d => Or.elim c (fun na => False.elim (na (f v a c d))) (fun b => b)"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   }
+  ],
+  "types": [
+   "∀ v : Nat → Prop, (¬ v 721) → (¬(¬ v 721) ∨ (¬ v 877)) → ¬(¬ v 877) → ¬ v 877",
+   "∀ v : Nat → Prop, (¬ v 721) → (¬(¬ v 721) ∨ (¬ v 877)) → ¬(¬ v 877) → False",
+   "∀ v : Nat → Prop, (¬ v 721) → (¬(¬ v 721) ∨ (¬ v 877)) → ¬(¬ v 877) → ¬ v 721",
+   "∀ n : Nat, n = n"
+  ],
+  "neg": null,
+  "id": "P02"
+ },
+ {
+  "context": "",
+  "tier": 2,
+  "goal": "∀ x y z : Nat, x = y → y = z → (254*x ≤ 119) → (254*z ≤ 119)",
+  "domain": "substitution",
+  "rules": [
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ x y z : Nat, x = y → y = z → 254*x = 254*z",
+    "pre": [
+     "∀ x y z : Nat, x = y → y = z → x = z"
+    ],
+    "term": "fun f x y z a b => congrArg (fun t => 254*t) (f x y z a b)"
+   },
+   {
+    "out": "∀ x y z : Nat, x = y → y = z → (254*x ≤ 119) → (254*z ≤ 119)",
+    "pre": [
+     "∀ x y z : Nat, x = y → y = z → 254*x = 254*z"
+    ],
+    "term": "fun f x y z a b h => Eq.mp (congrArg (fun t : Nat => t ≤ 119) (f x y z a b)) h"
+   },
+   {
+    "out": "∀ x y z : Nat, x = y → y = z → x = z",
+    "pre": [],
+    "term": "fun _ _ _ a b => a.trans b"
+   }
+  ],
+  "types": [
+   "∀ x y z : Nat, x = y → y = z → 254*x = 254*z",
+   "∀ n : Nat, n = n",
+   "∀ x y z : Nat, x = y → y = z → x = z",
+   "∀ x y z : Nat, x = y → y = z → (254*x ≤ 119) → (254*z ≤ 119)"
+  ],
+  "neg": null,
+  "id": "P03"
+ },
+ {
+  "context": "",
+  "tier": 3,
+  "goal": "∀ n : Nat, stride 21 13 n = 13 + 21*n",
+  "domain": "recursive Nat",
+  "rules": [
+   {
+    "out": "∀ n : Nat, stride 21 13 n = 13 + 21*n → stride 21 13 (n+1) = 13 + 21*(n+1)",
+    "pre": [],
+    "term": "by\n  intro n ih\n  rw [stride, ih, Nat.mul_succ 21 n, Nat.add_assoc]"
+   },
+   {
+    "out": "∀ n : Nat, stride 21 13 n = 13 + 21*n",
+    "pre": [
+     "stride 21 13 0 = 13 + 21*0",
+     "∀ n : Nat, stride 21 13 n = 13 + 21*n → stride 21 13 (n+1) = 13 + 21*(n+1)"
+    ],
+    "term": "fun b s n => Nat.rec (motive := fun n => stride 21 13 n = 13 + 21*n) b s n"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "stride 21 13 0 = 13 + 21*0",
+    "pre": [],
+    "term": "rfl"
+   }
+  ],
+  "types": [
+   "∀ n : Nat, stride 21 13 n = 13 + 21*n → stride 21 13 (n+1) = 13 + 21*(n+1)",
+   "stride 21 13 0 = 13 + 21*0",
+   "∀ n : Nat, stride 21 13 n = 13 + 21*n",
+   "∀ n : Nat, n = n"
+  ],
+  "neg": null,
+  "id": "P04"
+ },
+ {
+  "context": "",
+  "tier": 4,
+  "goal": "∀ v : Nat → Prop, (v 948) → (¬(v 948) ∨ (¬ v 238)) → ¬(¬ v 238) → False",
+  "domain": "unit resolution",
+  "rules": [
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ v : Nat → Prop, (v 948) → (¬(v 948) ∨ (¬ v 238)) → ¬(¬ v 238) → False",
+    "pre": [
+     "∀ v : Nat → Prop, (v 948) → (¬(v 948) ∨ (¬ v 238)) → ¬(¬ v 238) → ¬ v 238"
+    ],
+    "term": "fun g v a c d => d (g v a c d)"
+   },
+   {
+    "out": "∀ v : Nat → Prop, (v 948) → (¬(v 948) ∨ (¬ v 238)) → ¬(¬ v 238) → v 948",
+    "pre": [],
+    "term": "fun _ h _ _ => h"
+   },
+   {
+    "out": "∀ v : Nat → Prop, (v 948) → (¬(v 948) ∨ (¬ v 238)) → ¬(¬ v 238) → ¬ v 238",
+    "pre": [
+     "∀ v : Nat → Prop, (v 948) → (¬(v 948) ∨ (¬ v 238)) → ¬(¬ v 238) → v 948"
+    ],
+    "term": "fun f v a c d => Or.elim c (fun na => False.elim (na (f v a c d))) (fun b => b)"
+   }
+  ],
+  "types": [
+   "∀ n : Nat, n = n",
+   "∀ v : Nat → Prop, (v 948) → (¬(v 948) ∨ (¬ v 238)) → ¬(¬ v 238) → v 948",
+   "∀ v : Nat → Prop, (v 948) → (¬(v 948) ∨ (¬ v 238)) → ¬(¬ v 238) → ¬ v 238",
+   "∀ v : Nat → Prop, (v 948) → (¬(v 948) ∨ (¬ v 238)) → ¬(¬ v 238) → False"
+  ],
+  "neg": null,
+  "id": "P05"
+ },
+ {
+  "context": "",
+  "tier": 4,
+  "goal": "∀ v : Nat → Prop, (v 4) → (¬(v 4) ∨ (¬ v 226)) → ¬(¬ v 226) → False",
+  "domain": "unit resolution",
+  "rules": [
+   {
+    "out": "∀ v : Nat → Prop, (v 4) → (¬(v 4) ∨ (¬ v 226)) → ¬(¬ v 226) → False",
+    "pre": [
+     "∀ v : Nat → Prop, (v 4) → (¬(v 4) ∨ (¬ v 226)) → ¬(¬ v 226) → ¬ v 226"
+    ],
+    "term": "fun g v a c d => d (g v a c d)"
+   },
+   {
+    "out": "∀ v : Nat → Prop, (v 4) → (¬(v 4) ∨ (¬ v 226)) → ¬(¬ v 226) → v 4",
+    "pre": [],
+    "term": "fun _ h _ _ => h"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ v : Nat → Prop, (v 4) → (¬(v 4) ∨ (¬ v 226)) → ¬(¬ v 226) → ¬ v 226",
+    "pre": [
+     "∀ v : Nat → Prop, (v 4) → (¬(v 4) ∨ (¬ v 226)) → ¬(¬ v 226) → v 4"
+    ],
+    "term": "fun f v a c d => Or.elim c (fun na => False.elim (na (f v a c d))) (fun b => b)"
+   }
+  ],
+  "types": [
+   "∀ v : Nat → Prop, (v 4) → (¬(v 4) ∨ (¬ v 226)) → ¬(¬ v 226) → False",
+   "∀ v : Nat → Prop, (v 4) → (¬(v 4) ∨ (¬ v 226)) → ¬(¬ v 226) → ¬ v 226",
+   "∀ n : Nat, n = n",
+   "∀ v : Nat → Prop, (v 4) → (¬(v 4) ∨ (¬ v 226)) → ¬(¬ v 226) → v 4"
+  ],
+  "neg": null,
+  "id": "P06"
+ },
+ {
+  "context": "",
+  "tier": 0,
+  "goal": "∀ n : Nat, n + 0 = n",
+  "domain": "Nat control",
+  "rules": [
+   {
+    "out": "True",
+    "pre": [],
+    "term": "True.intro"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "1 ≤ (3 : Nat)",
+    "pre": [],
+    "term": "by decide"
+   },
+   {
+    "out": "∀ n : Nat, n + 0 = n",
+    "pre": [],
+    "term": "Nat.add_zero"
+   }
+  ],
+  "types": [
+   "True",
+   "1 ≤ (3 : Nat)",
+   "∀ n : Nat, n + 0 = n",
+   "∀ n : Nat, n = n"
+  ],
+  "neg": null,
+  "id": "P07"
+ },
+ {
+  "context": "",
+  "tier": 4,
+  "goal": "∀ v : Nat → Prop, (¬ v 763) → (¬(¬ v 763) ∨ (¬ v 865)) → ¬(¬ v 865) → False",
+  "domain": "unit resolution",
+  "rules": [
+   {
+    "out": "∀ v : Nat → Prop, (¬ v 763) → (¬(¬ v 763) ∨ (¬ v 865)) → ¬(¬ v 865) → ¬ v 865",
+    "pre": [
+     "∀ v : Nat → Prop, (¬ v 763) → (¬(¬ v 763) ∨ (¬ v 865)) → ¬(¬ v 865) → ¬ v 763"
+    ],
+    "term": "fun f v a c d => Or.elim c (fun na => False.elim (na (f v a c d))) (fun b => b)"
+   },
+   {
+    "out": "∀ v : Nat → Prop, (¬ v 763) → (¬(¬ v 763) ∨ (¬ v 865)) → ¬(¬ v 865) → ¬ v 763",
+    "pre": [],
+    "term": "fun _ h _ _ => h"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ v : Nat → Prop, (¬ v 763) → (¬(¬ v 763) ∨ (¬ v 865)) → ¬(¬ v 865) → False",
+    "pre": [
+     "∀ v : Nat → Prop, (¬ v 763) → (¬(¬ v 763) ∨ (¬ v 865)) → ¬(¬ v 865) → ¬ v 865"
+    ],
+    "term": "fun g v a c d => d (g v a c d)"
+   }
+  ],
+  "types": [
+   "∀ n : Nat, n = n",
+   "∀ v : Nat → Prop, (¬ v 763) → (¬(¬ v 763) ∨ (¬ v 865)) → ¬(¬ v 865) → ¬ v 763",
+   "∀ v : Nat → Prop, (¬ v 763) → (¬(¬ v 763) ∨ (¬ v 865)) → ¬(¬ v 865) → ¬ v 865",
+   "∀ v : Nat → Prop, (¬ v 763) → (¬(¬ v 763) ∨ (¬ v 865)) → ¬(¬ v 865) → False"
+  ],
+  "neg": null,
+  "id": "P08"
+ },
+ {
+  "context": "",
+  "tier": 1,
+  "goal": "∀ (B : Nat → Type) (f : ∀ i, B i), (∃ y : B 897, f 897 = y) ∧ (∃ x : B 901, x = f 901)",
+  "domain": "dependent Pi",
+  "rules": [
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ (B : Nat → Type) (f : ∀ i, B i), (∃ y : B 897, f 897 = y) ∧ (∃ x : B 901, x = f 901)",
+    "pre": [
+     "∀ (B : Nat → Type) (f : ∀ i, B i), ∃ y : B 897, f 897 = y",
+     "∀ (B : Nat → Type) (f : ∀ i, B i), ∃ x : B 901, x = f 901"
+    ],
+    "term": "fun g h B f => ⟨g B f,h B f⟩"
+   },
+   {
+    "out": "∀ (B : Nat → Type) (f : ∀ i, B i), ∃ y : B 897, f 897 = y",
+    "pre": [],
+    "term": "fun B f => ⟨f 897,rfl⟩"
+   },
+   {
+    "out": "∀ (B : Nat → Type) (f : ∀ i, B i), ∃ x : B 901, x = f 901",
+    "pre": [],
+    "term": "fun B f => ⟨f 901,rfl⟩"
+   }
+  ],
+  "types": [
+   "∀ (B : Nat → Type) (f : ∀ i, B i), (∃ y : B 897, f 897 = y) ∧ (∃ x : B 901, x = f 901)",
+   "∀ n : Nat, n = n",
+   "∀ (B : Nat → Type) (f : ∀ i, B i), ∃ x : B 901, x = f 901",
+   "∀ (B : Nat → Type) (f : ∀ i, B i), ∃ y : B 897, f 897 = y"
+  ],
+  "neg": null,
+  "id": "P09"
+ },
+ {
+  "context": "",
+  "tier": 3,
+  "goal": "∀ n : Nat, stride 59 124 n = 124 + 59*n",
+  "domain": "recursive Nat",
+  "rules": [
+   {
+    "out": "stride 59 124 0 = 124 + 59*0",
+    "pre": [],
+    "term": "rfl"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ n : Nat, stride 59 124 n = 124 + 59*n → stride 59 124 (n+1) = 124 + 59*(n+1)",
+    "pre": [],
+    "term": "by\n  intro n ih\n  rw [stride, ih, Nat.mul_succ 59 n, Nat.add_assoc]"
+   },
+   {
+    "out": "∀ n : Nat, stride 59 124 n = 124 + 59*n",
+    "pre": [
+     "stride 59 124 0 = 124 + 59*0",
+     "∀ n : Nat, stride 59 124 n = 124 + 59*n → stride 59 124 (n+1) = 124 + 59*(n+1)"
+    ],
+    "term": "fun b s n => Nat.rec (motive := fun n => stride 59 124 n = 124 + 59*n) b s n"
+   }
+  ],
+  "types": [
+   "∀ n : Nat, stride 59 124 n = 124 + 59*n → stride 59 124 (n+1) = 124 + 59*(n+1)",
+   "∀ n : Nat, stride 59 124 n = 124 + 59*n",
+   "∀ n : Nat, n = n",
+   "stride 59 124 0 = 124 + 59*0"
+  ],
+  "neg": null,
+  "id": "P10"
+ },
+ {
+  "context": "",
+  "tier": 2,
+  "goal": "∀ x y z : Nat, x = y → y = z → (268*x ≤ 286) → (268*z ≤ 286)",
+  "domain": "substitution",
+  "rules": [
+   {
+    "out": "∀ x y z : Nat, x = y → y = z → x = z",
+    "pre": [],
+    "term": "fun _ _ _ a b => a.trans b"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ x y z : Nat, x = y → y = z → (268*x ≤ 286) → (268*z ≤ 286)",
+    "pre": [
+     "∀ x y z : Nat, x = y → y = z → 268*x = 268*z"
+    ],
+    "term": "fun f x y z a b h => Eq.mp (congrArg (fun t : Nat => t ≤ 286) (f x y z a b)) h"
+   },
+   {
+    "out": "∀ x y z : Nat, x = y → y = z → 268*x = 268*z",
+    "pre": [
+     "∀ x y z : Nat, x = y → y = z → x = z"
+    ],
+    "term": "fun f x y z a b => congrArg (fun t => 268*t) (f x y z a b)"
+   }
+  ],
+  "types": [
+   "∀ n : Nat, n = n",
+   "∀ x y z : Nat, x = y → y = z → x = z",
+   "∀ x y z : Nat, x = y → y = z → (268*x ≤ 286) → (268*z ≤ 286)",
+   "∀ x y z : Nat, x = y → y = z → 268*x = 268*z"
+  ],
+  "neg": null,
+  "id": "P11"
+ },
+ {
+  "context": "",
+  "tier": 2,
+  "goal": "∀ x y z : Nat, x = y → y = z → 67*x+41 = 67*z+41",
+  "domain": "congruence",
+  "rules": [
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ x y z : Nat, x = y → y = z → 67*x = 67*z",
+    "pre": [
+     "∀ x y z : Nat, x = y → y = z → x = z"
+    ],
+    "term": "fun f x y z a b => congrArg (fun t => 67*t) (f x y z a b)"
+   },
+   {
+    "out": "∀ x y z : Nat, x = y → y = z → x = z",
+    "pre": [],
+    "term": "fun _ _ _ a b => a.trans b"
+   },
+   {
+    "out": "∀ x y z : Nat, x = y → y = z → 67*x+41 = 67*z+41",
+    "pre": [
+     "∀ x y z : Nat, x = y → y = z → 67*x = 67*z"
+    ],
+    "term": "fun f x y z a b => congrArg (fun t => t+41) (f x y z a b)"
+   }
+  ],
+  "types": [
+   "∀ x y z : Nat, x = y → y = z → x = z",
+   "∀ x y z : Nat, x = y → y = z → 67*x = 67*z",
+   "∀ x y z : Nat, x = y → y = z → 67*x+41 = 67*z+41",
+   "∀ n : Nat, n = n"
+  ],
+  "neg": null,
+  "id": "P12"
+ },
+ {
+  "context": "",
+  "tier": 0,
+  "goal": "∀ m n : Nat, m + n = n + m",
+  "domain": "Nat control",
+  "rules": [
+   {
+    "out": "∀ m n : Nat, m + n = n + m",
+    "pre": [],
+    "term": "Nat.add_comm"
+   },
+   {
+    "out": "True",
+    "pre": [],
+    "term": "True.intro"
+   },
+   {
+    "out": "1 ≤ (3 : Nat)",
+    "pre": [],
+    "term": "by decide"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   }
+  ],
+  "types": [
+   "True",
+   "∀ n : Nat, n = n",
+   "∀ m n : Nat, m + n = n + m",
+   "1 ≤ (3 : Nat)"
+  ],
+  "neg": null,
+  "id": "P13"
+ },
+ {
+  "context": "",
+  "tier": 0,
+  "goal": "∀ n : Nat, Even (n * (n+1))",
+  "domain": "Even control",
+  "rules": [
+   {
+    "out": "Even (0 * (0+1))",
+    "pre": [],
+    "term": "⟨0,rfl⟩"
+   },
+   {
+    "out": "∀ n : Nat, Even (n * (n+1))",
+    "pre": [
+     "Even (0 * (0+1))",
+     "∀ n : Nat, Even (n * (n+1)) → Even ((n+1) * (n+1+1))"
+    ],
+    "term": "fun b s n => Nat.rec (motive := fun n => Even (n * (n+1))) b s n"
+   },
+   {
+    "out": "∀ n : Nat, Even (n * (n+1)) → Even ((n+1) * (n+1+1))",
+    "pre": [],
+    "term": "by\n  intro n ih\n  obtain ⟨k,h⟩ := ih\n  refine ⟨k+(n+1), ?_⟩\n  rw [Nat.mul_succ (n+1) (n+1), Nat.succ_mul n (n+1)]\n  omega"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   }
+  ],
+  "types": [
+   "∀ n : Nat, Even (n * (n+1)) → Even ((n+1) * (n+1+1))",
+   "Even (0 * (0+1))",
+   "∀ n : Nat, Even (n * (n+1))",
+   "∀ n : Nat, n = n"
+  ],
+  "neg": null,
+  "id": "P14"
+ },
+ {
+  "context": "",
+  "tier": -1,
+  "goal": "∀ n : Nat, n + 393 = n",
+  "domain": "refuted",
+  "rules": [
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ n : Nat, n + 393 = n",
+    "pre": [
+     "False"
+    ],
+    "term": "fun h => False.elim h"
+   },
+   {
+    "out": "393 ≤ 393+58",
+    "pre": [],
+    "term": "Nat.le_add_right _ _"
+   },
+   {
+    "out": "393 = 393",
+    "pre": [],
+    "term": "rfl"
+   }
+  ],
+  "types": [
+   "393 ≤ 393+58",
+   "393 = 393",
+   "False",
+   "∀ n : Nat, n + 393 = n",
+   "∀ n : Nat, n = n"
+  ],
+  "neg": "fun f => (by decide : ¬ (0 + 393 = 0)) (f 0)",
+  "id": "P15"
+ },
+ {
+  "context": "",
+  "tier": 4,
+  "goal": "∀ v : Nat → Prop, (v 741) → (¬(v 741) ∨ (v 839)) → ¬(v 839) → False",
+  "domain": "unit resolution",
+  "rules": [
+   {
+    "out": "∀ v : Nat → Prop, (v 741) → (¬(v 741) ∨ (v 839)) → ¬(v 839) → False",
+    "pre": [
+     "∀ v : Nat → Prop, (v 741) → (¬(v 741) ∨ (v 839)) → ¬(v 839) → v 839"
+    ],
+    "term": "fun g v a c d => d (g v a c d)"
+   },
+   {
+    "out": "∀ v : Nat → Prop, (v 741) → (¬(v 741) ∨ (v 839)) → ¬(v 839) → v 741",
+    "pre": [],
+    "term": "fun _ h _ _ => h"
+   },
+   {
+    "out": "∀ v : Nat → Prop, (v 741) → (¬(v 741) ∨ (v 839)) → ¬(v 839) → v 839",
+    "pre": [
+     "∀ v : Nat → Prop, (v 741) → (¬(v 741) ∨ (v 839)) → ¬(v 839) → v 741"
+    ],
+    "term": "fun f v a c d => Or.elim c (fun na => False.elim (na (f v a c d))) (fun b => b)"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   }
+  ],
+  "types": [
+   "∀ v : Nat → Prop, (v 741) → (¬(v 741) ∨ (v 839)) → ¬(v 839) → v 741",
+   "∀ v : Nat → Prop, (v 741) → (¬(v 741) ∨ (v 839)) → ¬(v 839) → v 839",
+   "∀ n : Nat, n = n",
+   "∀ v : Nat → Prop, (v 741) → (¬(v 741) ∨ (v 839)) → ¬(v 839) → False"
+  ],
+  "neg": null,
+  "id": "P16"
+ },
+ {
+  "context": "",
+  "tier": -1,
+  "goal": "∀ n : Nat, n + 180 = n",
+  "domain": "refuted",
+  "rules": [
+   {
+    "out": "180 = 180",
+    "pre": [],
+    "term": "rfl"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "180 ≤ 180+430",
+    "pre": [],
+    "term": "Nat.le_add_right _ _"
+   },
+   {
+    "out": "∀ n : Nat, n + 180 = n",
+    "pre": [
+     "False"
+    ],
+    "term": "fun h => False.elim h"
+   }
+  ],
+  "types": [
+   "180 = 180",
+   "∀ n : Nat, n = n",
+   "False",
+   "180 ≤ 180+430",
+   "∀ n : Nat, n + 180 = n"
+  ],
+  "neg": "fun f => (by decide : ¬ (0 + 180 = 0)) (f 0)",
+  "id": "P17"
+ },
+ {
+  "context": "",
+  "tier": 0,
+  "goal": "∀ m n p : Nat, m + n + p = m + (n+p)",
+  "domain": "Nat control",
+  "rules": [
+   {
+    "out": "1 ≤ (3 : Nat)",
+    "pre": [],
+    "term": "by decide"
+   },
+   {
+    "out": "∀ m n p : Nat, m + n + p = m + (n+p)",
+    "pre": [],
+    "term": "Nat.add_assoc"
+   },
+   {
+    "out": "True",
+    "pre": [],
+    "term": "True.intro"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   }
+  ],
+  "types": [
+   "∀ m n p : Nat, m + n + p = m + (n+p)",
+   "True",
+   "∀ n : Nat, n = n",
+   "1 ≤ (3 : Nat)"
+  ],
+  "neg": null,
+  "id": "P18"
+ },
+ {
+  "context": "",
+  "tier": 0,
+  "goal": "∀ P Q R : Prop, (P → Q) → (Q → R) → P → R",
+  "domain": "regression",
+  "rules": [
+   {
+    "out": "∀ P Q R : Prop, (P → Q) → (Q → R) → P → R",
+    "pre": [],
+    "term": "fun _ _ _ f g x => g (f x)"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "1 ≤ (3 : Nat)",
+    "pre": [],
+    "term": "by decide"
+   },
+   {
+    "out": "True",
+    "pre": [],
+    "term": "True.intro"
+   }
+  ],
+  "types": [
+   "1 ≤ (3 : Nat)",
+   "∀ P Q R : Prop, (P → Q) → (Q → R) → P → R",
+   "True",
+   "∀ n : Nat, n = n"
+  ],
+  "neg": null,
+  "id": "P19"
+ },
+ {
+  "context": "",
+  "tier": 1,
+  "goal": "∀ (P : Nat → Prop), P 248 → (P 248 → P 669) → (P 669 → P 955) → P 955",
+  "domain": "implications",
+  "rules": [
+   {
+    "out": "∀ (P : Nat → Prop), P 248 → (P 248 → P 669) → (P 669 → P 955) → P 248",
+    "pre": [],
+    "term": "fun _ x _ _ => x"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ (P : Nat → Prop), P 248 → (P 248 → P 669) → (P 669 → P 955) → P 955",
+    "pre": [
+     "∀ (P : Nat → Prop), P 248 → (P 248 → P 669) → (P 669 → P 955) → P 669"
+    ],
+    "term": "fun f P h a b => b (f P h a b)"
+   },
+   {
+    "out": "∀ (P : Nat → Prop), P 248 → (P 248 → P 669) → (P 669 → P 955) → P 669",
+    "pre": [
+     "∀ (P : Nat → Prop), P 248 → (P 248 → P 669) → (P 669 → P 955) → P 248"
+    ],
+    "term": "fun f P h a b => a (f P h a b)"
+   }
+  ],
+  "types": [
+   "∀ n : Nat, n = n",
+   "∀ (P : Nat → Prop), P 248 → (P 248 → P 669) → (P 669 → P 955) → P 669",
+   "∀ (P : Nat → Prop), P 248 → (P 248 → P 669) → (P 669 → P 955) → P 955",
+   "∀ (P : Nat → Prop), P 248 → (P 248 → P 669) → (P 669 → P 955) → P 248"
+  ],
+  "neg": null,
+  "id": "P20"
+ },
+ {
+  "context": "",
+  "tier": 2,
+  "goal": "∀ x y z : Nat, x = y → y = z → 288*x+24 = 288*z+24",
+  "domain": "congruence",
+  "rules": [
+   {
+    "out": "∀ x y z : Nat, x = y → y = z → x = z",
+    "pre": [],
+    "term": "fun _ _ _ a b => a.trans b"
+   },
+   {
+    "out": "∀ x y z : Nat, x = y → y = z → 288*x = 288*z",
+    "pre": [
+     "∀ x y z : Nat, x = y → y = z → x = z"
+    ],
+    "term": "fun f x y z a b => congrArg (fun t => 288*t) (f x y z a b)"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ x y z : Nat, x = y → y = z → 288*x+24 = 288*z+24",
+    "pre": [
+     "∀ x y z : Nat, x = y → y = z → 288*x = 288*z"
+    ],
+    "term": "fun f x y z a b => congrArg (fun t => t+24) (f x y z a b)"
+   }
+  ],
+  "types": [
+   "∀ x y z : Nat, x = y → y = z → x = z",
+   "∀ x y z : Nat, x = y → y = z → 288*x = 288*z",
+   "∀ x y z : Nat, x = y → y = z → 288*x+24 = 288*z+24",
+   "∀ n : Nat, n = n"
+  ],
+  "neg": null,
+  "id": "P21"
+ },
+ {
+  "context": "",
+  "tier": 0,
+  "goal": "∀ P : Prop, P → P",
+  "domain": "regression",
+  "rules": [
+   {
+    "out": "1 ≤ (3 : Nat)",
+    "pre": [],
+    "term": "by decide"
+   },
+   {
+    "out": "True",
+    "pre": [],
+    "term": "True.intro"
+   },
+   {
+    "out": "∀ P : Prop, P → P",
+    "pre": [],
+    "term": "fun _ h => h"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   }
+  ],
+  "types": [
+   "True",
+   "∀ P : Prop, P → P",
+   "1 ≤ (3 : Nat)",
+   "∀ n : Nat, n = n"
+  ],
+  "neg": null,
+  "id": "P22"
+ },
+ {
+  "context": "",
+  "tier": 3,
+  "goal": "∀ n : Nat, stride 99 53 n = 53 + 99*n",
+  "domain": "recursive Nat",
+  "rules": [
+   {
+    "out": "∀ n : Nat, stride 99 53 n = 53 + 99*n → stride 99 53 (n+1) = 53 + 99*(n+1)",
+    "pre": [],
+    "term": "by\n  intro n ih\n  rw [stride, ih, Nat.mul_succ 99 n, Nat.add_assoc]"
+   },
+   {
+    "out": "stride 99 53 0 = 53 + 99*0",
+    "pre": [],
+    "term": "rfl"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ n : Nat, stride 99 53 n = 53 + 99*n",
+    "pre": [
+     "stride 99 53 0 = 53 + 99*0",
+     "∀ n : Nat, stride 99 53 n = 53 + 99*n → stride 99 53 (n+1) = 53 + 99*(n+1)"
+    ],
+    "term": "fun b s n => Nat.rec (motive := fun n => stride 99 53 n = 53 + 99*n) b s n"
+   }
+  ],
+  "types": [
+   "∀ n : Nat, stride 99 53 n = 53 + 99*n → stride 99 53 (n+1) = 53 + 99*(n+1)",
+   "∀ n : Nat, stride 99 53 n = 53 + 99*n",
+   "∀ n : Nat, n = n",
+   "stride 99 53 0 = 53 + 99*0"
+  ],
+  "neg": null,
+  "id": "P23"
+ },
+ {
+  "context": "",
+  "tier": 3,
+  "goal": "∀ n : Nat, stride 43 78 n = 78 + 43*n",
+  "domain": "recursive Nat",
+  "rules": [
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ n : Nat, stride 43 78 n = 78 + 43*n → stride 43 78 (n+1) = 78 + 43*(n+1)",
+    "pre": [],
+    "term": "by\n  intro n ih\n  rw [stride, ih, Nat.mul_succ 43 n, Nat.add_assoc]"
+   },
+   {
+    "out": "stride 43 78 0 = 78 + 43*0",
+    "pre": [],
+    "term": "rfl"
+   },
+   {
+    "out": "∀ n : Nat, stride 43 78 n = 78 + 43*n",
+    "pre": [
+     "stride 43 78 0 = 78 + 43*0",
+     "∀ n : Nat, stride 43 78 n = 78 + 43*n → stride 43 78 (n+1) = 78 + 43*(n+1)"
+    ],
+    "term": "fun b s n => Nat.rec (motive := fun n => stride 43 78 n = 78 + 43*n) b s n"
+   }
+  ],
+  "types": [
+   "∀ n : Nat, stride 43 78 n = 78 + 43*n → stride 43 78 (n+1) = 78 + 43*(n+1)",
+   "stride 43 78 0 = 78 + 43*0",
+   "∀ n : Nat, n = n",
+   "∀ n : Nat, stride 43 78 n = 78 + 43*n"
+  ],
+  "neg": null,
+  "id": "P24"
+ },
+ {
+  "context": "",
+  "tier": -1,
+  "goal": "∀ v : Nat → Prop, v 215 → (¬v 215 ∨ v 175) → v 175 → False",
+  "domain": "refuted",
+  "rules": [
+   {
+    "out": "∀ v : Nat → Prop, v 215 → (¬v 215 ∨ v 175) → v 175 → False",
+    "pre": [
+     "False"
+    ],
+    "term": "fun h => False.elim h"
+   },
+   {
+    "out": "215 = 215",
+    "pre": [],
+    "term": "rfl"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "215 ≤ 215+175",
+    "pre": [],
+    "term": "Nat.le_add_right _ _"
+   }
+  ],
+  "types": [
+   "∀ n : Nat, n = n",
+   "∀ v : Nat → Prop, v 215 → (¬v 215 ∨ v 175) → v 175 → False",
+   "215 = 215",
+   "False",
+   "215 ≤ 215+175"
+  ],
+  "neg": "fun f => f (fun _ => True) True.intro (Or.inr True.intro) True.intro",
+  "id": "P25"
+ },
+ {
+  "context": "",
+  "tier": 2,
+  "goal": "∀ x y z : Nat, x = y → y = z → 87*x+257 = 87*z+257",
+  "domain": "congruence",
+  "rules": [
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ x y z : Nat, x = y → y = z → x = z",
+    "pre": [],
+    "term": "fun _ _ _ a b => a.trans b"
+   },
+   {
+    "out": "∀ x y z : Nat, x = y → y = z → 87*x+257 = 87*z+257",
+    "pre": [
+     "∀ x y z : Nat, x = y → y = z → 87*x = 87*z"
+    ],
+    "term": "fun f x y z a b => congrArg (fun t => t+257) (f x y z a b)"
+   },
+   {
+    "out": "∀ x y z : Nat, x = y → y = z → 87*x = 87*z",
+    "pre": [
+     "∀ x y z : Nat, x = y → y = z → x = z"
+    ],
+    "term": "fun f x y z a b => congrArg (fun t => 87*t) (f x y z a b)"
+   }
+  ],
+  "types": [
+   "∀ x y z : Nat, x = y → y = z → x = z",
+   "∀ x y z : Nat, x = y → y = z → 87*x+257 = 87*z+257",
+   "∀ x y z : Nat, x = y → y = z → 87*x = 87*z",
+   "∀ n : Nat, n = n"
+  ],
+  "neg": null,
+  "id": "P26"
+ },
+ {
+  "context": "",
+  "tier": 2,
+  "goal": "∀ x y z : Nat, x = y → y = z → (263*x ≤ 161) → (263*z ≤ 161)",
+  "domain": "substitution",
+  "rules": [
+   {
+    "out": "∀ x y z : Nat, x = y → y = z → 263*x = 263*z",
+    "pre": [
+     "∀ x y z : Nat, x = y → y = z → x = z"
+    ],
+    "term": "fun f x y z a b => congrArg (fun t => 263*t) (f x y z a b)"
+   },
+   {
+    "out": "∀ x y z : Nat, x = y → y = z → (263*x ≤ 161) → (263*z ≤ 161)",
+    "pre": [
+     "∀ x y z : Nat, x = y → y = z → 263*x = 263*z"
+    ],
+    "term": "fun f x y z a b h => Eq.mp (congrArg (fun t : Nat => t ≤ 161) (f x y z a b)) h"
+   },
+   {
+    "out": "∀ x y z : Nat, x = y → y = z → x = z",
+    "pre": [],
+    "term": "fun _ _ _ a b => a.trans b"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   }
+  ],
+  "types": [
+   "∀ n : Nat, n = n",
+   "∀ x y z : Nat, x = y → y = z → x = z",
+   "∀ x y z : Nat, x = y → y = z → 263*x = 263*z",
+   "∀ x y z : Nat, x = y → y = z → (263*x ≤ 161) → (263*z ≤ 161)"
+  ],
+  "neg": null,
+  "id": "P27"
+ },
+ {
+  "context": "",
+  "tier": 4,
+  "goal": "∀ v : Nat → Prop, (v 200) → (¬(v 200) ∨ (v 892)) → ¬(v 892) → False",
+  "domain": "unit resolution",
+  "rules": [
+   {
+    "out": "∀ v : Nat → Prop, (v 200) → (¬(v 200) ∨ (v 892)) → ¬(v 892) → v 892",
+    "pre": [
+     "∀ v : Nat → Prop, (v 200) → (¬(v 200) ∨ (v 892)) → ¬(v 892) → v 200"
+    ],
+    "term": "fun f v a c d => Or.elim c (fun na => False.elim (na (f v a c d))) (fun b => b)"
+   },
+   {
+    "out": "∀ v : Nat → Prop, (v 200) → (¬(v 200) ∨ (v 892)) → ¬(v 892) → False",
+    "pre": [
+     "∀ v : Nat → Prop, (v 200) → (¬(v 200) ∨ (v 892)) → ¬(v 892) → v 892"
+    ],
+    "term": "fun g v a c d => d (g v a c d)"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ v : Nat → Prop, (v 200) → (¬(v 200) ∨ (v 892)) → ¬(v 892) → v 200",
+    "pre": [],
+    "term": "fun _ h _ _ => h"
+   }
+  ],
+  "types": [
+   "∀ v : Nat → Prop, (v 200) → (¬(v 200) ∨ (v 892)) → ¬(v 892) → False",
+   "∀ n : Nat, n = n",
+   "∀ v : Nat → Prop, (v 200) → (¬(v 200) ∨ (v 892)) → ¬(v 892) → v 200",
+   "∀ v : Nat → Prop, (v 200) → (¬(v 200) ∨ (v 892)) → ¬(v 892) → v 892"
+  ],
+  "neg": null,
+  "id": "P28"
+ },
+ {
+  "context": "",
+  "tier": 4,
+  "goal": "∀ v : Nat → Prop, (¬ v 750) → (¬(¬ v 750) ∨ (¬ v 119)) → ¬(¬ v 119) → False",
+  "domain": "unit resolution",
+  "rules": [
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ v : Nat → Prop, (¬ v 750) → (¬(¬ v 750) ∨ (¬ v 119)) → ¬(¬ v 119) → False",
+    "pre": [
+     "∀ v : Nat → Prop, (¬ v 750) → (¬(¬ v 750) ∨ (¬ v 119)) → ¬(¬ v 119) → ¬ v 119"
+    ],
+    "term": "fun g v a c d => d (g v a c d)"
+   },
+   {
+    "out": "∀ v : Nat → Prop, (¬ v 750) → (¬(¬ v 750) ∨ (¬ v 119)) → ¬(¬ v 119) → ¬ v 750",
+    "pre": [],
+    "term": "fun _ h _ _ => h"
+   },
+   {
+    "out": "∀ v : Nat → Prop, (¬ v 750) → (¬(¬ v 750) ∨ (¬ v 119)) → ¬(¬ v 119) → ¬ v 119",
+    "pre": [
+     "∀ v : Nat → Prop, (¬ v 750) → (¬(¬ v 750) ∨ (¬ v 119)) → ¬(¬ v 119) → ¬ v 750"
+    ],
+    "term": "fun f v a c d => Or.elim c (fun na => False.elim (na (f v a c d))) (fun b => b)"
+   }
+  ],
+  "types": [
+   "∀ v : Nat → Prop, (¬ v 750) → (¬(¬ v 750) ∨ (¬ v 119)) → ¬(¬ v 119) → ¬ v 750",
+   "∀ v : Nat → Prop, (¬ v 750) → (¬(¬ v 750) ∨ (¬ v 119)) → ¬(¬ v 119) → ¬ v 119",
+   "∀ v : Nat → Prop, (¬ v 750) → (¬(¬ v 750) ∨ (¬ v 119)) → ¬(¬ v 119) → False",
+   "∀ n : Nat, n = n"
+  ],
+  "neg": null,
+  "id": "P29"
+ },
+ {
+  "context": "",
+  "tier": 3,
+  "goal": "∀ n : Nat, stride 68 54 n = 54 + 68*n",
+  "domain": "recursive Nat",
+  "rules": [
+   {
+    "out": "stride 68 54 0 = 54 + 68*0",
+    "pre": [],
+    "term": "rfl"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ n : Nat, stride 68 54 n = 54 + 68*n",
+    "pre": [
+     "stride 68 54 0 = 54 + 68*0",
+     "∀ n : Nat, stride 68 54 n = 54 + 68*n → stride 68 54 (n+1) = 54 + 68*(n+1)"
+    ],
+    "term": "fun b s n => Nat.rec (motive := fun n => stride 68 54 n = 54 + 68*n) b s n"
+   },
+   {
+    "out": "∀ n : Nat, stride 68 54 n = 54 + 68*n → stride 68 54 (n+1) = 54 + 68*(n+1)",
+    "pre": [],
+    "term": "by\n  intro n ih\n  rw [stride, ih, Nat.mul_succ 68 n, Nat.add_assoc]"
+   }
+  ],
+  "types": [
+   "∀ n : Nat, stride 68 54 n = 54 + 68*n",
+   "∀ n : Nat, n = n",
+   "∀ n : Nat, stride 68 54 n = 54 + 68*n → stride 68 54 (n+1) = 54 + 68*(n+1)",
+   "stride 68 54 0 = 54 + 68*0"
+  ],
+  "neg": null,
+  "id": "P30"
+ },
+ {
+  "context": "",
+  "tier": 1,
+  "goal": "∀ (P : Nat → Prop), P 63 → (P 63 → P 839) → (P 839 → P 344) → P 344",
+  "domain": "implications",
+  "rules": [
+   {
+    "out": "∀ (P : Nat → Prop), P 63 → (P 63 → P 839) → (P 839 → P 344) → P 839",
+    "pre": [
+     "∀ (P : Nat → Prop), P 63 → (P 63 → P 839) → (P 839 → P 344) → P 63"
+    ],
+    "term": "fun f P h a b => a (f P h a b)"
+   },
+   {
+    "out": "∀ (P : Nat → Prop), P 63 → (P 63 → P 839) → (P 839 → P 344) → P 63",
+    "pre": [],
+    "term": "fun _ x _ _ => x"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ (P : Nat → Prop), P 63 → (P 63 → P 839) → (P 839 → P 344) → P 344",
+    "pre": [
+     "∀ (P : Nat → Prop), P 63 → (P 63 → P 839) → (P 839 → P 344) → P 839"
+    ],
+    "term": "fun f P h a b => b (f P h a b)"
+   }
+  ],
+  "types": [
+   "∀ n : Nat, n = n",
+   "∀ (P : Nat → Prop), P 63 → (P 63 → P 839) → (P 839 → P 344) → P 839",
+   "∀ (P : Nat → Prop), P 63 → (P 63 → P 839) → (P 839 → P 344) → P 63",
+   "∀ (P : Nat → Prop), P 63 → (P 63 → P 839) → (P 839 → P 344) → P 344"
+  ],
+  "neg": null,
+  "id": "P31"
+ },
+ {
+  "context": "",
+  "tier": -1,
+  "goal": "stride 456 100 0 = 456",
+  "domain": "refuted",
+  "rules": [
+   {
+    "out": "100 ≤ 100+456",
+    "pre": [],
+    "term": "Nat.le_add_right _ _"
+   },
+   {
+    "out": "100 = 100",
+    "pre": [],
+    "term": "rfl"
+   },
+   {
+    "out": "stride 456 100 0 = 456",
+    "pre": [
+     "False"
+    ],
+    "term": "fun h => False.elim h"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   }
+  ],
+  "types": [
+   "100 = 100",
+   "100 ≤ 100+456",
+   "stride 456 100 0 = 456",
+   "∀ n : Nat, n = n",
+   "False"
+  ],
+  "neg": "by decide",
+  "id": "P32"
+ },
+ {
+  "context": "",
+  "tier": 3,
+  "goal": "∀ n : Nat, stride 72 131 n = 131 + 72*n",
+  "domain": "recursive Nat",
+  "rules": [
+   {
+    "out": "∀ n : Nat, stride 72 131 n = 131 + 72*n → stride 72 131 (n+1) = 131 + 72*(n+1)",
+    "pre": [],
+    "term": "by\n  intro n ih\n  rw [stride, ih, Nat.mul_succ 72 n, Nat.add_assoc]"
+   },
+   {
+    "out": "∀ n : Nat, stride 72 131 n = 131 + 72*n",
+    "pre": [
+     "stride 72 131 0 = 131 + 72*0",
+     "∀ n : Nat, stride 72 131 n = 131 + 72*n → stride 72 131 (n+1) = 131 + 72*(n+1)"
+    ],
+    "term": "fun b s n => Nat.rec (motive := fun n => stride 72 131 n = 131 + 72*n) b s n"
+   },
+   {
+    "out": "stride 72 131 0 = 131 + 72*0",
+    "pre": [],
+    "term": "rfl"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   }
+  ],
+  "types": [
+   "∀ n : Nat, stride 72 131 n = 131 + 72*n",
+   "stride 72 131 0 = 131 + 72*0",
+   "∀ n : Nat, n = n",
+   "∀ n : Nat, stride 72 131 n = 131 + 72*n → stride 72 131 (n+1) = 131 + 72*(n+1)"
+  ],
+  "neg": null,
+  "id": "P33"
+ },
+ {
+  "context": "",
+  "tier": 2,
+  "goal": "∀ x y z : Nat, x = y → y = z → 32*x+18 = 32*z+18",
+  "domain": "congruence",
+  "rules": [
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ x y z : Nat, x = y → y = z → 32*x = 32*z",
+    "pre": [
+     "∀ x y z : Nat, x = y → y = z → x = z"
+    ],
+    "term": "fun f x y z a b => congrArg (fun t => 32*t) (f x y z a b)"
+   },
+   {
+    "out": "∀ x y z : Nat, x = y → y = z → 32*x+18 = 32*z+18",
+    "pre": [
+     "∀ x y z : Nat, x = y → y = z → 32*x = 32*z"
+    ],
+    "term": "fun f x y z a b => congrArg (fun t => t+18) (f x y z a b)"
+   },
+   {
+    "out": "∀ x y z : Nat, x = y → y = z → x = z",
+    "pre": [],
+    "term": "fun _ _ _ a b => a.trans b"
+   }
+  ],
+  "types": [
+   "∀ x y z : Nat, x = y → y = z → 32*x = 32*z",
+   "∀ n : Nat, n = n",
+   "∀ x y z : Nat, x = y → y = z → x = z",
+   "∀ x y z : Nat, x = y → y = z → 32*x+18 = 32*z+18"
+  ],
+  "neg": null,
+  "id": "P34"
+ },
+ {
+  "context": "",
+  "tier": 1,
+  "goal": "∀ (P : Nat → Prop), P 275 → (P 275 → P 16) → (P 16 → P 280) → P 280",
+  "domain": "implications",
+  "rules": [
+   {
+    "out": "∀ (P : Nat → Prop), P 275 → (P 275 → P 16) → (P 16 → P 280) → P 275",
+    "pre": [],
+    "term": "fun _ x _ _ => x"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ (P : Nat → Prop), P 275 → (P 275 → P 16) → (P 16 → P 280) → P 280",
+    "pre": [
+     "∀ (P : Nat → Prop), P 275 → (P 275 → P 16) → (P 16 → P 280) → P 16"
+    ],
+    "term": "fun f P h a b => b (f P h a b)"
+   },
+   {
+    "out": "∀ (P : Nat → Prop), P 275 → (P 275 → P 16) → (P 16 → P 280) → P 16",
+    "pre": [
+     "∀ (P : Nat → Prop), P 275 → (P 275 → P 16) → (P 16 → P 280) → P 275"
+    ],
+    "term": "fun f P h a b => a (f P h a b)"
+   }
+  ],
+  "types": [
+   "∀ (P : Nat → Prop), P 275 → (P 275 → P 16) → (P 16 → P 280) → P 16",
+   "∀ (P : Nat → Prop), P 275 → (P 275 → P 16) → (P 16 → P 280) → P 280",
+   "∀ (P : Nat → Prop), P 275 → (P 275 → P 16) → (P 16 → P 280) → P 275",
+   "∀ n : Nat, n = n"
+  ],
+  "neg": null,
+  "id": "P35"
+ },
+ {
+  "context": "",
+  "tier": 2,
+  "goal": "∀ x y z : Nat, x = y → y = z → 194*x+62 = 194*z+62",
+  "domain": "congruence",
+  "rules": [
+   {
+    "out": "∀ x y z : Nat, x = y → y = z → 194*x+62 = 194*z+62",
+    "pre": [
+     "∀ x y z : Nat, x = y → y = z → 194*x = 194*z"
+    ],
+    "term": "fun f x y z a b => congrArg (fun t => t+62) (f x y z a b)"
+   },
+   {
+    "out": "∀ x y z : Nat, x = y → y = z → x = z",
+    "pre": [],
+    "term": "fun _ _ _ a b => a.trans b"
+   },
+   {
+    "out": "∀ x y z : Nat, x = y → y = z → 194*x = 194*z",
+    "pre": [
+     "∀ x y z : Nat, x = y → y = z → x = z"
+    ],
+    "term": "fun f x y z a b => congrArg (fun t => 194*t) (f x y z a b)"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   }
+  ],
+  "types": [
+   "∀ x y z : Nat, x = y → y = z → 194*x+62 = 194*z+62",
+   "∀ x y z : Nat, x = y → y = z → x = z",
+   "∀ x y z : Nat, x = y → y = z → 194*x = 194*z",
+   "∀ n : Nat, n = n"
+  ],
+  "neg": null,
+  "id": "P36"
+ },
+ {
+  "context": "",
+  "tier": 3,
+  "goal": "∀ n : Nat, stride 2 35 n = 35 + 2*n",
+  "domain": "recursive Nat",
+  "rules": [
+   {
+    "out": "∀ n : Nat, stride 2 35 n = 35 + 2*n → stride 2 35 (n+1) = 35 + 2*(n+1)",
+    "pre": [],
+    "term": "by\n  intro n ih\n  rw [stride, ih, Nat.mul_succ 2 n, Nat.add_assoc]"
+   },
+   {
+    "out": "stride 2 35 0 = 35 + 2*0",
+    "pre": [],
+    "term": "rfl"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ n : Nat, stride 2 35 n = 35 + 2*n",
+    "pre": [
+     "stride 2 35 0 = 35 + 2*0",
+     "∀ n : Nat, stride 2 35 n = 35 + 2*n → stride 2 35 (n+1) = 35 + 2*(n+1)"
+    ],
+    "term": "fun b s n => Nat.rec (motive := fun n => stride 2 35 n = 35 + 2*n) b s n"
+   }
+  ],
+  "types": [
+   "∀ n : Nat, stride 2 35 n = 35 + 2*n → stride 2 35 (n+1) = 35 + 2*(n+1)",
+   "∀ n : Nat, n = n",
+   "∀ n : Nat, stride 2 35 n = 35 + 2*n",
+   "stride 2 35 0 = 35 + 2*0"
+  ],
+  "neg": null,
+  "id": "P37"
+ },
+ {
+  "context": "",
+  "tier": 1,
+  "goal": "∀ (B : Nat → Type) (f : ∀ i, B i), (∃ y : B 778, f 778 = y) ∧ (∃ x : B 558, x = f 558)",
+  "domain": "dependent Pi",
+  "rules": [
+   {
+    "out": "∀ (B : Nat → Type) (f : ∀ i, B i), ∃ y : B 778, f 778 = y",
+    "pre": [],
+    "term": "fun B f => ⟨f 778,rfl⟩"
+   },
+   {
+    "out": "∀ (B : Nat → Type) (f : ∀ i, B i), ∃ x : B 558, x = f 558",
+    "pre": [],
+    "term": "fun B f => ⟨f 558,rfl⟩"
+   },
+   {
+    "out": "∀ (B : Nat → Type) (f : ∀ i, B i), (∃ y : B 778, f 778 = y) ∧ (∃ x : B 558, x = f 558)",
+    "pre": [
+     "∀ (B : Nat → Type) (f : ∀ i, B i), ∃ y : B 778, f 778 = y",
+     "∀ (B : Nat → Type) (f : ∀ i, B i), ∃ x : B 558, x = f 558"
+    ],
+    "term": "fun g h B f => ⟨g B f,h B f⟩"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   }
+  ],
+  "types": [
+   "∀ (B : Nat → Type) (f : ∀ i, B i), ∃ x : B 558, x = f 558",
+   "∀ (B : Nat → Type) (f : ∀ i, B i), (∃ y : B 778, f 778 = y) ∧ (∃ x : B 558, x = f 558)",
+   "∀ n : Nat, n = n",
+   "∀ (B : Nat → Type) (f : ∀ i, B i), ∃ y : B 778, f 778 = y"
+  ],
+  "neg": null,
+  "id": "P38"
+ },
+ {
+  "context": "",
+  "tier": 2,
+  "goal": "∀ x y z : Nat, x = y → y = z → (275*x ≤ 224) → (275*z ≤ 224)",
+  "domain": "substitution",
+  "rules": [
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ x y z : Nat, x = y → y = z → (275*x ≤ 224) → (275*z ≤ 224)",
+    "pre": [
+     "∀ x y z : Nat, x = y → y = z → 275*x = 275*z"
+    ],
+    "term": "fun f x y z a b h => Eq.mp (congrArg (fun t : Nat => t ≤ 224) (f x y z a b)) h"
+   },
+   {
+    "out": "∀ x y z : Nat, x = y → y = z → x = z",
+    "pre": [],
+    "term": "fun _ _ _ a b => a.trans b"
+   },
+   {
+    "out": "∀ x y z : Nat, x = y → y = z → 275*x = 275*z",
+    "pre": [
+     "∀ x y z : Nat, x = y → y = z → x = z"
+    ],
+    "term": "fun f x y z a b => congrArg (fun t => 275*t) (f x y z a b)"
+   }
+  ],
+  "types": [
+   "∀ n : Nat, n = n",
+   "∀ x y z : Nat, x = y → y = z → x = z",
+   "∀ x y z : Nat, x = y → y = z → 275*x = 275*z",
+   "∀ x y z : Nat, x = y → y = z → (275*x ≤ 224) → (275*z ≤ 224)"
+  ],
+  "neg": null,
+  "id": "P39"
+ },
+ {
+  "context": "",
+  "tier": -1,
+  "goal": "stride 336 316 0 = 336",
+  "domain": "refuted",
+  "rules": [
+   {
+    "out": "316 = 316",
+    "pre": [],
+    "term": "rfl"
+   },
+   {
+    "out": "stride 336 316 0 = 336",
+    "pre": [
+     "False"
+    ],
+    "term": "fun h => False.elim h"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "316 ≤ 316+336",
+    "pre": [],
+    "term": "Nat.le_add_right _ _"
+   }
+  ],
+  "types": [
+   "∀ n : Nat, n = n",
+   "False",
+   "316 = 316",
+   "stride 336 316 0 = 336",
+   "316 ≤ 316+336"
+  ],
+  "neg": "by decide",
+  "id": "P40"
+ },
+ {
+  "context": "",
+  "tier": -1,
+  "goal": "∀ n : Nat, n + 72 = n",
+  "domain": "refuted",
+  "rules": [
+   {
+    "out": "72 = 72",
+    "pre": [],
+    "term": "rfl"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ n : Nat, n + 72 = n",
+    "pre": [
+     "False"
+    ],
+    "term": "fun h => False.elim h"
+   },
+   {
+    "out": "72 ≤ 72+169",
+    "pre": [],
+    "term": "Nat.le_add_right _ _"
+   }
+  ],
+  "types": [
+   "72 = 72",
+   "∀ n : Nat, n + 72 = n",
+   "∀ n : Nat, n = n",
+   "72 ≤ 72+169",
+   "False"
+  ],
+  "neg": "fun f => (by decide : ¬ (0 + 72 = 0)) (f 0)",
+  "id": "P41"
+ },
+ {
+  "context": "",
+  "tier": 1,
+  "goal": "∀ (P : Nat → Prop), (P 539 ∧ P 984) → P 984 ∧ (P 539 ∨ P 499)",
+  "domain": "intuitionistic",
+  "rules": [
+   {
+    "out": "∀ (P : Nat → Prop), (P 539 ∧ P 984) → P 984",
+    "pre": [],
+    "term": "fun _ h => h.2"
+   },
+   {
+    "out": "∀ (P : Nat → Prop), (P 539 ∧ P 984) → P 984 ∧ (P 539 ∨ P 499)",
+    "pre": [
+     "∀ (P : Nat → Prop), (P 539 ∧ P 984) → P 984",
+     "∀ (P : Nat → Prop), (P 539 ∧ P 984) → P 539"
+    ],
+    "term": "fun g f P h => ⟨g P h,Or.inl (f P h)⟩"
+   },
+   {
+    "out": "∀ (P : Nat → Prop), (P 539 ∧ P 984) → P 539",
+    "pre": [],
+    "term": "fun _ h => h.1"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   }
+  ],
+  "types": [
+   "∀ (P : Nat → Prop), (P 539 ∧ P 984) → P 539",
+   "∀ n : Nat, n = n",
+   "∀ (P : Nat → Prop), (P 539 ∧ P 984) → P 984",
+   "∀ (P : Nat → Prop), (P 539 ∧ P 984) → P 984 ∧ (P 539 ∨ P 499)"
+  ],
+  "neg": null,
+  "id": "P42"
+ },
+ {
+  "context": "",
+  "tier": 2,
+  "goal": "∀ x y z : Nat, x = y → y = z → 93*x+283 = 93*z+283",
+  "domain": "congruence",
+  "rules": [
+   {
+    "out": "∀ x y z : Nat, x = y → y = z → x = z",
+    "pre": [],
+    "term": "fun _ _ _ a b => a.trans b"
+   },
+   {
+    "out": "∀ x y z : Nat, x = y → y = z → 93*x = 93*z",
+    "pre": [
+     "∀ x y z : Nat, x = y → y = z → x = z"
+    ],
+    "term": "fun f x y z a b => congrArg (fun t => 93*t) (f x y z a b)"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ x y z : Nat, x = y → y = z → 93*x+283 = 93*z+283",
+    "pre": [
+     "∀ x y z : Nat, x = y → y = z → 93*x = 93*z"
+    ],
+    "term": "fun f x y z a b => congrArg (fun t => t+283) (f x y z a b)"
+   }
+  ],
+  "types": [
+   "∀ x y z : Nat, x = y → y = z → 93*x = 93*z",
+   "∀ x y z : Nat, x = y → y = z → x = z",
+   "∀ x y z : Nat, x = y → y = z → 93*x+283 = 93*z+283",
+   "∀ n : Nat, n = n"
+  ],
+  "neg": null,
+  "id": "P43"
+ },
+ {
+  "context": "",
+  "tier": 4,
+  "goal": "∀ v : Nat → Prop, (¬ v 187) → (¬(¬ v 187) ∨ (v 320)) → ¬(v 320) → False",
+  "domain": "unit resolution",
+  "rules": [
+   {
+    "out": "∀ v : Nat → Prop, (¬ v 187) → (¬(¬ v 187) ∨ (v 320)) → ¬(v 320) → False",
+    "pre": [
+     "∀ v : Nat → Prop, (¬ v 187) → (¬(¬ v 187) ∨ (v 320)) → ¬(v 320) → v 320"
+    ],
+    "term": "fun g v a c d => d (g v a c d)"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ v : Nat → Prop, (¬ v 187) → (¬(¬ v 187) ∨ (v 320)) → ¬(v 320) → ¬ v 187",
+    "pre": [],
+    "term": "fun _ h _ _ => h"
+   },
+   {
+    "out": "∀ v : Nat → Prop, (¬ v 187) → (¬(¬ v 187) ∨ (v 320)) → ¬(v 320) → v 320",
+    "pre": [
+     "∀ v : Nat → Prop, (¬ v 187) → (¬(¬ v 187) ∨ (v 320)) → ¬(v 320) → ¬ v 187"
+    ],
+    "term": "fun f v a c d => Or.elim c (fun na => False.elim (na (f v a c d))) (fun b => b)"
+   }
+  ],
+  "types": [
+   "∀ n : Nat, n = n",
+   "∀ v : Nat → Prop, (¬ v 187) → (¬(¬ v 187) ∨ (v 320)) → ¬(v 320) → False",
+   "∀ v : Nat → Prop, (¬ v 187) → (¬(¬ v 187) ∨ (v 320)) → ¬(v 320) → ¬ v 187",
+   "∀ v : Nat → Prop, (¬ v 187) → (¬(¬ v 187) ∨ (v 320)) → ¬(v 320) → v 320"
+  ],
+  "neg": null,
+  "id": "P44"
+ },
+ {
+  "context": "",
+  "tier": 1,
+  "goal": "∀ (P : Nat → Prop), P 731 → (P 731 → P 405) → (P 405 → P 936) → P 936",
+  "domain": "implications",
+  "rules": [
+   {
+    "out": "∀ (P : Nat → Prop), P 731 → (P 731 → P 405) → (P 405 → P 936) → P 405",
+    "pre": [
+     "∀ (P : Nat → Prop), P 731 → (P 731 → P 405) → (P 405 → P 936) → P 731"
+    ],
+    "term": "fun f P h a b => a (f P h a b)"
+   },
+   {
+    "out": "∀ (P : Nat → Prop), P 731 → (P 731 → P 405) → (P 405 → P 936) → P 731",
+    "pre": [],
+    "term": "fun _ x _ _ => x"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ (P : Nat → Prop), P 731 → (P 731 → P 405) → (P 405 → P 936) → P 936",
+    "pre": [
+     "∀ (P : Nat → Prop), P 731 → (P 731 → P 405) → (P 405 → P 936) → P 405"
+    ],
+    "term": "fun f P h a b => b (f P h a b)"
+   }
+  ],
+  "types": [
+   "∀ (P : Nat → Prop), P 731 → (P 731 → P 405) → (P 405 → P 936) → P 936",
+   "∀ n : Nat, n = n",
+   "∀ (P : Nat → Prop), P 731 → (P 731 → P 405) → (P 405 → P 936) → P 731",
+   "∀ (P : Nat → Prop), P 731 → (P 731 → P 405) → (P 405 → P 936) → P 405"
+  ],
+  "neg": null,
+  "id": "P45"
+ },
+ {
+  "context": "",
+  "tier": 1,
+  "goal": "∀ (P : Nat → Prop), (P 279 ∧ P 378) → P 378 ∧ (P 279 ∨ P 165)",
+  "domain": "intuitionistic",
+  "rules": [
+   {
+    "out": "∀ (P : Nat → Prop), (P 279 ∧ P 378) → P 378",
+    "pre": [],
+    "term": "fun _ h => h.2"
+   },
+   {
+    "out": "∀ (P : Nat → Prop), (P 279 ∧ P 378) → P 279",
+    "pre": [],
+    "term": "fun _ h => h.1"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ (P : Nat → Prop), (P 279 ∧ P 378) → P 378 ∧ (P 279 ∨ P 165)",
+    "pre": [
+     "∀ (P : Nat → Prop), (P 279 ∧ P 378) → P 378",
+     "∀ (P : Nat → Prop), (P 279 ∧ P 378) → P 279"
+    ],
+    "term": "fun g f P h => ⟨g P h,Or.inl (f P h)⟩"
+   }
+  ],
+  "types": [
+   "∀ (P : Nat → Prop), (P 279 ∧ P 378) → P 378 ∧ (P 279 ∨ P 165)",
+   "∀ n : Nat, n = n",
+   "∀ (P : Nat → Prop), (P 279 ∧ P 378) → P 378",
+   "∀ (P : Nat → Prop), (P 279 ∧ P 378) → P 279"
+  ],
+  "neg": null,
+  "id": "P46"
+ },
+ {
+  "context": "",
+  "tier": 1,
+  "goal": "∀ (B : Nat → Type) (f : ∀ i, B i), (∃ y : B 811, f 811 = y) ∧ (∃ x : B 702, x = f 702)",
+  "domain": "dependent Pi",
+  "rules": [
+   {
+    "out": "∀ (B : Nat → Type) (f : ∀ i, B i), (∃ y : B 811, f 811 = y) ∧ (∃ x : B 702, x = f 702)",
+    "pre": [
+     "∀ (B : Nat → Type) (f : ∀ i, B i), ∃ y : B 811, f 811 = y",
+     "∀ (B : Nat → Type) (f : ∀ i, B i), ∃ x : B 702, x = f 702"
+    ],
+    "term": "fun g h B f => ⟨g B f,h B f⟩"
+   },
+   {
+    "out": "∀ (B : Nat → Type) (f : ∀ i, B i), ∃ y : B 811, f 811 = y",
+    "pre": [],
+    "term": "fun B f => ⟨f 811,rfl⟩"
+   },
+   {
+    "out": "∀ (B : Nat → Type) (f : ∀ i, B i), ∃ x : B 702, x = f 702",
+    "pre": [],
+    "term": "fun B f => ⟨f 702,rfl⟩"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   }
+  ],
+  "types": [
+   "∀ n : Nat, n = n",
+   "∀ (B : Nat → Type) (f : ∀ i, B i), ∃ y : B 811, f 811 = y",
+   "∀ (B : Nat → Type) (f : ∀ i, B i), (∃ y : B 811, f 811 = y) ∧ (∃ x : B 702, x = f 702)",
+   "∀ (B : Nat → Type) (f : ∀ i, B i), ∃ x : B 702, x = f 702"
+  ],
+  "neg": null,
+  "id": "P47"
+ },
+ {
+  "context": "",
+  "tier": 2,
+  "goal": "∀ x y z : Nat, x = y → y = z → (294*x ≤ 171) → (294*z ≤ 171)",
+  "domain": "substitution",
+  "rules": [
+   {
+    "out": "∀ x y z : Nat, x = y → y = z → x = z",
+    "pre": [],
+    "term": "fun _ _ _ a b => a.trans b"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ x y z : Nat, x = y → y = z → 294*x = 294*z",
+    "pre": [
+     "∀ x y z : Nat, x = y → y = z → x = z"
+    ],
+    "term": "fun f x y z a b => congrArg (fun t => 294*t) (f x y z a b)"
+   },
+   {
+    "out": "∀ x y z : Nat, x = y → y = z → (294*x ≤ 171) → (294*z ≤ 171)",
+    "pre": [
+     "∀ x y z : Nat, x = y → y = z → 294*x = 294*z"
+    ],
+    "term": "fun f x y z a b h => Eq.mp (congrArg (fun t : Nat => t ≤ 171) (f x y z a b)) h"
+   }
+  ],
+  "types": [
+   "∀ n : Nat, n = n",
+   "∀ x y z : Nat, x = y → y = z → 294*x = 294*z",
+   "∀ x y z : Nat, x = y → y = z → (294*x ≤ 171) → (294*z ≤ 171)",
+   "∀ x y z : Nat, x = y → y = z → x = z"
+  ],
+  "neg": null,
+  "id": "P48"
+ },
+ {
+  "context": "",
+  "tier": 2,
+  "goal": "∀ x y z : Nat, x = y → y = z → 266*x+122 = 266*z+122",
+  "domain": "congruence",
+  "rules": [
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ x y z : Nat, x = y → y = z → x = z",
+    "pre": [],
+    "term": "fun _ _ _ a b => a.trans b"
+   },
+   {
+    "out": "∀ x y z : Nat, x = y → y = z → 266*x+122 = 266*z+122",
+    "pre": [
+     "∀ x y z : Nat, x = y → y = z → 266*x = 266*z"
+    ],
+    "term": "fun f x y z a b => congrArg (fun t => t+122) (f x y z a b)"
+   },
+   {
+    "out": "∀ x y z : Nat, x = y → y = z → 266*x = 266*z",
+    "pre": [
+     "∀ x y z : Nat, x = y → y = z → x = z"
+    ],
+    "term": "fun f x y z a b => congrArg (fun t => 266*t) (f x y z a b)"
+   }
+  ],
+  "types": [
+   "∀ x y z : Nat, x = y → y = z → x = z",
+   "∀ x y z : Nat, x = y → y = z → 266*x+122 = 266*z+122",
+   "∀ n : Nat, n = n",
+   "∀ x y z : Nat, x = y → y = z → 266*x = 266*z"
+  ],
+  "neg": null,
+  "id": "P49"
+ },
+ {
+  "context": "",
+  "tier": -1,
+  "goal": "∀ v : Nat → Prop, v 59 → (¬v 59 ∨ v 408) → v 408 → False",
+  "domain": "refuted",
+  "rules": [
+   {
+    "out": "∀ v : Nat → Prop, v 59 → (¬v 59 ∨ v 408) → v 408 → False",
+    "pre": [
+     "False"
+    ],
+    "term": "fun h => False.elim h"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "59 ≤ 59+408",
+    "pre": [],
+    "term": "Nat.le_add_right _ _"
+   },
+   {
+    "out": "59 = 59",
+    "pre": [],
+    "term": "rfl"
+   }
+  ],
+  "types": [
+   "∀ v : Nat → Prop, v 59 → (¬v 59 ∨ v 408) → v 408 → False",
+   "59 ≤ 59+408",
+   "∀ n : Nat, n = n",
+   "59 = 59",
+   "False"
+  ],
+  "neg": "fun f => f (fun _ => True) True.intro (Or.inr True.intro) True.intro",
+  "id": "P50"
+ },
+ {
+  "context": "",
+  "tier": 1,
+  "goal": "∀ (P : Nat → Prop), (P 794 ∧ P 402) → P 402 ∧ (P 794 ∨ P 181)",
+  "domain": "intuitionistic",
+  "rules": [
+   {
+    "out": "∀ (P : Nat → Prop), (P 794 ∧ P 402) → P 402",
+    "pre": [],
+    "term": "fun _ h => h.2"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ (P : Nat → Prop), (P 794 ∧ P 402) → P 402 ∧ (P 794 ∨ P 181)",
+    "pre": [
+     "∀ (P : Nat → Prop), (P 794 ∧ P 402) → P 402",
+     "∀ (P : Nat → Prop), (P 794 ∧ P 402) → P 794"
+    ],
+    "term": "fun g f P h => ⟨g P h,Or.inl (f P h)⟩"
+   },
+   {
+    "out": "∀ (P : Nat → Prop), (P 794 ∧ P 402) → P 794",
+    "pre": [],
+    "term": "fun _ h => h.1"
+   }
+  ],
+  "types": [
+   "∀ (P : Nat → Prop), (P 794 ∧ P 402) → P 402",
+   "∀ (P : Nat → Prop), (P 794 ∧ P 402) → P 794",
+   "∀ (P : Nat → Prop), (P 794 ∧ P 402) → P 402 ∧ (P 794 ∨ P 181)",
+   "∀ n : Nat, n = n"
+  ],
+  "neg": null,
+  "id": "P51"
+ },
+ {
+  "context": "",
+  "tier": 2,
+  "goal": "∀ x y z : Nat, x = y → y = z → (246*x ≤ 154) → (246*z ≤ 154)",
+  "domain": "substitution",
+  "rules": [
+   {
+    "out": "∀ x y z : Nat, x = y → y = z → (246*x ≤ 154) → (246*z ≤ 154)",
+    "pre": [
+     "∀ x y z : Nat, x = y → y = z → 246*x = 246*z"
+    ],
+    "term": "fun f x y z a b h => Eq.mp (congrArg (fun t : Nat => t ≤ 154) (f x y z a b)) h"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ x y z : Nat, x = y → y = z → 246*x = 246*z",
+    "pre": [
+     "∀ x y z : Nat, x = y → y = z → x = z"
+    ],
+    "term": "fun f x y z a b => congrArg (fun t => 246*t) (f x y z a b)"
+   },
+   {
+    "out": "∀ x y z : Nat, x = y → y = z → x = z",
+    "pre": [],
+    "term": "fun _ _ _ a b => a.trans b"
+   }
+  ],
+  "types": [
+   "∀ n : Nat, n = n",
+   "∀ x y z : Nat, x = y → y = z → x = z",
+   "∀ x y z : Nat, x = y → y = z → 246*x = 246*z",
+   "∀ x y z : Nat, x = y → y = z → (246*x ≤ 154) → (246*z ≤ 154)"
+  ],
+  "neg": null,
+  "id": "P52"
+ },
+ {
+  "context": "",
+  "tier": -1,
+  "goal": "∀ n : Nat, n + 76 = n",
+  "domain": "refuted",
+  "rules": [
+   {
+    "out": "76 ≤ 76+66",
+    "pre": [],
+    "term": "Nat.le_add_right _ _"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "76 = 76",
+    "pre": [],
+    "term": "rfl"
+   },
+   {
+    "out": "∀ n : Nat, n + 76 = n",
+    "pre": [
+     "False"
+    ],
+    "term": "fun h => False.elim h"
+   }
+  ],
+  "types": [
+   "∀ n : Nat, n = n",
+   "76 ≤ 76+66",
+   "∀ n : Nat, n + 76 = n",
+   "76 = 76",
+   "False"
+  ],
+  "neg": "fun f => (by decide : ¬ (0 + 76 = 0)) (f 0)",
+  "id": "P53"
+ },
+ {
+  "context": "",
+  "tier": 4,
+  "goal": "∀ v : Nat → Prop, (¬ v 99) → (¬(¬ v 99) ∨ (v 696)) → ¬(v 696) → False",
+  "domain": "unit resolution",
+  "rules": [
+   {
+    "out": "∀ v : Nat → Prop, (¬ v 99) → (¬(¬ v 99) ∨ (v 696)) → ¬(v 696) → v 696",
+    "pre": [
+     "∀ v : Nat → Prop, (¬ v 99) → (¬(¬ v 99) ∨ (v 696)) → ¬(v 696) → ¬ v 99"
+    ],
+    "term": "fun f v a c d => Or.elim c (fun na => False.elim (na (f v a c d))) (fun b => b)"
+   },
+   {
+    "out": "∀ v : Nat → Prop, (¬ v 99) → (¬(¬ v 99) ∨ (v 696)) → ¬(v 696) → False",
+    "pre": [
+     "∀ v : Nat → Prop, (¬ v 99) → (¬(¬ v 99) ∨ (v 696)) → ¬(v 696) → v 696"
+    ],
+    "term": "fun g v a c d => d (g v a c d)"
+   },
+   {
+    "out": "∀ v : Nat → Prop, (¬ v 99) → (¬(¬ v 99) ∨ (v 696)) → ¬(v 696) → ¬ v 99",
+    "pre": [],
+    "term": "fun _ h _ _ => h"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   }
+  ],
+  "types": [
+   "∀ v : Nat → Prop, (¬ v 99) → (¬(¬ v 99) ∨ (v 696)) → ¬(v 696) → False",
+   "∀ n : Nat, n = n",
+   "∀ v : Nat → Prop, (¬ v 99) → (¬(¬ v 99) ∨ (v 696)) → ¬(v 696) → v 696",
+   "∀ v : Nat → Prop, (¬ v 99) → (¬(¬ v 99) ∨ (v 696)) → ¬(v 696) → ¬ v 99"
+  ],
+  "neg": null,
+  "id": "P54"
+ },
+ {
+  "context": "",
+  "tier": 1,
+  "goal": "∀ (P : Nat → Prop), P 891 → (P 891 → P 469) → (P 469 → P 145) → P 145",
+  "domain": "implications",
+  "rules": [
+   {
+    "out": "∀ (P : Nat → Prop), P 891 → (P 891 → P 469) → (P 469 → P 145) → P 891",
+    "pre": [],
+    "term": "fun _ x _ _ => x"
+   },
+   {
+    "out": "∀ (P : Nat → Prop), P 891 → (P 891 → P 469) → (P 469 → P 145) → P 469",
+    "pre": [
+     "∀ (P : Nat → Prop), P 891 → (P 891 → P 469) → (P 469 → P 145) → P 891"
+    ],
+    "term": "fun f P h a b => a (f P h a b)"
+   },
+   {
+    "out": "∀ (P : Nat → Prop), P 891 → (P 891 → P 469) → (P 469 → P 145) → P 145",
+    "pre": [
+     "∀ (P : Nat → Prop), P 891 → (P 891 → P 469) → (P 469 → P 145) → P 469"
+    ],
+    "term": "fun f P h a b => b (f P h a b)"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   }
+  ],
+  "types": [
+   "∀ n : Nat, n = n",
+   "∀ (P : Nat → Prop), P 891 → (P 891 → P 469) → (P 469 → P 145) → P 469",
+   "∀ (P : Nat → Prop), P 891 → (P 891 → P 469) → (P 469 → P 145) → P 891",
+   "∀ (P : Nat → Prop), P 891 → (P 891 → P 469) → (P 469 → P 145) → P 145"
+  ],
+  "neg": null,
+  "id": "P55"
+ },
+ {
+  "context": "",
+  "tier": 3,
+  "goal": "∀ n : Nat, stride 122 94 n = 94 + 122*n",
+  "domain": "recursive Nat",
+  "rules": [
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ n : Nat, stride 122 94 n = 94 + 122*n",
+    "pre": [
+     "stride 122 94 0 = 94 + 122*0",
+     "∀ n : Nat, stride 122 94 n = 94 + 122*n → stride 122 94 (n+1) = 94 + 122*(n+1)"
+    ],
+    "term": "fun b s n => Nat.rec (motive := fun n => stride 122 94 n = 94 + 122*n) b s n"
+   },
+   {
+    "out": "stride 122 94 0 = 94 + 122*0",
+    "pre": [],
+    "term": "rfl"
+   },
+   {
+    "out": "∀ n : Nat, stride 122 94 n = 94 + 122*n → stride 122 94 (n+1) = 94 + 122*(n+1)",
+    "pre": [],
+    "term": "by\n  intro n ih\n  rw [stride, ih, Nat.mul_succ 122 n, Nat.add_assoc]"
+   }
+  ],
+  "types": [
+   "∀ n : Nat, stride 122 94 n = 94 + 122*n",
+   "∀ n : Nat, stride 122 94 n = 94 + 122*n → stride 122 94 (n+1) = 94 + 122*(n+1)",
+   "stride 122 94 0 = 94 + 122*0",
+   "∀ n : Nat, n = n"
+  ],
+  "neg": null,
+  "id": "P56"
+ },
+ {
+  "context": "",
+  "tier": -1,
+  "goal": "∀ v : Nat → Prop, v 223 → (¬v 223 ∨ v 408) → v 408 → False",
+  "domain": "refuted",
+  "rules": [
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "223 ≤ 223+408",
+    "pre": [],
+    "term": "Nat.le_add_right _ _"
+   },
+   {
+    "out": "223 = 223",
+    "pre": [],
+    "term": "rfl"
+   },
+   {
+    "out": "∀ v : Nat → Prop, v 223 → (¬v 223 ∨ v 408) → v 408 → False",
+    "pre": [
+     "False"
+    ],
+    "term": "fun h => False.elim h"
+   }
+  ],
+  "types": [
+   "223 = 223",
+   "∀ n : Nat, n = n",
+   "223 ≤ 223+408",
+   "False",
+   "∀ v : Nat → Prop, v 223 → (¬v 223 ∨ v 408) → v 408 → False"
+  ],
+  "neg": "fun f => f (fun _ => True) True.intro (Or.inr True.intro) True.intro",
+  "id": "P57"
+ },
+ {
+  "context": "",
+  "tier": 4,
+  "goal": "∀ v : Nat → Prop, (v 175) → (¬(v 175) ∨ (¬ v 818)) → ¬(¬ v 818) → False",
+  "domain": "unit resolution",
+  "rules": [
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ v : Nat → Prop, (v 175) → (¬(v 175) ∨ (¬ v 818)) → ¬(¬ v 818) → v 175",
+    "pre": [],
+    "term": "fun _ h _ _ => h"
+   },
+   {
+    "out": "∀ v : Nat → Prop, (v 175) → (¬(v 175) ∨ (¬ v 818)) → ¬(¬ v 818) → False",
+    "pre": [
+     "∀ v : Nat → Prop, (v 175) → (¬(v 175) ∨ (¬ v 818)) → ¬(¬ v 818) → ¬ v 818"
+    ],
+    "term": "fun g v a c d => d (g v a c d)"
+   },
+   {
+    "out": "∀ v : Nat → Prop, (v 175) → (¬(v 175) ∨ (¬ v 818)) → ¬(¬ v 818) → ¬ v 818",
+    "pre": [
+     "∀ v : Nat → Prop, (v 175) → (¬(v 175) ∨ (¬ v 818)) → ¬(¬ v 818) → v 175"
+    ],
+    "term": "fun f v a c d => Or.elim c (fun na => False.elim (na (f v a c d))) (fun b => b)"
+   }
+  ],
+  "types": [
+   "∀ v : Nat → Prop, (v 175) → (¬(v 175) ∨ (¬ v 818)) → ¬(¬ v 818) → False",
+   "∀ v : Nat → Prop, (v 175) → (¬(v 175) ∨ (¬ v 818)) → ¬(¬ v 818) → ¬ v 818",
+   "∀ n : Nat, n = n",
+   "∀ v : Nat → Prop, (v 175) → (¬(v 175) ∨ (¬ v 818)) → ¬(¬ v 818) → v 175"
+  ],
+  "neg": null,
+  "id": "P58"
+ },
+ {
+  "context": "",
+  "tier": 1,
+  "goal": "∀ (B : Nat → Type) (f : ∀ i, B i), (∃ y : B 445, f 445 = y) ∧ (∃ x : B 400, x = f 400)",
+  "domain": "dependent Pi",
+  "rules": [
+   {
+    "out": "∀ (B : Nat → Type) (f : ∀ i, B i), ∃ x : B 400, x = f 400",
+    "pre": [],
+    "term": "fun B f => ⟨f 400,rfl⟩"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ (B : Nat → Type) (f : ∀ i, B i), (∃ y : B 445, f 445 = y) ∧ (∃ x : B 400, x = f 400)",
+    "pre": [
+     "∀ (B : Nat → Type) (f : ∀ i, B i), ∃ y : B 445, f 445 = y",
+     "∀ (B : Nat → Type) (f : ∀ i, B i), ∃ x : B 400, x = f 400"
+    ],
+    "term": "fun g h B f => ⟨g B f,h B f⟩"
+   },
+   {
+    "out": "∀ (B : Nat → Type) (f : ∀ i, B i), ∃ y : B 445, f 445 = y",
+    "pre": [],
+    "term": "fun B f => ⟨f 445,rfl⟩"
+   }
+  ],
+  "types": [
+   "∀ (B : Nat → Type) (f : ∀ i, B i), ∃ x : B 400, x = f 400",
+   "∀ (B : Nat → Type) (f : ∀ i, B i), ∃ y : B 445, f 445 = y",
+   "∀ (B : Nat → Type) (f : ∀ i, B i), (∃ y : B 445, f 445 = y) ∧ (∃ x : B 400, x = f 400)",
+   "∀ n : Nat, n = n"
+  ],
+  "neg": null,
+  "id": "P59"
+ },
+ {
+  "context": "",
+  "tier": 4,
+  "goal": "∀ v : Nat → Prop, (v 157) → (¬(v 157) ∨ (v 507)) → ¬(v 507) → False",
+  "domain": "unit resolution",
+  "rules": [
+   {
+    "out": "∀ v : Nat → Prop, (v 157) → (¬(v 157) ∨ (v 507)) → ¬(v 507) → v 507",
+    "pre": [
+     "∀ v : Nat → Prop, (v 157) → (¬(v 157) ∨ (v 507)) → ¬(v 507) → v 157"
+    ],
+    "term": "fun f v a c d => Or.elim c (fun na => False.elim (na (f v a c d))) (fun b => b)"
+   },
+   {
+    "out": "∀ v : Nat → Prop, (v 157) → (¬(v 157) ∨ (v 507)) → ¬(v 507) → False",
+    "pre": [
+     "∀ v : Nat → Prop, (v 157) → (¬(v 157) ∨ (v 507)) → ¬(v 507) → v 507"
+    ],
+    "term": "fun g v a c d => d (g v a c d)"
+   },
+   {
+    "out": "∀ v : Nat → Prop, (v 157) → (¬(v 157) ∨ (v 507)) → ¬(v 507) → v 157",
+    "pre": [],
+    "term": "fun _ h _ _ => h"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   }
+  ],
+  "types": [
+   "∀ n : Nat, n = n",
+   "∀ v : Nat → Prop, (v 157) → (¬(v 157) ∨ (v 507)) → ¬(v 507) → v 507",
+   "∀ v : Nat → Prop, (v 157) → (¬(v 157) ∨ (v 507)) → ¬(v 507) → False",
+   "∀ v : Nat → Prop, (v 157) → (¬(v 157) ∨ (v 507)) → ¬(v 507) → v 157"
+  ],
+  "neg": null,
+  "id": "P60"
+ },
+ {
+  "context": "",
+  "tier": -1,
+  "goal": "∀ P : Nat → Prop, P 92 → P 145",
+  "domain": "refuted",
+  "rules": [
+   {
+    "out": "92 ≤ 92+145",
+    "pre": [],
+    "term": "Nat.le_add_right _ _"
+   },
+   {
+    "out": "92 = 92",
+    "pre": [],
+    "term": "rfl"
+   },
+   {
+    "out": "∀ P : Nat → Prop, P 92 → P 145",
+    "pre": [
+     "False"
+    ],
+    "term": "fun h => False.elim h"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   }
+  ],
+  "types": [
+   "∀ P : Nat → Prop, P 92 → P 145",
+   "92 = 92",
+   "False",
+   "∀ n : Nat, n = n",
+   "92 ≤ 92+145"
+  ],
+  "neg": "fun h => (by decide : ¬ (145 = 92)) (h (fun n => n = 92) rfl)",
+  "id": "P61"
+ },
+ {
+  "context": "",
+  "tier": -1,
+  "goal": "∀ v : Nat → Prop, v 374 → (¬v 374 ∨ v 194) → v 194 → False",
+  "domain": "refuted",
+  "rules": [
+   {
+    "out": "374 ≤ 374+194",
+    "pre": [],
+    "term": "Nat.le_add_right _ _"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "374 = 374",
+    "pre": [],
+    "term": "rfl"
+   },
+   {
+    "out": "∀ v : Nat → Prop, v 374 → (¬v 374 ∨ v 194) → v 194 → False",
+    "pre": [
+     "False"
+    ],
+    "term": "fun h => False.elim h"
+   }
+  ],
+  "types": [
+   "374 ≤ 374+194",
+   "∀ v : Nat → Prop, v 374 → (¬v 374 ∨ v 194) → v 194 → False",
+   "∀ n : Nat, n = n",
+   "374 = 374",
+   "False"
+  ],
+  "neg": "fun f => f (fun _ => True) True.intro (Or.inr True.intro) True.intro",
+  "id": "P62"
+ },
+ {
+  "context": "",
+  "tier": -1,
+  "goal": "stride 466 102 0 = 466",
+  "domain": "refuted",
+  "rules": [
+   {
+    "out": "stride 466 102 0 = 466",
+    "pre": [
+     "False"
+    ],
+    "term": "fun h => False.elim h"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "102 = 102",
+    "pre": [],
+    "term": "rfl"
+   },
+   {
+    "out": "102 ≤ 102+466",
+    "pre": [],
+    "term": "Nat.le_add_right _ _"
+   }
+  ],
+  "types": [
+   "102 ≤ 102+466",
+   "102 = 102",
+   "False",
+   "∀ n : Nat, n = n",
+   "stride 466 102 0 = 466"
+  ],
+  "neg": "by decide",
+  "id": "P63"
+ },
+ {
+  "context": "",
+  "tier": 4,
+  "goal": "∀ v : Nat → Prop, (¬ v 337) → (¬(¬ v 337) ∨ (¬ v 351)) → ¬(¬ v 351) → False",
+  "domain": "unit resolution",
+  "rules": [
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ v : Nat → Prop, (¬ v 337) → (¬(¬ v 337) ∨ (¬ v 351)) → ¬(¬ v 351) → False",
+    "pre": [
+     "∀ v : Nat → Prop, (¬ v 337) → (¬(¬ v 337) ∨ (¬ v 351)) → ¬(¬ v 351) → ¬ v 351"
+    ],
+    "term": "fun g v a c d => d (g v a c d)"
+   },
+   {
+    "out": "∀ v : Nat → Prop, (¬ v 337) → (¬(¬ v 337) ∨ (¬ v 351)) → ¬(¬ v 351) → ¬ v 337",
+    "pre": [],
+    "term": "fun _ h _ _ => h"
+   },
+   {
+    "out": "∀ v : Nat → Prop, (¬ v 337) → (¬(¬ v 337) ∨ (¬ v 351)) → ¬(¬ v 351) → ¬ v 351",
+    "pre": [
+     "∀ v : Nat → Prop, (¬ v 337) → (¬(¬ v 337) ∨ (¬ v 351)) → ¬(¬ v 351) → ¬ v 337"
+    ],
+    "term": "fun f v a c d => Or.elim c (fun na => False.elim (na (f v a c d))) (fun b => b)"
+   }
+  ],
+  "types": [
+   "∀ v : Nat → Prop, (¬ v 337) → (¬(¬ v 337) ∨ (¬ v 351)) → ¬(¬ v 351) → ¬ v 337",
+   "∀ n : Nat, n = n",
+   "∀ v : Nat → Prop, (¬ v 337) → (¬(¬ v 337) ∨ (¬ v 351)) → ¬(¬ v 351) → ¬ v 351",
+   "∀ v : Nat → Prop, (¬ v 337) → (¬(¬ v 337) ∨ (¬ v 351)) → ¬(¬ v 351) → False"
+  ],
+  "neg": null,
+  "id": "P64"
+ },
+ {
+  "context": "",
+  "tier": -1,
+  "goal": "∀ P : Nat → Prop, P 386 → P 137",
+  "domain": "refuted",
+  "rules": [
+   {
+    "out": "∀ P : Nat → Prop, P 386 → P 137",
+    "pre": [
+     "False"
+    ],
+    "term": "fun h => False.elim h"
+   },
+   {
+    "out": "386 ≤ 386+137",
+    "pre": [],
+    "term": "Nat.le_add_right _ _"
+   },
+   {
+    "out": "386 = 386",
+    "pre": [],
+    "term": "rfl"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   }
+  ],
+  "types": [
+   "386 = 386",
+   "False",
+   "386 ≤ 386+137",
+   "∀ P : Nat → Prop, P 386 → P 137",
+   "∀ n : Nat, n = n"
+  ],
+  "neg": "fun h => (by decide : ¬ (137 = 386)) (h (fun n => n = 386) rfl)",
+  "id": "P65"
+ },
+ {
+  "context": "",
+  "tier": -1,
+  "goal": "∀ v : Nat → Prop, v 416 → (¬v 416 ∨ v 419) → v 419 → False",
+  "domain": "refuted",
+  "rules": [
+   {
+    "out": "416 = 416",
+    "pre": [],
+    "term": "rfl"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ v : Nat → Prop, v 416 → (¬v 416 ∨ v 419) → v 419 → False",
+    "pre": [
+     "False"
+    ],
+    "term": "fun h => False.elim h"
+   },
+   {
+    "out": "416 ≤ 416+419",
+    "pre": [],
+    "term": "Nat.le_add_right _ _"
+   }
+  ],
+  "types": [
+   "∀ v : Nat → Prop, v 416 → (¬v 416 ∨ v 419) → v 419 → False",
+   "416 ≤ 416+419",
+   "∀ n : Nat, n = n",
+   "False",
+   "416 = 416"
+  ],
+  "neg": "fun f => f (fun _ => True) True.intro (Or.inr True.intro) True.intro",
+  "id": "P66"
+ },
+ {
+  "context": "",
+  "tier": 3,
+  "goal": "∀ n : Nat, stride 105 38 n = 38 + 105*n",
+  "domain": "recursive Nat",
+  "rules": [
+   {
+    "out": "∀ n : Nat, stride 105 38 n = 38 + 105*n",
+    "pre": [
+     "stride 105 38 0 = 38 + 105*0",
+     "∀ n : Nat, stride 105 38 n = 38 + 105*n → stride 105 38 (n+1) = 38 + 105*(n+1)"
+    ],
+    "term": "fun b s n => Nat.rec (motive := fun n => stride 105 38 n = 38 + 105*n) b s n"
+   },
+   {
+    "out": "stride 105 38 0 = 38 + 105*0",
+    "pre": [],
+    "term": "rfl"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ n : Nat, stride 105 38 n = 38 + 105*n → stride 105 38 (n+1) = 38 + 105*(n+1)",
+    "pre": [],
+    "term": "by\n  intro n ih\n  rw [stride, ih, Nat.mul_succ 105 n, Nat.add_assoc]"
+   }
+  ],
+  "types": [
+   "stride 105 38 0 = 38 + 105*0",
+   "∀ n : Nat, n = n",
+   "∀ n : Nat, stride 105 38 n = 38 + 105*n",
+   "∀ n : Nat, stride 105 38 n = 38 + 105*n → stride 105 38 (n+1) = 38 + 105*(n+1)"
+  ],
+  "neg": null,
+  "id": "P67"
+ },
+ {
+  "context": "",
+  "tier": 4,
+  "goal": "∀ v : Nat → Prop, (¬ v 705) → (¬(¬ v 705) ∨ (v 58)) → ¬(v 58) → False",
+  "domain": "unit resolution",
+  "rules": [
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ v : Nat → Prop, (¬ v 705) → (¬(¬ v 705) ∨ (v 58)) → ¬(v 58) → ¬ v 705",
+    "pre": [],
+    "term": "fun _ h _ _ => h"
+   },
+   {
+    "out": "∀ v : Nat → Prop, (¬ v 705) → (¬(¬ v 705) ∨ (v 58)) → ¬(v 58) → False",
+    "pre": [
+     "∀ v : Nat → Prop, (¬ v 705) → (¬(¬ v 705) ∨ (v 58)) → ¬(v 58) → v 58"
+    ],
+    "term": "fun g v a c d => d (g v a c d)"
+   },
+   {
+    "out": "∀ v : Nat → Prop, (¬ v 705) → (¬(¬ v 705) ∨ (v 58)) → ¬(v 58) → v 58",
+    "pre": [
+     "∀ v : Nat → Prop, (¬ v 705) → (¬(¬ v 705) ∨ (v 58)) → ¬(v 58) → ¬ v 705"
+    ],
+    "term": "fun f v a c d => Or.elim c (fun na => False.elim (na (f v a c d))) (fun b => b)"
+   }
+  ],
+  "types": [
+   "∀ n : Nat, n = n",
+   "∀ v : Nat → Prop, (¬ v 705) → (¬(¬ v 705) ∨ (v 58)) → ¬(v 58) → v 58",
+   "∀ v : Nat → Prop, (¬ v 705) → (¬(¬ v 705) ∨ (v 58)) → ¬(v 58) → ¬ v 705",
+   "∀ v : Nat → Prop, (¬ v 705) → (¬(¬ v 705) ∨ (v 58)) → ¬(v 58) → False"
+  ],
+  "neg": null,
+  "id": "P68"
+ },
+ {
+  "context": "",
+  "tier": -1,
+  "goal": "∀ P : Nat → Prop, P 29 → P 219",
+  "domain": "refuted",
+  "rules": [
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "29 ≤ 29+219",
+    "pre": [],
+    "term": "Nat.le_add_right _ _"
+   },
+   {
+    "out": "29 = 29",
+    "pre": [],
+    "term": "rfl"
+   },
+   {
+    "out": "∀ P : Nat → Prop, P 29 → P 219",
+    "pre": [
+     "False"
+    ],
+    "term": "fun h => False.elim h"
+   }
+  ],
+  "types": [
+   "∀ n : Nat, n = n",
+   "∀ P : Nat → Prop, P 29 → P 219",
+   "29 ≤ 29+219",
+   "29 = 29",
+   "False"
+  ],
+  "neg": "fun h => (by decide : ¬ (219 = 29)) (h (fun n => n = 29) rfl)",
+  "id": "P69"
+ },
+ {
+  "context": "",
+  "tier": 1,
+  "goal": "∀ (B : Nat → Type) (f : ∀ i, B i), (∃ y : B 807, f 807 = y) ∧ (∃ x : B 372, x = f 372)",
+  "domain": "dependent Pi",
+  "rules": [
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ (B : Nat → Type) (f : ∀ i, B i), ∃ x : B 372, x = f 372",
+    "pre": [],
+    "term": "fun B f => ⟨f 372,rfl⟩"
+   },
+   {
+    "out": "∀ (B : Nat → Type) (f : ∀ i, B i), (∃ y : B 807, f 807 = y) ∧ (∃ x : B 372, x = f 372)",
+    "pre": [
+     "∀ (B : Nat → Type) (f : ∀ i, B i), ∃ y : B 807, f 807 = y",
+     "∀ (B : Nat → Type) (f : ∀ i, B i), ∃ x : B 372, x = f 372"
+    ],
+    "term": "fun g h B f => ⟨g B f,h B f⟩"
+   },
+   {
+    "out": "∀ (B : Nat → Type) (f : ∀ i, B i), ∃ y : B 807, f 807 = y",
+    "pre": [],
+    "term": "fun B f => ⟨f 807,rfl⟩"
+   }
+  ],
+  "types": [
+   "∀ (B : Nat → Type) (f : ∀ i, B i), ∃ x : B 372, x = f 372",
+   "∀ (B : Nat → Type) (f : ∀ i, B i), ∃ y : B 807, f 807 = y",
+   "∀ n : Nat, n = n",
+   "∀ (B : Nat → Type) (f : ∀ i, B i), (∃ y : B 807, f 807 = y) ∧ (∃ x : B 372, x = f 372)"
+  ],
+  "neg": null,
+  "id": "P70"
+ },
+ {
+  "context": "",
+  "tier": 2,
+  "goal": "∀ x y z : Nat, x = y → y = z → (127*x ≤ 261) → (127*z ≤ 261)",
+  "domain": "substitution",
+  "rules": [
+   {
+    "out": "∀ x y z : Nat, x = y → y = z → (127*x ≤ 261) → (127*z ≤ 261)",
+    "pre": [
+     "∀ x y z : Nat, x = y → y = z → 127*x = 127*z"
+    ],
+    "term": "fun f x y z a b h => Eq.mp (congrArg (fun t : Nat => t ≤ 261) (f x y z a b)) h"
+   },
+   {
+    "out": "∀ x y z : Nat, x = y → y = z → 127*x = 127*z",
+    "pre": [
+     "∀ x y z : Nat, x = y → y = z → x = z"
+    ],
+    "term": "fun f x y z a b => congrArg (fun t => 127*t) (f x y z a b)"
+   },
+   {
+    "out": "∀ x y z : Nat, x = y → y = z → x = z",
+    "pre": [],
+    "term": "fun _ _ _ a b => a.trans b"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   }
+  ],
+  "types": [
+   "∀ x y z : Nat, x = y → y = z → (127*x ≤ 261) → (127*z ≤ 261)",
+   "∀ x y z : Nat, x = y → y = z → 127*x = 127*z",
+   "∀ n : Nat, n = n",
+   "∀ x y z : Nat, x = y → y = z → x = z"
+  ],
+  "neg": null,
+  "id": "P71"
+ },
+ {
+  "context": "",
+  "tier": 4,
+  "goal": "∀ v : Nat → Prop, (v 527) → (¬(v 527) ∨ (v 249)) → ¬(v 249) → False",
+  "domain": "unit resolution",
+  "rules": [
+   {
+    "out": "∀ v : Nat → Prop, (v 527) → (¬(v 527) ∨ (v 249)) → ¬(v 249) → v 249",
+    "pre": [
+     "∀ v : Nat → Prop, (v 527) → (¬(v 527) ∨ (v 249)) → ¬(v 249) → v 527"
+    ],
+    "term": "fun f v a c d => Or.elim c (fun na => False.elim (na (f v a c d))) (fun b => b)"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ v : Nat → Prop, (v 527) → (¬(v 527) ∨ (v 249)) → ¬(v 249) → v 527",
+    "pre": [],
+    "term": "fun _ h _ _ => h"
+   },
+   {
+    "out": "∀ v : Nat → Prop, (v 527) → (¬(v 527) ∨ (v 249)) → ¬(v 249) → False",
+    "pre": [
+     "∀ v : Nat → Prop, (v 527) → (¬(v 527) ∨ (v 249)) → ¬(v 249) → v 249"
+    ],
+    "term": "fun g v a c d => d (g v a c d)"
+   }
+  ],
+  "types": [
+   "∀ v : Nat → Prop, (v 527) → (¬(v 527) ∨ (v 249)) → ¬(v 249) → v 249",
+   "∀ v : Nat → Prop, (v 527) → (¬(v 527) ∨ (v 249)) → ¬(v 249) → v 527",
+   "∀ n : Nat, n = n",
+   "∀ v : Nat → Prop, (v 527) → (¬(v 527) ∨ (v 249)) → ¬(v 249) → False"
+  ],
+  "neg": null,
+  "id": "P72"
+ },
+ {
+  "context": "",
+  "tier": -1,
+  "goal": "∀ P : Nat → Prop, P 44 → P 380",
+  "domain": "refuted",
+  "rules": [
+   {
+    "out": "44 = 44",
+    "pre": [],
+    "term": "rfl"
+   },
+   {
+    "out": "44 ≤ 44+380",
+    "pre": [],
+    "term": "Nat.le_add_right _ _"
+   },
+   {
+    "out": "∀ P : Nat → Prop, P 44 → P 380",
+    "pre": [
+     "False"
+    ],
+    "term": "fun h => False.elim h"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   }
+  ],
+  "types": [
+   "44 ≤ 44+380",
+   "44 = 44",
+   "False",
+   "∀ P : Nat → Prop, P 44 → P 380",
+   "∀ n : Nat, n = n"
+  ],
+  "neg": "fun h => (by decide : ¬ (380 = 44)) (h (fun n => n = 44) rfl)",
+  "id": "P73"
+ },
+ {
+  "context": "",
+  "tier": -1,
+  "goal": "∀ P : Nat → Prop, P 348 → P 54",
+  "domain": "refuted",
+  "rules": [
+   {
+    "out": "348 = 348",
+    "pre": [],
+    "term": "rfl"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ P : Nat → Prop, P 348 → P 54",
+    "pre": [
+     "False"
+    ],
+    "term": "fun h => False.elim h"
+   },
+   {
+    "out": "348 ≤ 348+54",
+    "pre": [],
+    "term": "Nat.le_add_right _ _"
+   }
+  ],
+  "types": [
+   "False",
+   "∀ n : Nat, n = n",
+   "348 ≤ 348+54",
+   "∀ P : Nat → Prop, P 348 → P 54",
+   "348 = 348"
+  ],
+  "neg": "fun h => (by decide : ¬ (54 = 348)) (h (fun n => n = 348) rfl)",
+  "id": "P74"
+ },
+ {
+  "context": "",
+  "tier": 3,
+  "goal": "∀ n : Nat, stride 50 122 n = 122 + 50*n",
+  "domain": "recursive Nat",
+  "rules": [
+   {
+    "out": "stride 50 122 0 = 122 + 50*0",
+    "pre": [],
+    "term": "rfl"
+   },
+   {
+    "out": "∀ n : Nat, stride 50 122 n = 122 + 50*n",
+    "pre": [
+     "stride 50 122 0 = 122 + 50*0",
+     "∀ n : Nat, stride 50 122 n = 122 + 50*n → stride 50 122 (n+1) = 122 + 50*(n+1)"
+    ],
+    "term": "fun b s n => Nat.rec (motive := fun n => stride 50 122 n = 122 + 50*n) b s n"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ n : Nat, stride 50 122 n = 122 + 50*n → stride 50 122 (n+1) = 122 + 50*(n+1)",
+    "pre": [],
+    "term": "by\n  intro n ih\n  rw [stride, ih, Nat.mul_succ 50 n, Nat.add_assoc]"
+   }
+  ],
+  "types": [
+   "∀ n : Nat, stride 50 122 n = 122 + 50*n",
+   "∀ n : Nat, stride 50 122 n = 122 + 50*n → stride 50 122 (n+1) = 122 + 50*(n+1)",
+   "∀ n : Nat, n = n",
+   "stride 50 122 0 = 122 + 50*0"
+  ],
+  "neg": null,
+  "id": "P75"
+ },
+ {
+  "context": "",
+  "tier": 3,
+  "goal": "∀ n : Nat, stride 38 119 n = 119 + 38*n",
+  "domain": "recursive Nat",
+  "rules": [
+   {
+    "out": "∀ n : Nat, stride 38 119 n = 119 + 38*n",
+    "pre": [
+     "stride 38 119 0 = 119 + 38*0",
+     "∀ n : Nat, stride 38 119 n = 119 + 38*n → stride 38 119 (n+1) = 119 + 38*(n+1)"
+    ],
+    "term": "fun b s n => Nat.rec (motive := fun n => stride 38 119 n = 119 + 38*n) b s n"
+   },
+   {
+    "out": "∀ n : Nat, stride 38 119 n = 119 + 38*n → stride 38 119 (n+1) = 119 + 38*(n+1)",
+    "pre": [],
+    "term": "by\n  intro n ih\n  rw [stride, ih, Nat.mul_succ 38 n, Nat.add_assoc]"
+   },
+   {
+    "out": "stride 38 119 0 = 119 + 38*0",
+    "pre": [],
+    "term": "rfl"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   }
+  ],
+  "types": [
+   "∀ n : Nat, n = n",
+   "∀ n : Nat, stride 38 119 n = 119 + 38*n → stride 38 119 (n+1) = 119 + 38*(n+1)",
+   "∀ n : Nat, stride 38 119 n = 119 + 38*n",
+   "stride 38 119 0 = 119 + 38*0"
+  ],
+  "neg": null,
+  "id": "P76"
+ },
+ {
+  "context": "",
+  "tier": 3,
+  "goal": "∀ n : Nat, stride 109 124 n = 124 + 109*n",
+  "domain": "recursive Nat",
+  "rules": [
+   {
+    "out": "∀ n : Nat, stride 109 124 n = 124 + 109*n",
+    "pre": [
+     "stride 109 124 0 = 124 + 109*0",
+     "∀ n : Nat, stride 109 124 n = 124 + 109*n → stride 109 124 (n+1) = 124 + 109*(n+1)"
+    ],
+    "term": "fun b s n => Nat.rec (motive := fun n => stride 109 124 n = 124 + 109*n) b s n"
+   },
+   {
+    "out": "∀ n : Nat, stride 109 124 n = 124 + 109*n → stride 109 124 (n+1) = 124 + 109*(n+1)",
+    "pre": [],
+    "term": "by\n  intro n ih\n  rw [stride, ih, Nat.mul_succ 109 n, Nat.add_assoc]"
+   },
+   {
+    "out": "stride 109 124 0 = 124 + 109*0",
+    "pre": [],
+    "term": "rfl"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   }
+  ],
+  "types": [
+   "stride 109 124 0 = 124 + 109*0",
+   "∀ n : Nat, stride 109 124 n = 124 + 109*n",
+   "∀ n : Nat, n = n",
+   "∀ n : Nat, stride 109 124 n = 124 + 109*n → stride 109 124 (n+1) = 124 + 109*(n+1)"
+  ],
+  "neg": null,
+  "id": "P77"
+ },
+ {
+  "context": "",
+  "tier": 4,
+  "goal": "∀ v : Nat → Prop, (v 371) → (¬(v 371) ∨ (¬ v 390)) → ¬(¬ v 390) → False",
+  "domain": "unit resolution",
+  "rules": [
+   {
+    "out": "∀ v : Nat → Prop, (v 371) → (¬(v 371) ∨ (¬ v 390)) → ¬(¬ v 390) → v 371",
+    "pre": [],
+    "term": "fun _ h _ _ => h"
+   },
+   {
+    "out": "∀ v : Nat → Prop, (v 371) → (¬(v 371) ∨ (¬ v 390)) → ¬(¬ v 390) → False",
+    "pre": [
+     "∀ v : Nat → Prop, (v 371) → (¬(v 371) ∨ (¬ v 390)) → ¬(¬ v 390) → ¬ v 390"
+    ],
+    "term": "fun g v a c d => d (g v a c d)"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ v : Nat → Prop, (v 371) → (¬(v 371) ∨ (¬ v 390)) → ¬(¬ v 390) → ¬ v 390",
+    "pre": [
+     "∀ v : Nat → Prop, (v 371) → (¬(v 371) ∨ (¬ v 390)) → ¬(¬ v 390) → v 371"
+    ],
+    "term": "fun f v a c d => Or.elim c (fun na => False.elim (na (f v a c d))) (fun b => b)"
+   }
+  ],
+  "types": [
+   "∀ v : Nat → Prop, (v 371) → (¬(v 371) ∨ (¬ v 390)) → ¬(¬ v 390) → False",
+   "∀ v : Nat → Prop, (v 371) → (¬(v 371) ∨ (¬ v 390)) → ¬(¬ v 390) → ¬ v 390",
+   "∀ v : Nat → Prop, (v 371) → (¬(v 371) ∨ (¬ v 390)) → ¬(¬ v 390) → v 371",
+   "∀ n : Nat, n = n"
+  ],
+  "neg": null,
+  "id": "P78"
+ },
+ {
+  "context": "",
+  "tier": 2,
+  "goal": "∀ x y z : Nat, x = y → y = z → (130*x ≤ 102) → (130*z ≤ 102)",
+  "domain": "substitution",
+  "rules": [
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ x y z : Nat, x = y → y = z → (130*x ≤ 102) → (130*z ≤ 102)",
+    "pre": [
+     "∀ x y z : Nat, x = y → y = z → 130*x = 130*z"
+    ],
+    "term": "fun f x y z a b h => Eq.mp (congrArg (fun t : Nat => t ≤ 102) (f x y z a b)) h"
+   },
+   {
+    "out": "∀ x y z : Nat, x = y → y = z → x = z",
+    "pre": [],
+    "term": "fun _ _ _ a b => a.trans b"
+   },
+   {
+    "out": "∀ x y z : Nat, x = y → y = z → 130*x = 130*z",
+    "pre": [
+     "∀ x y z : Nat, x = y → y = z → x = z"
+    ],
+    "term": "fun f x y z a b => congrArg (fun t => 130*t) (f x y z a b)"
+   }
+  ],
+  "types": [
+   "∀ n : Nat, n = n",
+   "∀ x y z : Nat, x = y → y = z → 130*x = 130*z",
+   "∀ x y z : Nat, x = y → y = z → (130*x ≤ 102) → (130*z ≤ 102)",
+   "∀ x y z : Nat, x = y → y = z → x = z"
+  ],
+  "neg": null,
+  "id": "P79"
+ },
+ {
+  "context": "",
+  "tier": -1,
+  "goal": "stride 498 21 0 = 498",
+  "domain": "refuted",
+  "rules": [
+   {
+    "out": "stride 498 21 0 = 498",
+    "pre": [
+     "False"
+    ],
+    "term": "fun h => False.elim h"
+   },
+   {
+    "out": "21 = 21",
+    "pre": [],
+    "term": "rfl"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "21 ≤ 21+498",
+    "pre": [],
+    "term": "Nat.le_add_right _ _"
+   }
+  ],
+  "types": [
+   "stride 498 21 0 = 498",
+   "21 ≤ 21+498",
+   "∀ n : Nat, n = n",
+   "21 = 21",
+   "False"
+  ],
+  "neg": "by decide",
+  "id": "P80"
+ },
+ {
+  "context": "",
+  "tier": 1,
+  "goal": "∀ (P : Nat → Prop), (P 617 ∧ P 562) → P 562 ∧ (P 617 ∨ P 108)",
+  "domain": "intuitionistic",
+  "rules": [
+   {
+    "out": "∀ (P : Nat → Prop), (P 617 ∧ P 562) → P 617",
+    "pre": [],
+    "term": "fun _ h => h.1"
+   },
+   {
+    "out": "∀ (P : Nat → Prop), (P 617 ∧ P 562) → P 562",
+    "pre": [],
+    "term": "fun _ h => h.2"
+   },
+   {
+    "out": "∀ (P : Nat → Prop), (P 617 ∧ P 562) → P 562 ∧ (P 617 ∨ P 108)",
+    "pre": [
+     "∀ (P : Nat → Prop), (P 617 ∧ P 562) → P 562",
+     "∀ (P : Nat → Prop), (P 617 ∧ P 562) → P 617"
+    ],
+    "term": "fun g f P h => ⟨g P h,Or.inl (f P h)⟩"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   }
+  ],
+  "types": [
+   "∀ (P : Nat → Prop), (P 617 ∧ P 562) → P 562",
+   "∀ (P : Nat → Prop), (P 617 ∧ P 562) → P 617",
+   "∀ (P : Nat → Prop), (P 617 ∧ P 562) → P 562 ∧ (P 617 ∨ P 108)",
+   "∀ n : Nat, n = n"
+  ],
+  "neg": null,
+  "id": "P81"
+ },
+ {
+  "context": "",
+  "tier": 0,
+  "goal": "∀ m n p : Nat, m * n * p = m * (n*p)",
+  "domain": "Nat control",
+  "rules": [
+   {
+    "out": "True",
+    "pre": [],
+    "term": "True.intro"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "1 ≤ (3 : Nat)",
+    "pre": [],
+    "term": "by decide"
+   },
+   {
+    "out": "∀ m n p : Nat, m * n * p = m * (n*p)",
+    "pre": [],
+    "term": "Nat.mul_assoc"
+   }
+  ],
+  "types": [
+   "True",
+   "∀ n : Nat, n = n",
+   "∀ m n p : Nat, m * n * p = m * (n*p)",
+   "1 ≤ (3 : Nat)"
+  ],
+  "neg": null,
+  "id": "P82"
+ },
+ {
+  "context": "",
+  "tier": 1,
+  "goal": "∀ (P : Nat → Prop), (P 224 ∧ P 377) → P 377 ∧ (P 224 ∨ P 728)",
+  "domain": "intuitionistic",
+  "rules": [
+   {
+    "out": "∀ (P : Nat → Prop), (P 224 ∧ P 377) → P 377",
+    "pre": [],
+    "term": "fun _ h => h.2"
+   },
+   {
+    "out": "∀ (P : Nat → Prop), (P 224 ∧ P 377) → P 377 ∧ (P 224 ∨ P 728)",
+    "pre": [
+     "∀ (P : Nat → Prop), (P 224 ∧ P 377) → P 377",
+     "∀ (P : Nat → Prop), (P 224 ∧ P 377) → P 224"
+    ],
+    "term": "fun g f P h => ⟨g P h,Or.inl (f P h)⟩"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ (P : Nat → Prop), (P 224 ∧ P 377) → P 224",
+    "pre": [],
+    "term": "fun _ h => h.1"
+   }
+  ],
+  "types": [
+   "∀ (P : Nat → Prop), (P 224 ∧ P 377) → P 224",
+   "∀ (P : Nat → Prop), (P 224 ∧ P 377) → P 377 ∧ (P 224 ∨ P 728)",
+   "∀ (P : Nat → Prop), (P 224 ∧ P 377) → P 377",
+   "∀ n : Nat, n = n"
+  ],
+  "neg": null,
+  "id": "P83"
+ },
+ {
+  "context": "",
+  "tier": -1,
+  "goal": "∀ n : Nat, n + 403 = n",
+  "domain": "refuted",
+  "rules": [
+   {
+    "out": "∀ n : Nat, n + 403 = n",
+    "pre": [
+     "False"
+    ],
+    "term": "fun h => False.elim h"
+   },
+   {
+    "out": "403 = 403",
+    "pre": [],
+    "term": "rfl"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "403 ≤ 403+449",
+    "pre": [],
+    "term": "Nat.le_add_right _ _"
+   }
+  ],
+  "types": [
+   "403 ≤ 403+449",
+   "403 = 403",
+   "False",
+   "∀ n : Nat, n = n",
+   "∀ n : Nat, n + 403 = n"
+  ],
+  "neg": "fun f => (by decide : ¬ (0 + 403 = 0)) (f 0)",
+  "id": "P84"
+ },
+ {
+  "context": "",
+  "tier": 3,
+  "goal": "∀ n : Nat, stride 24 57 n = 57 + 24*n",
+  "domain": "recursive Nat",
+  "rules": [
+   {
+    "out": "stride 24 57 0 = 57 + 24*0",
+    "pre": [],
+    "term": "rfl"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   },
+   {
+    "out": "∀ n : Nat, stride 24 57 n = 57 + 24*n → stride 24 57 (n+1) = 57 + 24*(n+1)",
+    "pre": [],
+    "term": "by\n  intro n ih\n  rw [stride, ih, Nat.mul_succ 24 n, Nat.add_assoc]"
+   },
+   {
+    "out": "∀ n : Nat, stride 24 57 n = 57 + 24*n",
+    "pre": [
+     "stride 24 57 0 = 57 + 24*0",
+     "∀ n : Nat, stride 24 57 n = 57 + 24*n → stride 24 57 (n+1) = 57 + 24*(n+1)"
+    ],
+    "term": "fun b s n => Nat.rec (motive := fun n => stride 24 57 n = 57 + 24*n) b s n"
+   }
+  ],
+  "types": [
+   "stride 24 57 0 = 57 + 24*0",
+   "∀ n : Nat, stride 24 57 n = 57 + 24*n",
+   "∀ n : Nat, stride 24 57 n = 57 + 24*n → stride 24 57 (n+1) = 57 + 24*(n+1)",
+   "∀ n : Nat, n = n"
+  ],
+  "neg": null,
+  "id": "P85"
+ },
+ {
+  "context": "",
+  "tier": 0,
+  "goal": "∀ m n : Nat, m * n = n * m",
+  "domain": "Nat control",
+  "rules": [
+   {
+    "out": "1 ≤ (3 : Nat)",
+    "pre": [],
+    "term": "by decide"
+   },
+   {
+    "out": "True",
+    "pre": [],
+    "term": "True.intro"
+   },
+   {
+    "out": "∀ m n : Nat, m * n = n * m",
+    "pre": [],
+    "term": "Nat.mul_comm"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   }
+  ],
+  "types": [
+   "1 ≤ (3 : Nat)",
+   "∀ m n : Nat, m * n = n * m",
+   "∀ n : Nat, n = n",
+   "True"
+  ],
+  "neg": null,
+  "id": "P86"
+ },
+ {
+  "context": "",
+  "tier": -1,
+  "goal": "stride 477 434 0 = 477",
+  "domain": "refuted",
+  "rules": [
+   {
+    "out": "stride 477 434 0 = 477",
+    "pre": [
+     "False"
+    ],
+    "term": "fun h => False.elim h"
+   },
+   {
+    "out": "434 ≤ 434+477",
+    "pre": [],
+    "term": "Nat.le_add_right _ _"
+   },
+   {
+    "out": "434 = 434",
+    "pre": [],
+    "term": "rfl"
+   },
+   {
+    "out": "∀ n : Nat, n = n",
+    "pre": [],
+    "term": "fun _ => rfl"
+   }
+  ],
+  "types": [
+   "434 = 434",
+   "False",
+   "434 ≤ 434+477",
+   "stride 477 434 0 = 477",
+   "∀ n : Nat, n = n"
+  ],
+  "neg": "by decide",
+  "id": "P87"
+ }
+]

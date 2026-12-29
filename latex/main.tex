@@ -1,0 +1,999 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,tabularx,multirow}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xurl}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{placeins}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=blue!55!black,
+  urlcolor=blue!55!black,
+  pdftitle={Verified Proof Circuits and Incremental Checking in Language-Model Inference},
+  pdfauthor={Keven Crick}
+]{hyperref}
+
+\providecommand{\doi}[1]{}
+\renewcommand{\doi}[1]{doi:\,\href{https://doi.org/#1}{\nolinkurl{#1}}}
+
+\emergencystretch=2.0em
+\setlength{\parskip}{0.25em}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt, topsep=2.5pt, parsep=0pt, leftmargin=1.45em}
+\titlespacing*{\section}{0pt}{9pt plus 2pt minus 2pt}{4pt plus 1pt}
+\titlespacing*{\subsection}{0pt}{7pt plus 1.5pt minus 1.5pt}{3pt plus 0.5pt}
+\titlespacing*{\paragraph}{0pt}{4.5pt plus 1pt minus 1pt}{0.6em}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\definecolor{metaBg}{HTML}{F7F9FC}
+\definecolor{metaRule}{HTML}{CBD5E1}
+\definecolor{accentNavy}{HTML}{1E3A5F}
+
+\newcommand{\Qmodel}{\texttt{Q}}
+\newcommand{\Mmodel}{\texttt{M}}
+\newcommand{\pkg}[1]{\texttt{#1}}
+\newcommand{\id}[1]{\texttt{#1}}
+
+\title{\vspace{-2.1em}\textbf{Verified Proof Circuits and Incremental Checking in Language-Model Inference}}
+
+\author{%
+  Keven Crick\\
+  \small Independent Researcher \quad$\cdot$\quad \href{mailto:kevencrick@icloud.com}{\texttt{kevencrick@icloud.com}} \quad$\cdot$\quad ORCID: \href{https://orcid.org/0009-0005-1705-5205}{\texttt{0009-0005-1705-5205}}%
+}
+
+\date{\small Version 1.0.0 \quad$\cdot$\quad December 29, 2026 \quad$\cdot$\quad License: Apache-2.0\vspace{-1.1em}}
+
+\begin{document}
+\maketitle
+
+\noindent\fcolorbox{metaRule}{metaBg}{%
+\begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}
+\scriptsize\raggedright
+\textbf{Artifact Repository \& DOIs:} \url{https://github.com/Keven-Crick/verified-proof-circuits-and-incremental-checking} (Apache-2.0; Version DOI: \doi{10.5281/zenodo.25762553}; Concept DOI: \doi{10.5281/zenodo.25762552}; no pretrained weights, no GitHub Actions workflows).\\[0.12em]
+\textbf{Contribution Badges:} \textbf{Formalization} $\cdot$ \textbf{Rediscovery + Extension} $\cdot$ \textbf{Independent Verification}. \emph{Original Discovery} is not claimed: whole in-weight proof checkers already exist as compiled RV32IM firmware (\texttt{QLean}~\cite{aslanoglu2026qlean}; \texttt{Leanify/1}~\cite{dunn2026leanify}).\\[0.12em]
+\textbf{Compounding Leverage:} Separating untrusted proposal generation (language model, heuristic policy, or blind tape) from deterministic acceptance authority (checked circuit or serialized service with rollback and a non-spoofable verdict channel) lets downstream proposers or verifiers consume certified proof state without trusting generated text or altering pretrained weights.\\[0.12em]
+\textbf{Prior-Art Search Boundary (2026-12-29 UTC):} Live searches on 2026-12-29 UTC covered arXiv, Zenodo, Crossref, DataCite, GitHub, and Hugging Face. MathSciNet, zbMATH, paywalled proceedings outside Crossref/DataCite, institutional reports, patents, and unindexed repositories were not exhaustively covered; no global priority claim is made.
+\end{minipage}%
+}
+
+\vspace{0.05em}
+
+\begin{abstract}\vspace{-0.55em}
+\noindent\small A language-model decoder can propose a proof step without holding authority to certify it. Building on prior in-weight RV32IM proof-checker firmware~\cite{aslanoglu2026qlean,dunn2026leanify}, compiled digital circuits~\cite{gavier2023circuitcompiler}, and weight-space verification~\cite{huang2026grafting,huang2026adder}, we separate untrusted proposal generation from machine-checked acceptance across six isolated pure-\id{Init} Lean~4.37.0 packages (\pkg{p1\_wire}, \pkg{p3\_direct}, \pkg{p4\_transactions}, \pkg{p6\_search}, \pkg{pr3\_batch}, \pkg{pr5\_service}) and two target models: \id{Qwen/Qwen4-35B-A3B} (\Qmodel)~\cite{qwen2026qwen4} and \id{meta-models/Muse-Glimmer-1.5-30B} (\Mmodel)~\cite{meta2026museglimmer15}. Clean-slate \id{leanchecker -{-}fresh} runs on \id{x86\_64} and \id{aarch64} yield bit-identical sorted axiom inventories (standard axioms \id{propext}, \id{Classical.choice}, \id{Quot.sound} only) over 42{,}197 public declarations and 393 localized negative controls. Preventing count inflation, 42{,}197 decomposes with zero remainder into 39{,}226 (92.96\%) generated concrete-instance rechecks, 2{,}633 (6.24\%) non-theorem definitions/recursors, and 338 (0.80\%) raw handwritten theorems reducing---minus 65 cross-root copies and 42 shared-library theorems---to \textbf{231 unique handwritten paper-native theorems} (139 core, 92 bridge/service/admission); the 393 controls comprise 122 source mutations, 88 ill-typed derivations, and 183 batched concrete \id{decide} false-claim refutations.
+
+A host lowers bounded simply-typed/indexed-tag (\id{Direct.D}) and RUP-with-deletion requests into gate trees over 32 named opcodes (6 Boolean functions) evaluated by written weights in an added width-2048 decoder layer beside \Qmodel{} (\pkg{p3\_direct}: 118{,}283 CPU frames, 121 NVIDIA~GB10 frames, byte-identical across 496{,}640 clean logits; 1.70034 proof-section IDs vs.\ 92.4203 private positions per valid RUP hint, showing zero autoregressive trace is not zero compute). Separately, \pkg{pr5\_service} verifies a canonical 845-byte dual-plane (\id{BF16}+\id{NVFP4}) service with a shifted 1..256 recurrent stack (15{,}748 slots / 65{,}536 state bytes) to paired \id{LRAT\_Unsat} $\land$ \id{DTT\_HasType} judgments (110{,}003 CPU records, 0 diffs; never run in a checkpoint). In \pkg{p4\_transactions}, only incremental mode ran inside live \Qmodel/\Mmodel{} sessions (2{,}690 attempts, 50 \id{.pw-cert} ports); on model-free \emph{matched per-attempt checker replay wall time and energy} at length 1{,}000, visits drop from 526{,}000 to 1{,}050 (500.95$\times$) with paired-median ratios 17.84$\times$ (\Qmodel, marginal 17.53$\times$) and 19.84$\times$ (\Mmodel, marginal 19.44$\times$), while emulated scalar RV32IM ($\sim$7~$\mu$s) still beats single-lane GPU checking by $>50\times$ bulk and $>2{,}200\times$ sync. Finally, the primary autonomous five-proposal solving arm (\pkg{p6\_search}) is \textbf{falsified}: both models closed 0/60 clean generated tasks (final \Qmodel{} $[0,3,0,0]$, \Mmodel{} $[0,0,0,0]$ across \id{S}/\id{R}/\id{T}/\id{E}; 0/40 false certificates), whereas a post-hoc blind tape (\id{ABCDA}) closed 14/60 including all three \Qmodel{} repairs. A separate closed-grammar \id{K8} control (\pkg{pr3\_batch}) solves 5/5 provable and 0/3 refuted per model at 2.12$\times$/2.07$\times$ wall gain (missing a 5$\times$ target) and does not rescue \pkg{p6\_search}. Checking and finding a proof are distinct outcomes.
+\end{abstract}
+
+% ============================================================================
+\section{Claim, Counterexample, and Epistemic Separation}
+\label{sec:intro}
+% ============================================================================
+
+Consider two executions on the same generated propositional-and-arithmetic goal \id{P09}, \id{P47}, or \id{P56} from our held-out evaluation suite (\pkg{p6\_search}):
+\begin{enumerate}
+  \item In the first execution, \id{Qwen/Qwen4-35B-A3B} (\Qmodel) proposes rules inside an inline rollback loop (arm \id{R}), suffers at least one rejection, repairs its action sequence, and terminates with an independently verified Lean~4.37.0 proof certificate.
+  \item In the second execution, no language model runs at all. A fixed five-letter blind tape (\id{ABCDA}, skipping inapplicable rules under the exact same host-side proof-state rollback) feeds rule identifiers to the checker and terminates with a valid Lean~4.37.0 proof certificate for the very same goal.
+\end{enumerate}
+Inspecting the accepted certificate alone cannot distinguish which proposer generated it. A sound checker establishes a mathematical implication---that the target proposition holds in the checker's formal calculus---and guarantees nothing about whether the proposer understood the goal, reasoned causally from error feedback, or merely collided with a short valid prefix under rollback.
+
+This separation between \emph{untrusted proposal generation} and \emph{deterministic acceptance authority} is the central discipline of the present study. Entire proof checkers have already been compiled into language-model weights as RISC-V firmware: \citet{aslanoglu2026qlean} compiled a Lean~4.36.0 fragment checker as RV32IM firmware inside \id{Qwen3.5-4B} (\texttt{QLean}, released November~23, 2026), and \citet{dunn2026leanify} compiled a larger freestanding Lean~4 kernel across 17 RV32IM+Zba layers (\texttt{Leanify/1}, released December~6, 2026). Both systems demonstrate that neural weights can execute non-trivial proof-checking firmware without gradient training, yet neither provides a machine-checked theorem connecting its serialized weights or gate semantics to mathematical soundness, nor isolates checker-replay scaling from autonomous proof-finding ability.
+
+To avoid conflating verified math with unverified hardware execution or empirical search performance, this paper enforces a four-way separation of claims across two target models only (\Qmodel{} = \id{Qwen/Qwen4-35B-A3B}~\cite{qwen2026qwen4} and \Mmodel{} = \id{meta-models/Muse-Glimmer-1.5-30B}~\cite{meta2026museglimmer15}):
+\begin{itemize}
+  \item \textbf{Mathematical implications (\S\ref{sec:contract}--\S\ref{sec:falsification}, Theorems~T1--T5):} Pure-\id{Init} Lean~4.37.0 theorems (\id{packages = []}, zero \id{sorry}, zero custom axioms, zero \id{native\_decide}) over bounded dependent-type, RUP-with-deletion, gate-tree, serialized-image, transactional-shear, and backward-walk abstract machines, independently verified under \id{leanchecker -{-}fresh} on both \id{x86\_64} and \id{aarch64}.
+  \item \textbf{Physical representations (\S\ref{sec:direct-service} and Appendix~\ref{app:sparse}):} Concrete weight encodings---an added width-2048 \Qmodel{} decoder layer (\pkg{p3\_direct}, 1.70~GB dense, 10{,}819 nonzeros), a separate 845-byte dual-plane (\id{BF16}+\id{NVFP4}) serialized service image (\pkg{pr5\_service}, never run inside a checkpoint), and a non-Dual-ISA 43{,}408-byte sparse compaction (\pkg{appendix\_sparse}). No Lean theorem covers pretrained \Qmodel{} or \Mmodel{} weights, learned routers, CUDA kernels, or whole-checkpoint inference.
+  \item \textbf{Transactional state and matched replay (\S\ref{sec:transactions}):} Live incremental sessions on \Qmodel{} and \Mmodel{} (host-side proof-state rollback only, not model KV or DeltaNet state rollback) paired with \emph{model-free matched per-attempt checker replay wall time and energy} over recorded trajectories, contrasted transparently against separate single-kernel bulk CUDA and emulated scalar RV32IM baselines.
+  \item \textbf{Empirical observations and falsification (\S\ref{sec:evaluation}--\S\ref{sec:falsification}):} Paneled verification across four distinct corpora without pooling overlapping cases, followed by an explicit falsification of the primary autonomous five-proposal solving hypothesis (0/60 clean generated solves on both models, dominated by post-hoc blind \id{ABCDA} at 14/60) and a separate closed-grammar \id{K8} control that misses its 5$\times$ wall-time target and does not rescue the falsification.
+\end{itemize}
+
+\noindent\textbf{What is explicitly not claimed.} No artifact in this release claims \emph{Original Discovery}, full Lean~4 type checking, unrestricted RAT/DRAT/LPR checking, whole-system or CUDA-kernel verification, pretrained-weight theorems, or autonomous theorem discovery. Every headline number is bounded strictly to the declared artifact track and workload.
+
+% ============================================================================
+\section{Prior Art and Comparative Positioning}
+\label{sec:prior-art}
+% ============================================================================
+
+Our work sits at the intersection of five active literatures: (i) in-weight neural proof checkers and compiled machines, (ii) verified external proof checkers for dependent type theory and clausal SAT refutations, (iii) weight-space programming (WSP), circuit compilation, and MoE noninterference, (iv) incremental checking, proof-carrying code, and constrained decoding with rollback, and (v) controlled studies contrasting verifier feedback against blind resampling. Table~\ref{tab:prior-art} maps the design axes separating these systems.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Comparative positioning against prior art across implementation paradigm, verification scope, and execution boundary.} ``Firmware'' denotes a general-purpose ISA (e.g., RV32IM) compiled into weights; ``Direct gates'' denotes problem-specific Boolean gate tables evaluated by weights. ``Kernel'' vs.\ ``Checker'' distinguishes a verified semantic model from a verified executable checker. None of the neural systems below verifies pretrained weights or CUDA kernels.}
+\label{tab:prior-art}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabularx}{\textwidth}{@{}L{2.85cm}L{2.05cm}L{2.25cm}L{2.05cm}Y@{}}
+\toprule
+\textbf{System / Work} & \textbf{Paradigm} & \textbf{Exec.\ Context} & \textbf{Formal Proof} & \textbf{Key Scope \& Boundary vs.\ This Work} \\
+\midrule
+\texttt{QLean}~\cite{aslanoglu2026qlean} (2026-11-23) & RV32IM firmware (compiled) & In-session (\id{Qwen3.5-4B}) & None (0 thms on checker) & Whole Lean~4.36.0 fragment checker as neural firmware; 46{,}001-token trace on a different ill-typed input (not matched to \pkg{p3\_direct}). \\\addlinespace[2pt]
+\texttt{Leanify/1}~\cite{dunn2026leanify} (2026-12-06) & RV32IM+Zba firmware (17 layers) & Standalone / grafted (2.51~GB) & None (0 thms on kernel/net) & Larger freestanding Lean~4 kernel in weights; \Qmodel/\Mmodel{} claims withdrawn 2026-12-10; no soundness theorem. \\\addlinespace[2pt]
+\texttt{TinyLRAT}~\cite{katz2026tinylrat} / \texttt{zkPi}~\cite{laufer2024zkpi} & Direct constraint systems & External (STARK / ZK) & Lean~4 + Mathlib (\texttt{TinyLRAT}) & Direct RUP+del (\texttt{TinyLRAT}) or Lean checking (\texttt{zkPi}) in cryptographic proof systems; no neural weights. \\\addlinespace[2pt]
+\texttt{con-leche}~\cite{leanprover2026conleche}, \texttt{con-agua}~\cite{leanprover2026conagua}, \texttt{doppio}~\cite{leanprover2026doppio}, \texttt{soulgem}~\cite{gonercat2026soulgem} & Verified native / x86-64 checkers & External (CPU / assembly) & Full Lean~4 kernel / byte-level & Full Lean~4 consistency and x86-64/executable-byte verification; vastly larger logic scope, outside neural weights. \\\addlinespace[2pt]
+LRAT~\cite{cruzfilipe2017lrat}, DRAT-trim~\cite{wetzler2014drattrim}, GRAT~\cite{lammich2020grat}, \texttt{cake\_lpr}~\cite{tan2023cakelpr}, MetaCoq~\cite{sozeau2025metacoq} & Verified SAT \& DTT checkers & External (CPU / CakeML / Coq) & Isabelle, CakeML, Coq, ACL2 & Foundational verified RAT/LPR/LSR and full dependent-type checkers; \pkg{p1\_wire} covers only a bounded RUP+del and small DTT subset. \\\addlinespace[2pt]
+Huang~\cite{huang2026grafting,huang2026stack,huang2026adder} (2026-11) & Hand-written / grafted circuits & In-session (\id{Qwen3.5-0.8B}, \id{-4B}) & Lean~4 (\id{graft\_main}, binary32) & Machine-checked adder/multiplier and stronger residual-stream noninterference than our \id{rfl} pair theorems; non-checker circuits. \\\addlinespace[2pt]
+Gavier et al.~\cite{gavier2023circuitcompiler} (2023) & Digital-circuit NN compiler & External GPU simulation & None & General digital-circuit-to-neural-network compilation; no proof checker or Lean theorem. \\\addlinespace[2pt]
+Bourgeois~\cite{bourgeois2026installed}, Marosi~\cite{marosi2026compiling}, Valeev~\cite{valeev2026broken}, \texttt{averyputer}~\cite{pizzy2026averyputer} & Weight-space programs \& MoE audits & Pretrained weights / co-processor & \texttt{averyputer}: Lean BF16/mask & DeltaNet tape~\cite{bourgeois2026installed}, cold MoE experts~\cite{marosi2026compiling}, and \Qmodel{} unselected-router-row logit drift~\cite{valeev2026broken}; no proof checker. \\\addlinespace[2pt]
+\texttt{QwenQPU}~\cite{zhao2026qwenqpu}, \texttt{ModelRx}~\cite{zhu2026modelrx}, \texttt{SAND}~\cite{halloran2026sand} (2026-12) & Zero-training WSP / repair / steering & Pretrained LLM layers & None (0 Lean proofs) & 6-qubit QPU~\cite{zhao2026qwenqpu} (48/48 vs.\ 4/48 disabled-QPU on same checkpoint), self-gated MLP repairs~\cite{zhu2026modelrx}, negative WSP transfer~\cite{halloran2026sand}. \\\addlinespace[2pt]
+RASP~\cite{weiss2021rasp}, Tracr~\cite{lindner2023tracr}, C-RASP~\cite{yang2024crasp}, ALTA~\cite{shaw2024alta}, Jiang et al.~\cite{jiang2026transformerprograms} & Compiled transformer theory & Abstract / small transformers & Formal / SMT~\cite{jiang2026transformerprograms} & Foundational transformer program compilation and verification; no bounded DTT/LRAT checker or live 30B+ replay. \\\addlinespace[2pt]
+Companion NVFP4~\cite{crick2026nvfp4} \& earlier~\cite{crick2026certifiediwsp,crick2026exacte2m1,crick2026bpeconstrained} & Pure-\id{Init} E2M1 / BPE circuits & Compiled / BPE masking & Pure-\id{Init} Lean~4.37.0 & Establishes \id{compile\_correct}, exact E2M1 circuits, and BPE automaton masking; this work adds proof-checker semantics, transactions, and falsification. \\\addlinespace[2pt]
+\textbf{This work} (\pkg{p1\_wire}--\pkg{pr5\_service}) & Direct gates + serialized service + incremental head & Added \Qmodel{} layer (\pkg{p3}); live \Qmodel/\Mmodel{} head (\pkg{p4}/\pkg{p6}); CPU service (\pkg{pr5}) & Pure-\id{Init} Lean~4.37.0 Dual-ISA (231 unique thms) & Bounded DTT+RUP-with-del packet/gate/image theorems (T1--T5), host proof-state rollback replay, and preregistered solving falsification; no CUDA or pretrained-weight proof. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{In-weight proof checkers and unfair-baseline boundaries.}
+\citet{aslanoglu2026qlean} (\texttt{QLean}) and \citet{dunn2026leanify} (\texttt{Leanify/1}) establish that an unmodified transformer architecture can host a full proof-checking kernel by compiling a general-purpose RISC-V processor into weights and loading C/Lean firmware. Their firmware covers a far richer fragment of Lean~4 than our bounded calculators, whereas our contribution is a direct-gate architecture paired with pure-\id{Init} Lean~4.37.0 soundness implications for the gate table, abstract sequential machine, and serialized byte image. Two baseline traps must be avoided explicitly. First, \texttt{QLean}'s reported 46{,}001-token trace corresponds to its own ill-typed benchmark input and \emph{cannot} be paired against \pkg{p3\_direct}'s 7-ID / 10-position ill-typed term as an apples-to-apples compression ratio. Second, local measurements of 41.5 trace tokens per hint or $8w+18$ operations derived from \texttt{Qwenputer}-style~\cite{agrawal2026qwenputer} firmware emulations are strictly local engineering diagnostics, never published baselines.
+
+\paragraph{Verified external checkers and zero-trust separation.}
+Outside neural weights, Lean~4~\cite{demoura2021lean4} and its verified external checkers---\texttt{Lean4Lean}~\cite{carneiro2025lean4lean}, \texttt{con-leche}~\cite{leanprover2026conleche}, \texttt{con-agua}~\cite{leanprover2026conagua}, \texttt{doppio}~\cite{leanprover2026doppio}, and \texttt{soulgem}~\cite{gonercat2026soulgem}---together with MetaCoq~\cite{sozeau2025metacoq} establish full dependent-type consistency down to executable x86-64 bytes. For propositional unsatisfiability, DRAT-trim~\cite{wetzler2014drattrim}, LRAT~\cite{cruzfilipe2017lrat}, GRAT~\cite{lammich2020grat}, and CakeML-verified \texttt{cake\_lpr}/\texttt{cake\_lsr}~\cite{tan2023cakelpr} verify full RAT/PR/SR refutations, while \citet{kaufmann2026satlean} compose SAT and algebraic certificates inside Lean and \citet{katz2026tinylrat} and \citet{laufer2024zkpi} compile RUP and Lean checking into cryptographic constraint systems. Our epistemic thesis---treating proposers as untrusted while isolating acceptance inside a verified checker---aligns directly with \citet{philipp2026zerotrust} and with trust-boundary audits for Lean~4 hardware proofs~\cite{mahmud2026trustprofile}, while our packet logic is strictly restricted to bounded RUP-with-deletion (no RAT) and a small dependent type theory.
+
+\paragraph{Weight-space programming, MoE router drift, and December 2026 WSP comparators.}
+Foundational transformer-compilation languages---RASP~\cite{weiss2021rasp}, Tracr~\cite{lindner2023tracr}, C-RASP~\cite{yang2024crasp}, ALTA~\cite{shaw2024alta}, and verified transformer program synthesis~\cite{jiang2026transformerprograms}---alongside digital-circuit neural compilers~\cite{gavier2023circuitcompiler} underpin modern weight-space programming. \citet{huang2026grafting,huang2026stack,huang2026adder} formalized hand-written circuits and grafted a machine-checked adder and multiplier into \id{Qwen3.5-0.8B}/\id{-4B}; notably, Huang's \id{graft\_main} and binary32 residual-stream theorems establish stronger noninterference than our disjoint-pair \id{rfl} lemmas (\id{Direct.isolate} and \id{Unified.retention}). \citet{bourgeois2026installed} installed DeltaNet tape programs, \citet{pizzy2026averyputer} formalized Lean~4 BF16 rounding and masked steering lemmas, \citet{aroori2026wspstdlib} argued for modular WSP standard libraries---a motivation directly echoed by our 50 proof-carrying parameter ports (\pkg{p4\_transactions})---and \citet{beveridge2026weightforge} studied distinct runtime prefill routing and route-gated activation steering on frozen 4-bit \id{Qwen3.5-9B} (unrelated to proof checking; all CLI and package identifiers here use neutral \id{proof-cert}/\id{.pw-cert} names). Crucially for Mixture-of-Experts deployments, \citet{valeev2026broken} demonstrated on \id{Qwen4-35B-A3B} that editing a single unselected router row shifts normalized weights and causes downstream token flips (0/867 hits on the edited row, unchanged ordered expert IDs, 2/192 token flips, with exact 47{,}677{,}440-logit recovery upon restoring selected coefficients), complementing \citet{marosi2026compiling} (Table~3 router drift) and \citet{stapleton2026routerreuse,stapleton2026routermass}. Our serialized service (\pkg{pr5\_service}) imports a midpoint counterexample directly aligned with Valeev's finding and enforces structural lane exclusion in the spirit of classical noninterference~\cite{goguen1982noninterference} and IEEE~754-2019 rounding~\cite{ieee754_2019}.
+
+Three recent December 2026 WSP studies sharpen the surrounding empirical context:
+\begin{itemize}
+  \item \textbf{\texttt{QwenQPU}~\cite{zhao2026qwenqpu} (reference-only comparison; no code license specified):} Encodes a zero-training 6-qubit quantum circuit simulator across four Gated-DeltaNet + SwiGLU layers (+1.42~GB, +85{,}382 tokens, FP32 without TF32, 0 Lean proofs). On 48 circuits, the authors report 48/48 solved within $5\times 10^{-5}$ absolute probability tolerance (max error $1.421\times 10^{-5}$) versus \textbf{4/48 on the same assembled checkpoint with quantum execution disabled}---not an unmodified stock checkpoint---while Qiskit solves all 48 with lower latency. Like \pkg{p3\_direct}, \texttt{QwenQPU} shows that compiled internal executors can be exact while still losing wall-clock latency to dedicated classical runtimes.
+  \item \textbf{\texttt{ModelRx}~\cite{zhu2026modelrx}:} Compiles localized LLM behavioral fixes into hook-free self-gated quadratic MLP neurons ($\le 0.0025\%$ of weights across 11 dense models, 0.8B--31B) gated by empirical multi-task floors rather than formal proof-checking theorems.
+  \item \textbf{\texttt{SAND}~\cite{halloran2026sand}:} Evaluates 42 WSP configurations and reports a clean negative transfer result (0/42 configurations close the thinking-vs.-non-thinking accuracy gap; best $+2$ vs.\ $+8$ points on \id{Qwen3-1.7B} GSM8K), reinforcing our finding that embedding deterministic machinery does not automatically induce model reasoning.
+\end{itemize}
+Finally, our companion published Lean~4 packages~\cite{crick2026certifiediwsp,crick2026exacte2m1,crick2026bpeconstrained,crick2026nvfp4} establish hardware-native E2M1/NVFP4 compilation (\id{compile\_correct}) and BPE automaton masking; the present paper builds strictly on top of them by adding bounded DTT/RUP wire semantics, direct-gate and serialized proof-service soundness, incremental shear rollback, and solving falsification.
+
+\paragraph{Incremental checking, rollback, and verifier feedback.}
+Proof-carrying code~\cite{necula1997pcc,cai2026keel}, incremental and real-time SAT checking~\cite{fazekas2024incremental,schreiber2024onthefly,tan2026realtime,schreiber2026distributed}, and constrained decoding with backtracking~\cite{poesia2023logicguide,ugare2024itergen,askianakis2026irreversible} are well established. Importantly, our rollback in \pkg{p4\_transactions} cancels only an unpublished host-side proof step---never model KV caches or Gated-DeltaNet recurrent state---distinguishing it sharply from speculative recurrent-state rollback runtimes~\cite{tenorio2026deltanetrollback,zeronode2026ztmcp}. Likewise, our solving falsification (\pkg{p6\_search}) joins a growing body of budget-controlled negative results showing that verifier feedback often fails to outperform blind resampling~\cite{olausson2023selfrepair,verma2026tryagain,beyondretry2026,li2026repairretry,mamun2026feedback}.
+
+% ============================================================================
+\section{Contract, Packet Semantics, and Anti-Inflation Accounting}
+\label{sec:contract}
+% ============================================================================
+
+Figure~\ref{fig:architecture-tcb} depicts the three independent artifact tracks, the exact boundary between solid Lean~4.37.0 implications and dashed finite execution checks, and the four-bucket anti-inflation accounting of our formal artifact. Crucially, \textbf{no refinement is established from \pkg{p1\_wire} to \pkg{p3\_direct}}: the two tracks formalize distinct bounded fragments over distinct input encodings, and \pkg{pr5\_service} shares \pkg{p3\_direct}'s gate operations inside a separate serialized byte-image model that was never loaded into a pretrained model checkpoint.
+
+% --- Embedded Figure 1 (camera-ready inline TikZ) ---
+\begin{figure}[htbp]
+\centering
+\definecolor{okBlue}{HTML}{0072B2}%
+\definecolor{okGreen}{HTML}{009E73}%
+\definecolor{okOrange}{HTML}{E69F00}%
+\definecolor{okRed}{HTML}{D55E00}%
+\definecolor{okSky}{HTML}{56B4E9}%
+\definecolor{okSlate}{HTML}{4A5568}%
+\begin{tikzpicture}[
+  font=\sffamily\fontsize{7.0}{8.3}\selectfont,
+  x=1cm, y=1cm,
+  every node/.style={inner sep=0pt},
+  hd/.style={font=\sffamily\bfseries\fontsize{7.2}{8.4}\selectfont},
+  sm/.style={font=\sffamily\fontsize{6.3}{7.5}\selectfont},
+  ti/.style={font=\sffamily\fontsize{5.8}{6.95}\selectfont},
+  lean/.style={draw=okGreen!85!black, line width=1.05pt, -{Latex[length=1.7mm, width=1.2mm]}},
+  exec/.style={draw=okBlue!85!black, line width=0.95pt, dash pattern=on 3pt off 1.8pt, -{Latex[length=1.6mm, width=1.15mm]}},
+  box/.style={fill=white, line width=0.55pt, rounded corners=1.5pt}
+]
+% ==================== TOP LEGEND (fits strictly within x in [0, 16.00]) ====================
+\node[hd, anchor=west] at (0.00, 11.24) {Three Separate Artifact Tracks and Trusted Computing Base (TCB)};
+\draw[lean] (9.10, 11.24) -- (9.85, 11.24);
+\node[sm, anchor=west] at (9.95, 11.24) {Lean 4.37.0 implication};
+\draw[exec] (12.75, 11.24) -- (13.50, 11.24);
+\node[sm, anchor=west] at (13.60, 11.24) {Finite execution check};
+
+% ==================== TRACK 1: WIRE SEMANTICS (LEFT, x in [0.00, 4.70]) ====================
+\fill[okGreen!7] (0.00, 5.05) rectangle (4.70, 10.90);
+\fill[okGreen] (0.00, 5.05) rectangle (0.10, 10.90);
+\node[hd, text=okGreen!70!black, anchor=north west] at (0.20, 10.78) {Track 1: Wire Semantics (\texttt{p1\_wire})};
+
+\draw[box, draw=okGreen!75!black] (0.20, 8.95) rectangle (4.54, 10.38);
+\node[sm, anchor=north west] at (0.31, 10.28) {\textbf{124-byte row packets}};
+\node[ti, anchor=north west] at (0.31, 9.97) {\parbox{4.10cm}{\raggedright Bounded DTT (\texttt{Nat.rec}, \texttt{Eq} transport) + RUP with deletion (no RAT, no full Lean). Statement binding \& fuel/width budget exits (\texttt{I}).}};
+
+\draw[lean] (2.37, 8.95) -- (2.37, 8.43);
+\node[ti, text=okGreen!70!black, anchor=west] at (2.48, 8.69) {\textbf{T1}: \texttt{PW.wireSound}};
+
+\draw[box, draw=okGreen!75!black] (0.20, 6.95) rectangle (4.54, 8.41);
+\node[sm, anchor=north west] at (0.31, 8.31) {\textbf{Abstract kernel judgments}};
+\node[ti, anchor=north west] at (0.31, 8.00) {\parbox{4.10cm}{\raggedright \texttt{wire a = Accept} $\Rightarrow$ $\exists b$, \texttt{unpack a = ok b} $\land$ \texttt{Meaning b} (\texttt{LRAT.sound}, \texttt{PW.sound}).\\67 handwritten thms + 17{,}314 gen.\ rechecks.}};
+
+\draw[exec] (2.37, 6.95) -- (2.37, 6.45);
+\node[ti, text=okBlue!80!black, anchor=west] at (2.48, 6.70) {3-way CPU differential};
+
+\draw[box, draw=okBlue!75!black] (0.20, 5.22) rectangle (4.54, 6.43);
+\node[sm, anchor=north west] at (0.31, 6.33) {\textbf{C++20 ASan/UBSan + Python}};
+\node[ti, anchor=north west] at (0.31, 6.02) {\parbox{4.10cm}{\raggedright Held-out: 10{,}464 Accept, 96{,}672 Reject, 7{,}584 \texttt{I} (114{,}723 w/ regr.); 128 semantic pairs, 56 corruptions.}};
+
+% Explicit NO REFINEMENT barrier between Track 1 and Track 2
+\draw[okRed, line width=0.85pt, dash pattern=on 2.5pt off 1.8pt] (4.90, 5.15) -- (4.90, 10.84);
+\node[ti, text=okRed!85!black, fill=white, inner xsep=2pt, inner ysep=1.5pt, rotate=90] at (4.90, 7.98) {\textbf{NO proved refinement (\texttt{p1} $\not\to$ \texttt{p3})}};
+
+% ==================== TRACK 2: DIRECT LAYER & SERIALIZED SERVICE (MIDDLE, x in [5.10, 10.84]) ====================
+\fill[okBlue!6] (5.10, 5.05) rectangle (10.84, 10.90);
+\fill[okBlue] (5.10, 5.05) rectangle (5.20, 10.90);
+\node[hd, text=okBlue!80!black, anchor=north west] at (5.30, 10.78) {Track 2: Direct Gate Layer \& Serialized Service};
+
+% Sub-card 2A: p3_direct
+\draw[box, draw=okGreen!75!black] (5.30, 8.05) rectangle (10.68, 10.38);
+\node[sm, anchor=north west] at (5.42, 10.28) {\textbf{Direct-gate circuit (\texttt{p3\_direct}, T2)}};
+\node[ti, anchor=north west] at (5.42, 9.97) {\parbox{5.14cm}{\raggedright Host lowers request $\to$ 512-B BF16 gate table (32 opcodes, 6 Boolean fns). \textbf{Solid Lean:} \texttt{Direct.exactKernel}, \texttt{refSound}, \texttt{antiSpoof} (50 thms; \texttt{isolate} is \texttt{rfl} on a pair).\\\textbf{Dashed GPU check:} added width-2048 \texttt{Q} decoder layer (1.70 GB dense; 121 GB10 frames, 128 probes, byte-identical across 496{,}640 logits; 118{,}283 CPU frames; 1.70 IDs vs.\ 92.42 pos/hint).}};
+
+% Dashed non-refinement link to serialized service
+\draw[exec] (7.99, 8.05) -- (7.99, 7.57);
+\node[ti, text=okBlue!80!black, anchor=west] at (8.10, 7.81) {shared gate ops (separate)};
+
+% Sub-card 2B: pr5_service
+\draw[box, draw=okGreen!75!black] (5.30, 5.22) rectangle (10.68, 7.55);
+\node[sm, anchor=north west] at (5.42, 7.45) {\textbf{Serialized proof service (\texttt{pr5\_service}, T3)}};
+\node[ti, anchor=north west] at (5.42, 7.14) {\parbox{5.14cm}{\raggedright Canonical 845-B dual-plane (BF16 + NVFP4) image + shifted 1..256 recurrent stack (15{,}748 slots / 65{,}536 B). \textbf{Solid Lean:} \texttt{Unified.service}, \texttt{endToEnd}, \texttt{bytesToJudgments} $\Rightarrow$ paired \texttt{LRAT} $\land$ \texttt{DTT} (73 unique + 65 copies + 42 shared-lib thms; \texttt{retention} is \texttt{rfl}).\\\textbf{Scope:} 110{,}003 CPU records (0 diffs); \textbf{never run in a checkpoint}.}};
+
+% ==================== TRACK 3: TRANSACTIONS & FALSIFICATION (RIGHT, x in [11.04, 16.00]) ====================
+\fill[okOrange!8] (11.04, 5.05) rectangle (16.00, 10.90);
+\fill[okOrange] (11.04, 5.05) rectangle (11.14, 10.90);
+\node[hd, text=okOrange!80!black, anchor=north west] at (11.24, 10.78) {Track 3: Transactions \& Search};
+
+\draw[box, draw=okSlate] (11.24, 9.48) rectangle (15.84, 10.44);
+\node[sm, anchor=north west] at (11.35, 10.34) {\textbf{Untrusted proposer (\texttt{Q}, \texttt{M}, or tape)}};
+\node[ti, anchor=north west] at (11.35, 10.03) {\parbox{4.36cm}{\raggedright Proposes bounded shear/rule token IDs. Cannot self-certify or forge structured verdict channel.}};
+
+\draw[exec] (13.54, 9.48) -- (13.54, 9.06);
+\node[ti, text=okBlue!80!black, anchor=west] at (13.65, 9.27) {untrusted proposal};
+
+\draw[box, draw=okGreen!75!black] (11.24, 7.18) rectangle (15.84, 9.04);
+\node[sm, anchor=north west] at (11.35, 8.94) {\textbf{Transactional head (\texttt{p4\_transactions}, T4)}};
+\node[ti, anchor=north west] at (11.35, 8.63) {\parbox{4.36cm}{\raggedright \textbf{Solid Lean:} \texttt{ProofWeight.bisimulation}, \texttt{certified}, \texttt{Live.online} (25 thms; 50 \texttt{.pw-cert} ports).\\Host proof-state rollback ONLY (\textbf{not} KV/DeltaNet rollback). 2{,}690 live attempts; 17.84$\times$/19.84$\times$ model-free replay.}};
+
+\draw[box, draw=okRed!80!black] (11.24, 5.16) rectangle (15.84, 6.92);
+\node[sm, anchor=north west] at (11.35, 6.82) {\textbf{Solving falsification (\texttt{p6} / \texttt{pr3})}};
+\node[ti, anchor=north west] at (11.35, 6.51) {\parbox{4.36cm}{\raggedright \textbf{Local Lean T5} (\texttt{Sound.lean:closed}, \texttt{noFalse}): abstract backward-walk soundness only.\\ \textbf{Empirical:} \textbf{0/60} clean solves (\texttt{Q},\texttt{M}); blind \texttt{ABCDA} 14/60. Separate \texttt{K8}: 5/5 prov., 0/3 refuted.}};
+
+% ==================== HARD KERNEL PROOF BOUNDARY ====================
+\draw[okRed, line width=1.25pt, dash pattern=on 4pt off 2pt] (0.00, 4.70) -- (16.00, 4.70);
+\node[sm, text=okRed!85!black, fill=white, inner xsep=4pt, inner ysep=1pt] at (8.00, 4.70) {\textbf{Lean 4.37.0 pure-\texttt{Init} kernel boundary ends above --- unformalized runtime, hardware, and appendix TCB below}};
+
+% ==================== 4-BUCKET ANTI-INFLATION BAR ====================
+\fill[okGreen!6] (0.00, 2.26) rectangle (16.00, 4.42);
+\draw[draw=okGreen!75!black, line width=0.55pt, rounded corners=1.5pt] (0.00, 2.26) rectangle (16.00, 4.42);
+\node[hd, text=okGreen!70!black, anchor=north west] at (0.16, 4.30) {Dual-ISA Lean 4.37.0 Anti-Inflation Decomposition (6 \texttt{-{}-fresh} roots, \texttt{x86\_64} $\equiv$ \texttt{aarch64}, standard axioms only)};
+
+\draw[box, draw=okGreen!80!black, fill=okGreen!16] (0.16, 2.44) rectangle (3.92, 3.92);
+\node[sm, anchor=north west] at (0.27, 3.82) {\textbf{Unique Handwritten: 231}};
+\node[ti, anchor=north west] at (0.27, 3.51) {\parbox{3.52cm}{\raggedright \textbf{Bucket (a) Core:} 139 thms\\\textbf{Bucket (b) Bridge:} 92 thms\\(338 raw $-$ 65 cross-root copies $-$ 42 shared-library)}};
+
+\draw[box, draw=okSky!85!black, fill=okSky!14] (4.06, 2.44) rectangle (8.04, 3.92);
+\node[sm, anchor=north west] at (4.17, 3.82) {\textbf{Bucket (c) Gen.: 39{,}226 (92.96\%)}};
+\node[ti, anchor=north west] at (4.17, 3.51) {\parbox{3.76cm}{\raggedright Concrete positive-case rechecks:\\\texttt{p1} 17{,}314 $\cdot$ \texttt{p6} 1{,}771 $\cdot$ \texttt{pr3} 137 $\cdot$ \texttt{pr5} 20{,}004.\\Never counted as handwritten theorems.}};
+
+\draw[box, draw=okSlate!75, fill=black!4] (8.18, 2.44) rectangle (11.50, 3.92);
+\node[sm, anchor=north west] at (8.29, 3.82) {\textbf{Defs / Auto: 2{,}633 (6.24\%)}};
+\node[ti, anchor=north west] at (8.29, 3.51) {\parbox{3.10cm}{\raggedright Non-theorem \texttt{def}/\texttt{inductive} + compiler recursors.\\$39{,}226{+}2{,}633{+}338{=}42{,}197$.}};
+
+\draw[box, draw=okOrange!85!black, fill=okOrange!14] (11.64, 2.44) rectangle (15.84, 3.92);
+\node[sm, anchor=north west] at (11.75, 3.82) {\textbf{Bucket (d) Controls: 393 (external)}};
+\node[ti, anchor=north west] at (11.75, 3.51) {\parbox{3.96cm}{\raggedright \textbf{122} source mutations (\texttt{p1} 48, \texttt{p3} 44, \texttt{pr3} 30) + \textbf{88} ill-typed (\texttt{p6}) + \textbf{183} \texttt{decide} false claims (\texttt{p4} 80, \texttt{pr5} 103).}};
+
+% ==================== BOTTOM TCB & APPENDIX ROW ====================
+\draw[box, draw=okRed!75!black, fill=okRed!5] (0.00, -0.10) rectangle (10.44, 2.08);
+\node[hd, text=okRed!80!black, anchor=north west] at (0.16, 1.96) {Remaining Trust and Explicit Exclusions (Table 6)};
+\node[ti, anchor=north west] at (0.16, 1.62) {\parbox{10.12cm}{\raggedright
+  $\bullet$ \textbf{No pretrained-weight or GPU theorem:} Neither \texttt{Q} nor \texttt{M} checkpoints, learned routers, CUDA/PyTorch kernels, compilers, framing, nor arbitrary long-context logits are verified by Lean. Dual-ISA formal runs were CPU-only.\\
+  $\bullet$ \textbf{Structural \& arithmetic bounds:} \texttt{Direct.isolate} and \texttt{Unified.retention} prove disjoint-pair \texttt{rfl}; \texttt{pr5\_service} assumes canonical 845-B image, one-hot commands, and no NaNs/concurrency. Rollback affects proof state only, not model KV/DeltaNet state.}};
+
+\draw[box, draw=okSlate, fill=black!3, dash pattern=on 3pt off 1.8pt] (10.62, -0.10) rectangle (16.00, 2.08);
+\node[hd, text=okSlate, anchor=north west] at (10.78, 1.96) {Separate Appendix (\texttt{appendix\_sparse})};
+\node[ti, anchor=north west] at (10.78, 1.62) {\parbox{5.08cm}{\raggedright
+  $\bullet$ \textbf{Single-host sealed only (NOT Dual-ISA).}\\
+  $\bullet$ Compacts \texttt{p3\_direct} dense layer (1.70 GB) to 43{,}408-B SWSP file / 43{,}536-B bank (39{,}101.77$\times$), 0/118{,}283 verdict diffs.\\
+  $\bullet$ 30 Lean thms + 95 controls (excluded from 42{,}197 / 393).}};
+\end{tikzpicture}
+\caption{\textbf{Three-track verification architecture, trusted computing base (TCB), and four-bucket Lean anti-inflation accounting.} Solid green arrows denote pure-\texttt{Init} Lean~4.37.0 implications; dashed blue arrows denote finite executable cross-checks. No refinement is established from \texttt{p1\_wire} to \texttt{p3\_direct}, and \texttt{pr5\_service} was never run inside a pretrained model checkpoint. Across all six Dual-ISA \texttt{-{}-fresh} roots (\texttt{x86\_64} $\equiv$ \texttt{aarch64}), the 42{,}197 public declarations decompose cleanly into 39{,}226 (92.96\%) generated concrete rechecks, 2{,}633 (6.24\%) non-theorem definitions/recursors, and 338 raw handwritten theorems reducing to \textbf{231 unique handwritten paper-native theorems} (139 core + 92 bridge), alongside 393 Dual-ISA negative controls.}
+\label{fig:architecture-tcb}
+\end{figure}
+
+\subsection{Four-Bucket Anti-Inflation Accounting of the Lean~4.37.0 Artifact}
+\label{sec:anti-inflation}
+
+Raw environment traversal across the six Dual-ISA Lean~4.37.0 verification roots enumerates 42{,}197 public declarations. Describing 42{,}197 (or 21{,}599 in \pkg{pr5\_service} or 180 raw theorems in \pkg{pr5\_service}) as ``handwritten theorems'' would severely overstate the formalization. Table~\ref{tab:anti-inflation} records the exact zero-remainder decomposition across all six roots:
+\begin{enumerate}
+  \item \textbf{Bucket~(c) --- Generated concrete-instance positive rechecks (39{,}226; 92.96\%):} 17{,}314 generated declarations in \pkg{p1\_wire} (32 files \id{Term000..031.lean} holding 16{,}866 \id{noncomputable def} typing rechecks plus 28 files \id{Refute000..027.lean} holding 448 \id{Unsat} theorems), 1{,}771 in \pkg{p6\_search} (\id{Emitted.lean} across 88 task namespaces), 137 in \pkg{pr3\_batch} (\id{Closure.lean} + \id{Emitted.lean} over 5 distinct provable goals repeated across arms), and 20{,}004 in \pkg{pr5\_service} (32 build-time shards \id{Ext0..31.lean} verifying 10{,}002 RUP proofs and 10{,}002 DTT terms).
+  \item \textbf{Non-theorem definitions and recursors (2{,}633; 6.24\%):} \id{def}, \id{inductive}, \id{structure}, and compiler-synthesized recursor/equation declarations inside handwritten modules.
+  \item \textbf{Deduplicated handwritten theorems (338 raw $\to$ 231 unique paper-native):} Inside \pkg{pr5\_service}, 65 theorems are cross-root copies of \pkg{p3\_direct} (\id{Compare}, \id{Gate}, \id{LRAT}, \id{DTT}, \id{Latch}, \id{Parser}/\id{Emit}: 50 theorems) and \pkg{p1\_wire} (\id{Full}/\id{Kernel}, \id{Rup}: 15 theorems), and 42 theorems are byte-identical modules inherited from a shared BF16/NVFP4 and noninterference library (\id{Format.lean}: 9, \id{Checker.lean}: 11, \id{Interface.lean}: 15, \id{Witness.lean}: 7). Subtracting both yields exactly \textbf{231 unique handwritten paper-native theorems}: \textbf{139 Bucket~(a) core kernel/logic/gate/transaction theorems} and \textbf{92 Bucket~(b) bridge/service/serialization/admission theorems} (for full transparency, 31 of the 231 are proved by \id{rfl}---23 \id{@[simp]} gate-unfolding lemmas in \pkg{p3\_direct}/\id{\{DTT,Gate\}.lean}, 6 ground checks in \pkg{p1\_wire}/\id{Laws.lean}:37--42, plus \id{Direct.isolate} and \id{Unified.retention}---and 28 entries in \pkg{p1\_wire}/\id{Laws.lean}:5--36 are one-line constructor/delegation wrappers serving as the 40-site mutation target in \id{src/mutate.py}).
+  \item \textbf{Bucket~(d) --- 393 Dual-ISA localized negative controls (external to 42{,}197):} Strictly separated by mechanism into \textbf{122 genuine theorem/definition source-code mutations} (\pkg{p1\_wire}: 48 single-line proof corruptions; \pkg{p3\_direct}: 44 definition/spec mutations; \pkg{pr3\_batch}: 30 isolated-namespace mutations), \textbf{88 per-task ill-typed derivation rejections} (\pkg{p6\_search}), and \textbf{183 batched concrete false-claim \id{decide} refutations} (\pkg{p4\_transactions}: 80; \pkg{pr5\_service}: 103). The 183 \id{decide} checks are disclosed explicitly as concrete false-claim refutations, not theorem source mutations.
+\end{enumerate}
+The separate appendix sparse package (\pkg{appendix\_sparse}, 30 handwritten theorems and 95 single-host controls) was not included in the Dual-ISA formal replay and is excluded from both 42{,}197 and 393.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Exact zero-remainder four-bucket anti-inflation decomposition across the six Dual-ISA Lean~4.37.0 \texttt{-{}-fresh} roots (\texttt{x86\_64} $\equiv$ \texttt{aarch64}).} Columns abbreviate \texttt{p1}=\texttt{p1\_wire}, \texttt{p3}=\texttt{p3\_direct}, \texttt{p4}=\texttt{p4\_transactions}, \texttt{p6}=\texttt{p6\_search}, \texttt{pr3}=\texttt{pr3\_batch}, \texttt{pr5}=\texttt{pr5\_service}. Standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}); zero \texttt{sorry}, custom axioms, or \texttt{native\_decide}. Separate non-Dual-ISA \texttt{appendix\_sparse} (30 theorems, 95 single-host controls) is excluded.}
+\label{tab:anti-inflation}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+\textbf{Accounting Category} & \pkg{p1} & \pkg{p3} & \pkg{p4} & \pkg{p6} & \pkg{pr3} & \pkg{pr5} & \textbf{6-Root Total} \\
+\midrule
+Bucket (c): Generated concrete rechecks & 17{,}314 & 0 & 0 & 1{,}771 & 137 & 20{,}004 & \textbf{39{,}226} (92.96\%) \\
+Non-theorem \id{def}/\id{inductive}/recursors & 414 & 554 & 154 & 30 & 66 & 1{,}415 & \textbf{2{,}633} (6.24\%) \\
+Raw handwritten theorems (incl.\ copies) & 67 & 50 & 25 & 5 & 11 & 180 & \textbf{338} (0.80\%) \\
+\midrule
+\textbf{Dual-ISA Public Inventory} & \textbf{17{,}795} & \textbf{604} & \textbf{179} & \textbf{1{,}806} & \textbf{214} & \textbf{21{,}599} & \textbf{42{,}197} (100\%) \\
+\midrule
+Minus intra-paper cross-root copies & 0 & 0 & 0 & 0 & 0 & $-65$ & \textbf{$-$65} \\
+Minus shared-library inherited modules & 0 & 0 & 0 & 0 & 0 & $-42$ & \textbf{$-$42} \\
+\textbf{Unique Paper-Native Theorems} & \textbf{67} & \textbf{50} & \textbf{25} & \textbf{5} & \textbf{11} & \textbf{73} & \textbf{231} \\
+\quad $\hookrightarrow$ Bucket (a): Core kernel/logic/gate/tx & 64 & 43 & 10 & 5 & 11 & 6 & \textbf{139} \\
+\quad $\hookrightarrow$ Bucket (b): Bridge/service/admission & 3 & 7 & 15 & 0 & 0 & 67 & \textbf{92} \\
+\midrule
+\textbf{Bucket (d): Dual-ISA Negative Controls} & \textbf{48} & \textbf{44} & \textbf{80} & \textbf{88} & \textbf{30} & \textbf{103} & \textbf{393} \\
+\quad Control mechanism & src mut. & src mut. & \id{decide} & ill-typed & src mut. & \id{decide} & 122+88+183 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Wire Contract and Packet Semantics (\pkg{p1\_wire}, Theorem~T1)}
+\label{sec:p1-wire}
+
+Track~1 (\pkg{p1\_wire}) specifies a binary wire format (\id{PW-KERNEL-ABI v1}) with zero text parsing. A \id{ProofStream} is a nonempty sequence of fixed 124-byte rows (capped at 65{,}536 rows; exceeding the cap exits with inconclusive code \id{I7}). Each row contains a little-endian \id{u32} word count ($15$ on interior rows, $1\text{--}15$ on the final row with mandatory zero padding; structural errors yield \id{R40}--\id{R41}) followed by fifteen 8-byte instruction slots over 21 opcodes (\id{0..20}). No opcode may write the acceptance verdict directly; tentative state stays isolated until the trusted end-of-frame event, emitting a triple $(\text{tag}, \text{code}, \text{step})$ with tags \id{A} (Accept), \id{R} (Reject), or \id{I} (Inconclusive budget exit).
+
+The first byte dispatches between two bounded calculi:
+\begin{itemize}
+  \item \textbf{Bounded dependent type theory (opcodes \id{0..14}):} 1 to 16 declaration pages ($\le 32{,}768$ payload bytes), fuel $1\text{--}96$, work budget 100{,}000 per page, and syntax-node cap 4{,}096. Supported constructors are \id{Sort} (user levels $0,1,2$ with classifier level $3$), De~Bruijn \id{Var}, \id{Pi}, \id{Lam}, \id{App}, \id{Nat}, \id{Zero}, \id{Succ}, \id{NatRec}, \id{Eq}, \id{Refl}, \id{EqSubst}, append-only \id{Const}, and mandatory terminal \id{Commit}. Conversion (\id{PW.Conv}) includes $\beta$, $\delta$, $\iota_{\text{zero}}$, $\iota_{\text{succ}}$, and $\iota_{\text{refl}}$. Budget exhaustion exits cleanly with codes \id{I1}--\id{I5}; typing/structural faults exit with \id{R1}--\id{R27}.
+  \item \textbf{Bounded RUP with clause deletion (opcodes \id{15..20}):} Up to $n \le 2{,}048$ input clauses and $m \le 2{,}048$ actions (width $\le 32$, hints $\le 256$; capacity overflow emits \id{I6}). Each addition appends a stable slot (never recycling deleted slots) and checks reverse unit propagation along explicitly listed live hint slots, requiring an empty residual on exactly the final hint. Deletion sets a live slot to \id{none} (\id{PW.LRAT.deleted}). This strict RUP subset omits RAT steps and satisfiable-model certification.
+\end{itemize}
+Statement binding for host applications uses an external 124-byte capability header and 32-byte SHA-256 target digest (\id{CertHeader || ProofStream || TargetDigest}) recomputed independently by the host; host envelope checks sit explicitly outside the Lean implication.
+
+\begin{theorem}[T1 --- Wire Acceptance Soundness]
+\label{thm:t1}
+In \texttt{p1\_wire/Wire.lean} (line~78), for every byte array $a$, \id{PW.wireSound} establishes
+\[
+  \id{PW.wire}\;a = \id{PW.Verdict.Accept} \;\Longrightarrow\; \exists b,\; \id{PW.unpack}\;a = \id{Except.ok}\;b \;\land\; \id{PW.Meaning}\;b,
+\]
+where $\id{PW.Meaning}\;b$ asserts $\exists cs\,ss,\; \id{decodeSat}\;b = \id{ok}\;(cs,ss) \land \id{PW.LRAT.Unsat}\;cs$ when $\id{atB}\;b\;0 = 15$, and $\exists p\,ps,\; \id{parse}\;b = \id{ok}\;(p::ps) \land \id{Chain}\;[]\;(p::ps) \land \id{Valid}\;(\id{grow}\;[]\;(p::ps))$ otherwise.
+\end{theorem}
+
+\noindent\emph{Proof spine and limits.} \id{PW.wireSound} case-splits \id{unpack} and tag byte \id{15}, delegating to \id{PW.LRAT.sound} (inducting over \id{stepSound}, \id{rupSound}, and \id{deleted}---since deleting clauses preserves satisfaction under any model $v$) and \id{PW.packetSound} (\id{Codec.lean:116}, extracting \id{Chain} from \id{PW.batch}/\id{PW.runCert} via \id{PW.got} at \id{Kernel.lean:352} and establishing \id{Valid} via \id{PW.grown} at \id{Codec.lean:91}; standalone weakening and typing laws sit downstream in \id{Weak.lean} and \id{Laws.lean}, which import \id{Codec} rather than lying in \id{Wire.lean}'s import cone). Theorem~\ref{thm:t1} gives no completeness converse, no equivalence to full Lean~4 or RAT, and no formal refinement to Track~2.
+
+% ============================================================================
+\section{Direct-Gate Compilation and Serialized Proof Service}
+\label{sec:direct-service}
+% ============================================================================
+
+Track~2 comprises \emph{two strictly separate systems}: (i) \pkg{p3\_direct}, a direct-gate Boolean circuit lowered on the host and evaluated by an added width-2048 decoder layer beside \Qmodel{} on an NVIDIA~GB10 GPU; and (ii) \pkg{pr5\_service}, a standalone 845-byte serialized dual-plane (\id{BF16}+\id{NVFP4}) proof service verified down to nearest-even rounding and a shifted recurrent operand stack on CPU, never loaded into a pretrained model checkpoint.
+
+\subsection{Direct-Gate Evaluation in an Added Decoder Layer (\pkg{p3\_direct}, Theorem~T2)}
+\label{sec:p3-direct}
+
+In \pkg{p3\_direct}, a host parser (\id{Emit.lean}) decodes a packed integer request prefixed by trigger ID \id{248040} and mode tag (\id{0} for a simply-typed propositional $\lambda$-calculus over 16 atoms [\id{p}, non-dependent \id{arr}] plus \id{Fin~16}-indexed algebraic tags [\id{nat}, \id{eqn}, \id{beta}, \id{prop}, \id{univ}]---unlike \pkg{p1\_wire}, \id{Direct.D} has no dependent $\Pi$-types, term-level substitution, or $\beta$-reduction, as \id{Term.pi} is a flat \id{.prop} constant and \id{Ty.beta} is a \id{Fin~16}-indexed tag introduced by \id{conv}; mode \id{1} for bounded RUP-with-deletion). The host lowers the request into a binary gate tree $w \in \id{Direct.W}$ over \textbf{32 named opcodes} (\id{Direct.Op}) implementing exactly \textbf{6 distinct Boolean functions}: \id{OR} (\id{either}, \id{anyHint}), \id{XNOR} (\id{same}), \id{NOT} (\id{invert}), constant \id{false} (\id{fail}), constant \id{true} (\id{pass}), and \id{AND} (the remaining 26 structural opcodes).
+
+\paragraph{Weight representation and added \Qmodel{} layer.}
+\id{Direct.compile} packs all 32 opcodes into a \textbf{512-byte \id{BF16} gate image} (\id{checker.bf16}: 16~bytes/opcode, encoding the 4 truth-table entries in $\{0, 15744\}$ plus fixed gate, up, router, and norm constants $\{16768, 16256, 17152, 48896\}$). In the live GPU test, these 512~bytes are embedded as 10{,}819 nonzeros inside an added width-2048 \id{Qwen4MoeTextDecoderLayer} (1{,}702{,}334{,}848 bytes dense; 256 experts partitioned into 32 opcode groups of 8 replicas each) placed alongside the 40 stock \Qmodel{} layers. Across two clean stock prompt tokens ($2 \times 248{,}320 = 496{,}640$ logits), attaching the layer was \textbf{byte-identical across 496{,}640 logits}; on the 121-frame GB10 panel (20 positive, 101 negative) and 128 one-off gate probes (32 opcodes $\times$ 4 Boolean pairs), every verdict matched the reference kernel, including under forced generation-token override (\id{forced\_id = 42}).
+
+\paragraph{Concrete walkthrough and why zero autoregressive trace is not zero work.}
+Tracing two minimal 7-ID requests exposes both the lowering mechanism and its hidden private-position cost:
+\begin{itemize}
+  \item \textbf{Positive identity ($\lambda x.\,x : P_0 \to P_0$):} The packed input sequence is \id{[248040, 0, 16, 0, 0, 256, 0]} (trigger \id{248040}, mode \id{0}, arrow \id{16} of atoms \id{0,0}, \id{lam} \id{256} of \id{var} \id{0})---\textbf{7 input IDs}. Host lowering expands \id{D.check [] (lam (var 0)) (arr (p 0) (p 0))} into a postfix wire of 22~bytes containing \textbf{10 lowered gates} across 6 theoretical levels (4 bitwise \id{same} comparisons of the 4-bit atom index, combined through \id{atom}, \id{variable}, and \id{lambda} gates). Evaluating the 10 private decoder positions through the dense added layer executes $1.420 \times 10^9$ projection FLOPs ($10 \times 141{,}955{,}072$ FLOPs/position; 510 nonzero arithmetic MACs), pushing \id{true} at every gate (10 ones) and returning final verdict \id{1}.
+  \item \textbf{Ill-typed term ($\lambda x.\,x : P_0 \to P_1$):} Changing a single atom ID produces \id{[248040, 0, 16, 0, 1, 256, 0]}---still \textbf{7 input IDs}, 22 wire bytes, \textbf{10 private positions}, and 6 levels, with identical dense projection FLOPs---but bit~0 of the atom comparator outputs \id{false}, cascading through the enclosing \id{atom}, \id{variable}, and \id{lambda} gates (only 4/10 ones) to final verdict \id{0}.
+  \item \textbf{Composition and RUP scaling:} Function composition $((P_0\!\to\!P_1)\!\to\!(P_1\!\to\!P_2)\!\to\!P_0\!\to\!P_2)$ requires \textbf{23 input IDs} (102 wire bytes) but expands to \textbf{50 private gate positions} across 11 levels ($7.098 \times 10^9$ dense projection FLOPs). Across the 2{,}048 valid RUP refutations (20{,}470 hints total), each valid hint averages \textbf{1.70034 proof-section IDs} (including step commands; 4.50024 total input IDs including CNF and framing) yet requires \textbf{92.4203 private decoder positions} (mean 923.75 positions/frame across 23.99 levels). Eliminating autoregressive text trace tokens therefore shifts work into private gate evaluations rather than eliminating it:
+\end{itemize}
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Family (\pkg{p3\_direct})} & \textbf{Input IDs} & \textbf{Wire B} & \textbf{Priv.\ Pos.} & \textbf{Levels} & \textbf{Dense FLOPs / Frame} & \textbf{Nonzero MACs} \\
+\midrule
+Identity ($\lambda x.x : P_0\!\to\!P_0$) & 7 & 22 & 10 & 6 & $1.420\times 10^9$ & 510 \\
+Ill-typed ($\lambda x.x : P_0\!\to\!P_1$) & 7 & 22 & 10 & 6 & $1.420\times 10^9$ & 462 \\
+Composition ($P_0\!\to\!P_1\!\to\!P_2$) & 23 & 102 & 50 & 11 & $7.098\times 10^9$ & 2{,}550 \\
+Higher-order mean ($n{=}512$) & 112 & 542 & 270 & 33 & $3.833\times 10^{10}$ & 13{,}770 \\
+Valid RUP mean ($n{=}2{,}048$) & 44.98 & 1{,}849.5 & 923.75 & 23.99 & $1.311\times 10^{11}$ & 43{,}534 \\
+\quad per valid RUP hint & 1.70034* & --- & \textbf{92.4203} & --- & --- & --- \\
+\bottomrule
+\end{tabular}\\[2pt]
+{\scriptsize *1.70034 proof-section IDs (incl.\ step commands) per valid RUP hint; 4.50024 total input IDs incl.\ CNF and framing.}
+\end{center}
+
+\begin{theorem}[T2 --- Direct-Gate Exactness and Anti-Spoofing]
+\label{thm:t2}
+In \texttt{p3\_direct/Latch.lean} (lines~18, 19, 33), let $\id{checker}\;r := \id{Direct.accept}\;(\id{lower}\;r)$, $\id{refKernel}\;r := \id{Direct.spec}\;(\id{lower}\;r)$, and $\id{joined}\;\mathit{id}\;r\;g := (g,\; \text{if }\mathit{id} = 248040\text{ then }\id{some}\;(\id{checker}\;r)\text{ else }\id{none})$. Then:
+\begin{align*}
+  \id{Direct.exactKernel} &:\; \forall r,\; \id{checker}\;r = \id{refKernel}\;r,\\
+  \id{Direct.refSound}    &:\; \forall r,\; \id{refKernel}\;r = \id{true} \;\Longrightarrow\; \id{Direct.Valid}\;r,\\
+  \id{Direct.antiSpoof}   &:\; \forall \mathit{id}\,r\,g\,\mathit{attack},\; (\id{joined}\;\mathit{id}\;r\;(\mathit{attack}\;g)).2 = \id{some}\;\id{true} \\
+                          &\qquad \Longrightarrow\; \mathit{id} = 248040 \;\land\; \id{refKernel}\;r = \id{true} \;\land\; \id{Direct.Valid}\;r.
+\end{align*}
+\end{theorem}
+
+\noindent\emph{Proof spine and caveats.} \id{Direct.exactKernel} invokes \id{Direct.equivalent} (\id{Gate.lean:103}), which inducts over postfix stack evaluation (\id{Direct.stack}, \id{Direct.runGate}) against the 512-byte table (\id{Direct.group}, \id{Direct.machine} at \id{Gate.lean:68}; standalone threshold margins are checked in \id{Direct.margins} at \id{Gate.lean:61} and are not invoked by \id{Direct.machine} or \id{Direct.equivalent}); \id{Direct.refSound} case-splits \id{dtt}/\id{lrat}/\id{malformed} (\id{D.sound}, \id{L.sound}); \id{Direct.antiSpoof} splits on $\mathit{id} = 248040$. Three limits are mandatory: (i) \id{Direct.isolate} is definitional \id{by rfl} on a disjoint pair; (ii) trigger framing (\id{248040}) and host lowering are trusted; and (iii) Theorem~\ref{thm:t2} verifies the 512-byte table and sequential abstract machine, \emph{not} the PyTorch/CUDA \id{Qwen4MoeTextDecoderLayer}, and the 128 finite decoder group probes do not constitute a proof over arbitrary learned router inputs.
+
+\subsection{Serialized Dual-Plane Proof Service (\pkg{pr5\_service}, Theorem~T3)}
+\label{sec:pr5-service}
+
+Track~2B (\pkg{pr5\_service}) replaces the dense 1.70~GB layer with a self-contained \textbf{845-byte canonical service image} (\id{PW7}, version~1, profile tag \id{4} for \id{qwen4.pw7} or \id{15} for \id{glimmer.pw7}; 40-byte service header + 512-byte \id{BF16} gate plane + 288-byte \id{NVFP4} gate plane; $5 + 40 + 512 + 288 = 845$~bytes). Both profile headers wrap the identical numerical payload (\id{Unified.onlyImage}).
+
+\paragraph{Finite-precision rounding and shifted recurrent stack.}
+Unlike \pkg{p3\_direct}'s abstract Boolean stack, \pkg{pr5\_service} models nearest-even FP32 and BF16 rounding explicitly (\id{r32}, \id{evenRound}, \id{PW.code}, \id{PW.mag}) and materializes the operand stack in a shifted 1..256 byte-port representation (\id{Port.lean}, \id{Stack.lean}, \id{Physical.lean}, \id{Readout.lean}). Two ballast coordinates pin the RMS energy denominator at $2^{107}$ so that every bounded payload square $u \le 256^2 = 65{,}536$ rounds away under nearest-even FP32 (\id{smallSquare}: $\id{r32}(2^{107}+u) = 2^{107}$; \id{rms}: $\id{energy}\;ns = 64 \cdot 2^{43}$), guaranteeing exact byte recovery (\id{writeRead}). Logical stack positions map via $\id{address2}(i) = (\lfloor i/124\rfloor,\, 4 + (i \bmod 124))$ onto \textbf{15{,}748 payload slots} ($127 \times 124$) inside \textbf{65{,}536 private state bytes} (state-to-payload ratio $4.16\times$---strictly state storage, not total runtime footprint).
+
+\paragraph{Router counterexample and structural lane exclusion.}
+Why does \pkg{pr5\_service} enforce structural lane zeroing (\id{housing}: header words 9--11 equal 0, word 12 equals BF16~1.0) rather than assuming untouched pretrained MoE router rows preserve stock logits? Consistent with \citet{valeev2026broken}, \citet{marosi2026compiling}, and \citet{stapleton2026routerreuse,stapleton2026routermass}, our \Qmodel{} router provenance trace (\id{discovery.json}) records a single unselected row change shifting selected top-8 normalized weight slot~6 from \id{0.080078125} to \id{0.08056640625} despite unchanged ordered expert IDs \id{[63,199,94,59,46,79,138,77]}. The imported midpoint lemma \id{Unified.midpoint} ($\id{PW.code}(329\cdot 32768)(-27) \neq \id{PW.code}(329\cdot 32768+1)(-27)$) and \id{Unified.transcript} formalize this sensitivity, motivating zero-masked rail isolation (\id{masked}, \id{injection}) rather than unverified router invariance. \emph{Preserved namespace note:} unmodified file \id{pr5\_service/Interface.lean} declares verbatim \id{namespace S5} (referenced as \id{S5.Route}/\id{S5.route\_iff} by unmodified \id{Bridge.lean} and \id{Join.lean}, which declare \id{namespace Unified}) solely to maintain 100\% byte-identity with the settled Dual-ISA Lean~4.37.0 receipts.
+
+\begin{theorem}[T3 --- Serialized Service Soundness]
+\label{thm:t3}
+In \texttt{pr5\_service/Readout.lean} (line~80) and \texttt{Physical.lean} (line~76), for any profile $s \in \{\id{qwen4},\id{glimmer}\}$, deployed weights $w$ satisfying $\id{decodeImage}\;(\id{compileUnified}\;s) = \id{some}\;w$, token stream $xs$, and untrusted rail state $g$, let $\mathit{res} := \id{serve}\;w\;(\id{gates}\;w)\;xs\;g$. Then \id{Unified.service} establishes:
+\begin{enumerate}
+  \item \textbf{Rail noninterference:} $\forall f : \id{Rails} \to \id{Rails},\; \id{serve}\;w\;(\id{gates}\;w)\;xs\;(f\;g) = \mathit{res}$;
+  \item \textbf{Paired acceptance soundness:} $\id{flag}\;\mathit{res}.\id{verdict} = 0 \;\Longrightarrow\; \exists p,\; \id{unframe}\;xs = \id{some}\;p \land \id{LRAT\_Unsat}\;p \land \id{DTT\_HasType}\;p \land \id{published}\;\mathit{res}\;73 = 255$;
+  \item \textbf{Non-acceptance preservation:} $\id{flag}\;\mathit{res}.\id{verdict} \neq 0 \;\Longrightarrow\; \id{published}\;\mathit{res}\;73 = 73$.
+\end{enumerate}
+Furthermore, \id{Unified.endToEnd} chains image decoding (\id{parseCompile}), rail noninterference (\id{injection}), pair retention (\id{Physical.lean:84} proves $(\id{attach}\;\dots).1 = \id{stock}\;x$ via inline \id{rfl}, matching \id{Join.lean:81} \id{retention}), soundness (\id{unified}), publication (\id{publish}), and rollback (\id{rollback}) so that accepted packets update the rounded state to $[256]$ while non-accepted packets preserve \id{old}.
+\end{theorem}
+
+\noindent\emph{Proof spine and caveats.} \id{Unified.service} combines \id{onlyImage}, \id{operational}, \id{bytesToJudgments}, and \id{publication}. Four explicit boundaries govern Theorem~\ref{thm:t3}: (i) unlike \pkg{p3\_direct}'s disjunctive \id{Request}, \pkg{pr5\_service} certifies a \emph{paired} conjunction $\id{LRAT\_Unsat}\;p \land \id{DTT\_HasType}\;p$, where \id{DTT\_HasType} is \id{Direct.D.HasType} (the same non-dependent fragment as \pkg{p3\_direct} without dependent $\Pi$-types, substitution, or $\beta$-reduction---not \pkg{p1\_wire}'s \id{PW.HasType}); (ii) \id{Unified.retention} is definitional \id{rfl} on the disjoint product $(\id{stock}\;x,\, \id{deployed}\;b\;p\;g)$; (iii) \pkg{pr5\_service} was verified strictly as a standalone CPU Lean/C++ service and was \textbf{never executed inside a pretrained \Qmodel{} or \Mmodel{} checkpoint}; and (iv) no theorem covers arbitrary NaNs, compiler optimizations, concurrency, or GPU kernel execution.
+
+% ============================================================================
+\section{Incremental Proof Transactions and Matched Checker Replay}
+\label{sec:transactions}
+% ============================================================================
+
+Track~3A (\pkg{p4\_transactions}) studies incremental proof checking with rollback inside live \Qmodel{} and \Mmodel{} generation sessions. To isolate transactional mechanics cleanly, the proof calculus here is deliberately narrow: \textbf{parameterized common-divisor-preserving integer shears} $\id{shift}\;k\;\mathit{side}\;(x,y) \in \mathbb{N}^2$, preserving $\id{Common}\;d\;v \iff \id{Common}\;d\;w$ for all $d \in \mathbb{N}$ (\id{ProofWeight.shear})---\emph{not} arbitrary Lean tactics.
+
+\paragraph{Transaction lifecycle and proof-carrying parameter ports.}
+A proof state $s = (p, n, \mathit{goal}, L)$ tracks the current lattice point $p \in (0, 32768)^2$, committed depth $n < L \le 1{,}000$, target point $\mathit{goal}$, and step limit $L$. An untrusted model proposes a step $a = (\mathit{parent}, \mathit{src}, \mathit{id}, \mathit{rev}, \mathit{dst})$. Calling $\id{beginTx}\;e\;s\;a$ evaluates $\id{incr}\;e\;s\;a$:
+\begin{itemize}
+  \item If \id{guard} and \id{link} fail (e.g., wrong parent depth, disabled port $e\;a.\id{id} = \id{false}$, out-of-range coordinate, or mismatched shear image), $\id{incr}\;e\;s\;\mathit{bad} = \id{none}$; $\id{rollback}\;\mathit{tx} := \mathit{tx}.\id{saved}$ restores the exact committed proof state $s$ without mutating it (\id{ProofWeight.rejected}). \textbf{Scope boundary:} rollback cancels \emph{only} the unpublished host-side proof step; it does \emph{not} roll back \Qmodel{} or \Mmodel{} KV caches or Gated-DeltaNet recurrent state (contrasting with~\cite{tenorio2026deltanetrollback,zeronode2026ztmcp}).
+  \item On a subsequent retry proposal $\mathit{retry}$ that satisfies \id{guard} and \id{link}, $\id{commit}$ publishes $t = \{s \text{ with } p := \mathit{retry}.\id{dst},\; n := s.n + 1\}$.
+\end{itemize}
+The 50 capability ports (\id{01.pw-cert} through \id{50.pw-cert}, managed by the \id{proof-cert} CLI) are parameter variants encoding shifts $k \in \{1,\dots,50\}$ via a curried 2-layer nonnegative-\id{Nat} ReLU head $\id{neural}\;(\id{weights}\;a\;b)\;x\;y = (x + (a+b)y,\, y)$ paired with a closed Peano \id{NatRec} witness page $(a,b,k)$ checked externally by the host CLI at admission time; inside \id{Admission.lean} (\id{admissionSound}, \id{admittedJump}, \id{safeCommon}), \id{admitPackage} leaves $\id{checker} : \id{Pkg} \to \id{Bool}$ uninterpreted (discarded via \id{\_} at \id{Admission.lean}:66), proving \id{SpecHolds} ($\id{pwAdd}\;a\;b = \id{port}$ and exact shear behavior) solely from $\id{residual} = 0$, $\id{weights}\;a\;b$, and \id{normalize} rather than verifying an external \pkg{p1\_wire} \id{NatRec} page inside Lean.
+
+\begin{theorem}[T4 --- Incremental Rollback]
+\label{thm:t4}
+In package \pkg{p4\_transactions} (\texttt{ProofWeight.lean}, lines~111, 155; \texttt{Live.lean}, line~32), let $\id{full}\;e\;s\;p$ fold $\id{incr}\;e$ over a step list $p$. Then:
+\begin{align*}
+  &\id{ProofWeight.bisimulation}:\; \id{full}\;e\;\mathit{root}\;p = \id{some}\;s \\
+  &\qquad \Longrightarrow\; \id{incr}\;e\;(\id{rollback}\;(\id{beginTx}\;e\;s\;\mathit{bad}))\;\mathit{retry} = \id{full}\;e\;\mathit{root}\;(p \mathbin{+\!+} [\mathit{retry}]),\\
+  &\id{ProofWeight.certified}:\; \id{full}\;e\;s\;(a::p) = \id{some}\;t \;\land\; t.n = t.\id{limit} \\
+  &\qquad \Longrightarrow\; \id{Closes}\;t \;\land\; \id{Same}\;s.p\;s.\id{goal}.
+\end{align*}
+Moreover, on the horizontal forward slice $y = 1$, $\id{rev} = \id{false}$, under \id{admitPackage}\;$\mathit{checker}\;z = \id{Decision.accepted}$, enabled port $e\;z.\id{port} = \id{true}$, $0 < x$, $g < 32768$, $n < L \le 1000$, and remaining reachability bounds $x + z.\id{port} + (L{-}n{-}1) \le g \le x + z.\id{port} + 50(L{-}n{-}1)$, \id{Live.online} establishes
+\begin{align*}
+  \id{incr}\;e\;(\id{state}\;x\;n\;g\;L)\;(\id{proposal}\;x\;n\;z.\id{port}\;t)
+  &= \text{if } t = (\id{neural}\;z.w\;x\;1).1 \\
+  &\qquad \text{then } \id{some}\;(\id{state}\;t\;(n{+}1)\;g\;L)\text{ else }\id{none}.
+\end{align*}
+\end{theorem}
+
+\noindent\emph{Proof spine and limits.} \id{bisimulation} combines \id{appendStep} with definitional \id{rollback}; \id{certified} inducts on $p$ using \id{one} and \id{exactGoal}; \id{Live.online} combines \id{admissionSound} and \id{admittedJump}. Admission is formally separate from runtime process isolation and GPU execution.
+
+\paragraph{Live sessions versus model-free matched per-attempt checker replay.}
+Only the incremental mode ran inside live \Qmodel{} and \Mmodel{} generation sessions (2{,}690 live attempts = 2{,}520 commits + 170 rejections across 1{,}980 single-token model forwards and 8 goals). In those live sessions at $L = 1{,}000$, total session wall time was 30.0436~s (\Qmodel) and 62.0969~s (\Mmodel), of which synchronized checking consumed just 24.734~ms (0.0823\%) and 32.707~ms (0.0527\%). To compare incremental ($I$) against from-root ($F$) checking without conflating language-model inference noise, we measured \textbf{matched per-attempt checker replay wall time and energy} by replaying the exact recorded token IDs, deltas, kernel launch boundaries, and 32-byte receipt comparisons \emph{without running either language model}.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Incremental proof-head scaling across proof lengths $L \in \{10, 50, 200, 1{,}000\}$ (\texttt{p4\_transactions}).} Only incremental mode ran inside live \Qmodel/\Mmodel{} sessions; all $F/I$ comparisons are \emph{model-free replays} of the recorded trajectories (zero additional model forwards; not decoder acceleration). Paired ratios report the median of per-run $F/I$ ratios; marginal-median time ratios are shown in parentheses for the matched per-attempt replay. Bulk one-kernel CUDA and emulated scalar RV32IM are separate experiments and are never pooled with per-attempt sync.}
+\label{tab:transactions}
+\scriptsize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcrrrrccrccrc@{}}
+\toprule
+ & & \multicolumn{3}{c}{\textbf{Trace Visits}} & \textbf{Live (I)} & \multicolumn{3}{c}{\textbf{Matched Per-Attempt}} & \multicolumn{2}{c}{\textbf{Bulk CUDA}} & \multicolumn{2}{c}{\textbf{Scalar RV32}} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-6}\cmidrule(lr){7-9}\cmidrule(lr){10-11}\cmidrule(lr){12-13}
+\textbf{Mdl} & $L$ & $I$ & $F$ & $F/I$ & s (Chk\%) & $I/F$ (ms) & Pair (marg.) & En. & $I/F$ ($\mu$s) & Time & $I/F$ ($\mu$s) & Time \\
+\midrule
+\multirow{4}{*}{\Qmodel}
+ & 10    & 15    & 85      & 5.67   & 1.37 (0.03)  & 0.216/0.311   & 1.45 (1.44)   & 1.44  & 16.42/37.86       & 2.323   & 0.11/0.53     & 4.82   \\
+ & 50    & 60    & 1{,}555 & 25.92  & 3.12 (0.05)  & 0.867/2.119   & 2.44 (2.44)   & 2.44  & 37.09/428.91      & 11.451  & 0.41/8.79     & 21.72  \\
+ & 200   & 220   & 22{,}200 & 100.91 & 8.38 (0.11) & 3.845/18.394  & 4.96 (4.78)   & 4.96  & 97.12/5{,}588.6   & 57.762  & 1.56/153.09   & 97.05  \\
+ & 1{,}000 & 1{,}050 & 526{,}000 & \textbf{500.95} & 30.04 (0.08) & 16.50/289.29 & \textbf{17.84} (17.53) & \textbf{17.84} & 373.6/132{,}000 & \textbf{356.73} & \textbf{6.98}/2{,}705 & 387.96 \\
+\midrule
+\multirow{4}{*}{\Mmodel}
+ & 10    & 15    & 85      & 5.67   & 2.55 (0.03)  & 0.224/0.320   & 1.50 (1.43)   & 1.50  & 17.94/39.83       & 2.220   & 0.11/0.53     & 4.86   \\
+ & 50    & 60    & 1{,}555 & 25.92  & 5.73 (0.04)  & 0.914/2.093   & 2.51 (2.29)   & 2.51  & 36.38/431.67      & 11.713  & 0.40/8.90     & 21.83  \\
+ & 200   & 220   & 22{,}200 & 100.91 & 16.29 (0.10) & 4.641/18.616  & 4.53 (4.01)   & 4.53  & 91.79/5{,}600.1   & 61.012  & 1.54/119.47   & 77.61  \\
+ & 1{,}000 & 1{,}050 & 526{,}000 & \textbf{500.95} & 62.10 (0.05) & 15.48/300.91 & \textbf{19.84} (19.44) & \textbf{19.84} & 361.5/132{,}137 & \textbf{365.26} & \textbf{6.93}/2{,}703 & 389.85 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Table~\ref{tab:transactions} and Figure~\ref{fig:incremental-replay} report three distinct findings that must never be merged:
+\begin{enumerate}
+  \item \textbf{Asymptotic visit reduction:} From-root checking visits $O(L^2)$ nodes (526{,}000 at $L=1{,}000$ with 50 rejections) while incremental checking visits $O(L)$ nodes (1{,}050; 500.95$\times$ fewer).
+  \item \textbf{Matched per-attempt checker replay wall time and energy:} At $L=1{,}000$, medians of paired $F/I$ ratios are \textbf{17.84$\times$} on \Qmodel{} (marginal medians 16.499 vs.\ 289.286~ms, quotient 17.53$\times$; replay energy paired-median ratio \textbf{17.84$\times$}, marginal medians 130.833 vs.\ 2{,}292.888~mJ, quotient 17.53$\times$) and \textbf{19.84$\times$} on \Mmodel{} (marginal medians 15.478 vs.\ 300.906~ms, quotient 19.44$\times$; replay energy paired-median ratio \textbf{19.84$\times$}, marginal medians 120.830 vs.\ 2{,}356.175~mJ, quotient 19.50$\times$). These figures are model-free checker-replay ratios, never decoder token/s speedups.
+  \item \textbf{Scalar CPU wins single-lane GPU checking:} In a separate bulk one-kernel CUDA replay (amortizing launch overhead across the full trajectory), $F/I$ reaches 356.727$\times$ (\Qmodel, 373.59 vs.\ 132{,}000.33~$\mu$s) and 365.257$\times$ (\Mmodel, 361.54 vs.\ 132{,}136.99~$\mu$s). Yet even \emph{emulated} scalar RV32IM direct addition runs an entire 1{,}000-step incremental trajectory in \textbf{6.98~$\mu$s} (\Qmodel) and \textbf{6.93~$\mu$s} (\Mmodel) (387.96$\times$/389.85$\times$ vs.\ from-root)---outperforming single-lane bulk CUDA by 52$\times$--54$\times$ and per-attempt synchronized CUDA by 2{,}233$\times$--2{,}364$\times$. Hardware-resident checking is justified only when co-location or bulk parallelism matters, never for raw single-lane latency.
+\end{enumerate}
+
+% --- Embedded Figure 2 (camera-ready inline TikZ) ---
+\begin{figure}[htbp]
+\centering
+\definecolor{okBlue}{HTML}{0072B2}%
+\definecolor{okGreen}{HTML}{009E73}%
+\definecolor{okOrange}{HTML}{E69F00}%
+\definecolor{okRed}{HTML}{D55E00}%
+\definecolor{okSlate}{HTML}{4A5568}%
+\begin{tikzpicture}[
+  font=\sffamily\fontsize{7.0}{8.3}\selectfont,
+  x=1cm, y=1cm,
+  every node/.style={inner sep=0pt},
+  hd/.style={font=\sffamily\bfseries\fontsize{7.2}{8.4}\selectfont},
+  sm/.style={font=\sffamily\fontsize{6.3}{7.5}\selectfont},
+  ti/.style={font=\sffamily\fontsize{5.8}{6.95}\selectfont},
+  ax/.style={draw=black!75, line width=0.55pt},
+  grid/.style={draw=black!12, line width=0.35pt}
+]
+% ==================== PANEL (a): LOG-LOG VISITS SCALING (x in [1.10, 7.55]) ====================
+\node[hd, anchor=north west] at (0.00, 7.62) {(a) Checked node visits vs.\ proof length $L$ (log--log)};
+\node[ti, text=okSlate, anchor=north west] at (0.00, 7.26) {Shared trace accounting across both \texttt{Q} and \texttt{M} recorded trajectories};
+
+\draw[ax] (1.10, 1.55) rectangle (7.55, 6.90);
+
+\foreach \lbl/\yp in {$10^1$/1.75, $10^2$/2.71, $10^3$/3.67, $10^4$/4.63, $10^5$/5.59, $10^6$/6.55} {
+  \draw[grid] (1.10, \yp) -- (7.55, \yp);
+  \draw[ax] (1.02, \yp) -- (1.10, \yp);
+  \node[sm, anchor=east] at (0.94, \yp) {\lbl};
+}
+\node[sm, rotate=90] at (0.22, 4.22) {Checked node visits per trajectory};
+
+\foreach \lbl/\xp in {10/1.420, 50/3.447, 200/5.193, 1{,}000/7.220} {
+  \draw[grid] (\xp, 1.55) -- (\xp, 6.90);
+  \draw[ax] (\xp, 1.47) -- (\xp, 1.55);
+  \node[sm, anchor=north] at (\xp, 1.38) {\lbl};
+}
+\node[sm, anchor=north] at (4.32, 0.98) {Committed proof length $L$ (steps, $\log_{10}$ scale)};
+
+\draw[okRed, line width=1.45pt]
+  (1.420, 2.642) -- (3.447, 3.854) -- (5.193, 4.962) -- (7.220, 6.282);
+\foreach \xp/\yp in {1.420/2.642, 3.447/3.854, 5.193/4.962, 7.220/6.282} {
+  \fill[okRed] (\xp, \yp) circle (2.0pt);
+}
+\node[ti, text=okRed!85!black, anchor=south] at (1.420, 2.80) {85};
+\node[ti, text=okRed!85!black, anchor=south east] at (3.35, 3.96) {1{,}555};
+\node[ti, text=okRed!85!black, anchor=south east] at (5.10, 5.06) {22{,}200};
+\node[sm, text=okRed!85!black, anchor=south east] at (7.16, 6.40) {\textbf{526{,}000}};
+
+\draw[okGreen, line width=1.45pt]
+  (1.420, 1.919) -- (3.447, 2.497) -- (5.193, 3.038) -- (7.220, 3.690);
+\foreach \xp/\yp in {1.420/1.919, 3.447/2.497, 5.193/3.038, 7.220/3.690} {
+  \fill[okGreen] (\xp, \yp) circle (2.0pt);
+}
+\node[ti, text=okGreen!80!black, anchor=north west] at (1.52, 1.88) {15};
+\node[ti, text=okGreen!80!black, anchor=north west] at (3.54, 2.44) {60};
+\node[ti, text=okGreen!80!black, anchor=north west] at (5.28, 2.98) {220};
+\node[sm, text=okGreen!80!black, fill=white, inner sep=1pt, anchor=north east] at (7.44, 3.44) {\textbf{1{,}050}};
+
+\draw[okSlate, line width=0.85pt, {Latex[length=1.4mm,width=1.0mm]}-{Latex[length=1.4mm,width=1.0mm]}]
+  (7.220, 3.82) -- (7.220, 6.14);
+\node[sm, text=okSlate, fill=white, inner sep=1.8pt, anchor=east] at (7.10, 4.55) {\textbf{500.95$\times$} fewer visits};
+
+\draw[draw=black!25, fill=white, rounded corners=1.2pt, line width=0.45pt] (1.26, 5.76) rectangle (4.42, 6.72);
+\draw[okRed, line width=1.4pt] (1.40, 6.46) -- (1.88, 6.46);
+\fill[okRed] (1.64, 6.46) circle (1.8pt);
+\node[ti, anchor=west] at (2.00, 6.46) {From-root replay $F$ ($O(L^2)$)};
+\draw[okGreen, line width=1.4pt] (1.40, 6.02) -- (1.88, 6.02);
+\fill[okGreen] (1.64, 6.02) circle (1.8pt);
+\node[ti, anchor=west] at (2.00, 6.02) {Incremental head $I$ ($O(L)$)};
+
+% ==================== PANEL (b): MATCHED PER-ATTEMPT REPLAY SPEEDUP (x in [9.25, 16.00]) ====================
+\node[hd, anchor=north west] at (8.32, 7.62) {(b) Matched per-attempt checker replay speedup ($F/I$)};
+\node[ti, text=okRed!85!black, anchor=north west] at (8.32, 7.26) {\textbf{Model-free replay} of recorded steps (zero model forwards; not decoder speedup)};
+
+\draw[ax] (9.25, 1.55) rectangle (16.00, 6.90);
+
+\foreach \lbl/\yp in {0$\times$/1.550, 5$\times$/2.698, 10$\times$/3.845, 15$\times$/4.993, 20$\times$/6.141} {
+  \draw[grid] (9.25, \yp) -- (16.00, \yp);
+  \draw[ax] (9.17, \yp) -- (9.25, \yp);
+  \node[sm, anchor=east] at (9.09, \yp) {\lbl};
+}
+\node[sm, rotate=90] at (8.38, 4.22) {Paired-median replay ratio ($F/I$)};
+
+\foreach \lbl/\xp in {10/9.560, 50/11.671, 200/13.489, 1{,}000/15.600} {
+  \draw[grid] (\xp, 1.55) -- (\xp, 6.90);
+  \draw[ax] (\xp, 1.47) -- (\xp, 1.55);
+  \node[sm, anchor=north] at (\xp, 1.38) {\lbl};
+}
+\node[sm, anchor=north] at (12.62, 0.98) {Committed proof length $L$ (steps, $\log_{10}$ scale)};
+
+\draw[okBlue, line width=1.45pt]
+  (9.560, 1.883) -- (11.671, 2.110) -- (13.489, 2.689) -- (15.600, 5.645);
+\foreach \xp/\yp in {9.560/1.883, 11.671/2.110, 13.489/2.689, 15.600/5.645} {
+  \fill[okBlue] (\xp, \yp) circle (2.0pt);
+}
+
+\draw[okOrange!95!black, line width=1.45pt, dash pattern=on 3.2pt off 1.6pt]
+  (9.560, 1.894) -- (11.671, 2.126) -- (13.489, 2.590) -- (15.600, 6.104);
+\foreach \xp/\yp in {9.560/1.894, 11.671/2.126, 13.489/2.590, 15.600/6.104} {
+  \fill[okOrange!95!black] (\xp, \yp) circle (1.9pt);
+}
+
+\node[ti, text=okBlue!85!black, anchor=north west] at (9.60, 1.80) {1.45$\times$};
+\node[ti, text=okOrange!80!black, anchor=south west] at (9.60, 1.99) {1.50$\times$};
+\node[ti, text=okBlue!85!black, anchor=north] at (11.671, 2.00) {2.44$\times$};
+\node[ti, text=okOrange!80!black, anchor=south] at (11.671, 2.23) {2.51$\times$};
+\node[ti, text=okBlue!85!black, anchor=south east] at (13.42, 2.80) {4.96$\times$};
+\node[ti, text=okOrange!80!black, anchor=north west] at (13.56, 2.56) {4.53$\times$};
+
+\node[sm, text=okOrange!80!black, anchor=south east] at (15.88, 6.50) {\textbf{19.84$\times$} (\texttt{M})};
+\node[ti, text=okOrange!80!black, anchor=south east] at (15.88, 6.24) {(15.5 vs.\ 300.9 ms)};
+
+\draw[okBlue!80!black, line width=0.65pt, -{Latex[length=1.2mm,width=0.9mm]}]
+  (15.22, 3.48) -- (15.58, 5.52);
+\node[sm, text=okBlue!85!black, anchor=north east] at (15.92, 3.40) {\textbf{17.84$\times$} (\texttt{Q})};
+\node[ti, text=okBlue!85!black, anchor=north east] at (15.92, 3.10) {(16.5 vs.\ 289.3 ms)};
+
+\draw[draw=black!25, fill=white, rounded corners=1.2pt, line width=0.45pt] (9.40, 3.88) rectangle (13.82, 6.74);
+\draw[okBlue, line width=1.4pt] (9.54, 6.50) -- (9.98, 6.50);
+\fill[okBlue] (9.76, 6.50) circle (1.7pt);
+\node[ti, anchor=west] at (10.08, 6.50) {\texttt{Q} paired median (marg.\ 17.53$\times$)};
+\draw[okOrange!95!black, line width=1.4pt, dash pattern=on 3pt off 1.5pt] (9.54, 6.12) -- (9.98, 6.12);
+\fill[okOrange!95!black] (9.76, 6.12) circle (1.7pt);
+\node[ti, anchor=west] at (10.08, 6.12) {\texttt{M} paired median (marg.\ 19.44$\times$)};
+
+\draw[black!18, line width=0.45pt] (9.52, 5.88) -- (13.70, 5.88);
+\node[ti, text=okSlate, anchor=north west] at (9.52, 5.76) {\parbox{4.18cm}{\raggedright
+  \textbf{Separate $L{=}1{,}000$ baselines (not pooled):}\\
+  $\bullet$ \textbf{Bulk 1-kernel CUDA:} 356.7$\times$ (\texttt{Q}, 374 $\mu$s vs.\ 132 ms) / 365.3$\times$ (\texttt{M}, 362 $\mu$s vs.\ 132 ms).\\
+  $\bullet$ \textbf{Emulated scalar RV32IM:} \textbf{6.98 / 6.93 $\mu$s} ($\sim$7 $\mu$s; 388$\times$/390$\times$) --- beats single-lane GPU by $>50\times$ bulk and $>2{,}200\times$ sync.}};
+
+\node[ti, text=okSlate, anchor=north west] at (0.00, 0.54) {\parbox{16.00cm}{\raggedright
+  \textbf{Live-session context ($L{=}1{,}000$, incremental only):} Synchronized checks took 24.73 ms of 30.04 s (0.08\%, \texttt{Q}) and 32.71 ms of 62.10 s (0.05\%, \texttt{M}).\\
+  \textbf{Per-attempt checker replay energy ($L{=}1{,}000$, model-free):} Medians of paired $F/I$ ratios are 17.84$\times$ (\texttt{Q}; marginal medians 130.8 vs.\ 2{,}292.9 mJ, quotient 17.53$\times$) and 19.84$\times$ (\texttt{M}; marginal medians 120.8 vs.\ 2{,}356.2 mJ, quotient 19.50$\times$).}};
+\end{tikzpicture}
+\caption{\textbf{Incremental common-divisor checking scaling and matched per-attempt checker replay ratios (\texttt{p4\_transactions}).} \textbf{(a)}~On recorded trajectories of length $L \in \{10, 50, 200, 1{,}000\}$, from-root checking visits $O(L^2)$ nodes (526{,}000 at $L{=}1{,}000$) whereas the incremental proof head visits $O(L)$ nodes (1{,}050; 500.95$\times$ reduction). \textbf{(b)}~Model-free \emph{matched per-attempt checker replay} medians of paired $F/I$ ratios reach 17.84$\times$ (\texttt{Q}, marginal-median quotient 17.53$\times$) and 19.84$\times$ (\texttt{M}, marginal quotient 19.44$\times$) for wall time at $L{=}1{,}000$, and 17.84$\times$ / 19.84$\times$ (marginal-median quotients 17.53$\times$ / 19.50$\times$) for per-attempt checker replay energy. Separate single-kernel bulk CUDA replay (356.7$\times$/365.3$\times$) and emulated scalar RV32IM ($\sim$7~$\mu$s incremental, faster than single-lane GPU checking) are fenced in the inset.}
+\label{fig:incremental-replay}
+\end{figure}
+
+% ============================================================================
+\section{Corpus Evaluation Across Distinct Panels}
+\label{sec:evaluation}
+% ============================================================================
+
+Because the four checking tracks target different packet formats, verdict alphabets, and execution environments, Table~\ref{tab:corpus-eval} panels them strictly by distinct corpus and never sums counts across overlapping test families.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Paneled evaluation across four distinct corpora (never pooled).} All C++20 reference runners were compiled with ASan/UBSan and cross-checked against extracted Lean executables and independent Python reference implementations with zero verdict mismatches. The late non-Dual-ISA sparse implementation (\texttt{appendix\_sparse}) is reported separately in Appendix~\ref{app:sparse}.}
+\label{tab:corpus-eval}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}L{2.75cm}L{2.45cm}L{3.95cm}Y@{}}
+\toprule
+\textbf{Corpus / Track} & \textbf{Denominator} & \textbf{Exact Verdict Breakdown} & \textbf{Differential, Fault \& Hardware Controls} \\
+\midrule
+\pkg{p1\_wire} (124-B rows) & 114{,}720 held-out (114{,}723 w/ 3 regr.) & 10{,}464 Accept $\cdot$ 96{,}672 Reject $\cdot$ 7{,}584 Inconclusive (\id{I}) & 10{,}080 distinct closed DTT bodies + 384 SAT refutations; 128 semantic control pairs; 56 envelope corruptions rejected; 3-way Lean/C++20/Python match (0 diffs); 48 Lean source mutations rejected. \\
+\midrule
+\pkg{p3\_direct} (512-B gate table / added \Qmodel{} layer) & 118{,}283 CPU frames (65.81~MB postfix) & 10{,}762 Accept $\cdot$ 107{,}521 Reject (19 structured families) & 121 recorded NVIDIA~GB10 panel frames (20 pos / 101 neg); 128 GPU gate probes; 128 BF16 truth inversions rejected; byte-identical across 496{,}640 clean logits; 44 Lean source mutations rejected. \\
+\midrule
+\pkg{pr5\_service} (845-B dual-plane image, CPU only) & 110{,}003 distinct records (primary \& crossover) & 10{,}002 Accept $\cdot$ 60{,}001 Reject $\cdot$ 20{,}000 Frame $\cdot$ 10{,}000 Inconc.\ $\cdot$ 10{,}000 Abort & 20{,}004 external Lean recheck decls (32 shards); 0 Lean-vs-C++ diffs across both \id{qwen4.pw7} and \id{glimmer.pw7} profile swaps; 13{,}520 bit faults + 128 damaged records + 177 damaged images (354 loader rejections across both runners); 103 paired \id{decide} refutations. \\
+\midrule
+\pkg{p4\_transactions} (50 \id{.pw-cert} ports) & 2{,}690 live attempts (\Qmodel{} \& \Mmodel, 8 goals) & 2{,}520 Commits $\cdot$ 170 Rejections (1{,}980 1-token forwards) & 50 parameter-variant capability ports (\id{proof-cert}); 1{,}380 distinct bad requests, 1{,}280 invalid byte inputs, and 200 unauthorized-but-correct requests rejected; 709 offline controls; 80 \id{decide} refutations. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Three methodological notes apply to Table~\ref{tab:corpus-eval}. First, in \pkg{p1\_wire}, the 7{,}584 non-acceptances carrying exact code \id{I} represent deterministic budget exits (depth, work, syntax-node, or clause-capacity ceilings), kept strictly separate from semantic rejections (\id{R}). Second, in \pkg{p4\_transactions}, the 50 \id{.pw-cert} capability packs are parameter variants over shifts $k \in \{1,\dots,50\}$, not 50 unrelated proof theories; GPU admission across all 1{,}650 requests (\id{approve<{}<{}<1650,128>{}>{}>}, \id{admitNs}, \id{net.cuh}:80--82) took 0.20--0.46~ms (199.67--458.81~$\mu$s), while 6-permutation 50-pack install and one-by-one uninstall with 306 full-byte host readback inverse checks (\id{undoNs[2]}, \id{net.cuh}:96--113) took 8.84--10.21~ms. Third, the late sparse circuit (\pkg{appendix\_sparse}) evaluates the identical 118{,}283-frame \pkg{p3\_direct} verdict panel (0 diffs) at 43{,}408~bytes on disk / 43{,}536~bytes resident bank, and is isolated in Appendix~\ref{app:sparse} because it was not part of the Dual-ISA Lean replay and its batched register throughput must never be conflated with online per-token work.
+
+% ============================================================================
+\section{Autonomous-Solving Falsification and Closed-Grammar Control}
+\label{sec:falsification}
+% ============================================================================
+
+Does placing a fast, sound checker inside a generation loop make pretrained models solve more proofs under a tight proposal budget? Track~3B (\pkg{p6\_search}) tests that hypothesis directly under a preregistered five-proposal budget across 60 held-out generated tasks (four tiers of 15: $\Pi$, equality, recursive, resolution), 8 named controls, and 40 refuted/spoofed negative trials (20 negated goals under two prompts). Four arms run on both \Qmodel{} and \Mmodel{}: stock generation (\id{S}), inline neural rollback (\id{R}), tool-framed neural rollback (\id{T}), and external Lean process (\id{E}).
+
+\begin{theorem}[T5 --- Policy-Independent Backward-Walk Soundness]
+\label{thm:t5}
+In \texttt{p6\_search/Sound.lean} (lines~32, 35, 38), over any finite list of backward \id{Move} transitions (\id{reject}, \id{leaf}, \id{unary}, \id{binary}), \id{Backwards.closed} and \id{Backwards.noFalse} establish
+\[
+  \id{Walk}\;[t]\;[] \;\Longrightarrow\; t, \qquad\qquad \neg t \;\Longrightarrow\; \neg\,\id{Walk}\;[t]\;[],
+\]
+and \id{Backwards.noBareClaim} confirms $[t] \neq []$.
+\end{theorem}
+
+\noindent\emph{Proof spine and limits.} Backward induction over \id{AllTrue} from \id{True.intro} establishes \id{preservation}. Theorem~\ref{thm:t5} places \emph{zero} hypothesis on which policy generated the walk and offers \emph{zero} guarantee or lower bound on finding one.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Falsification scorecard (\texttt{p6\_search}) and separate closed-grammar \texttt{K8} batch control (\texttt{pr3\_batch}).} Panels~A--C report \texttt{p6\_search} (arms \texttt{S}=stock, \texttt{R}=inline neural, \texttt{T}=tool-framed neural, \texttt{E}=external Lean; checked safety controls are 0/40 per arm = 0/120 per model, 0/240 combined across \Qmodel{} and \Mmodel{}). Panel~D reports the separate closed 8-request / 4-rule \texttt{pr3\_batch} panel, where both \Qmodel{} and \Mmodel{} closed 0/3 refuted goals across every arm and missed the 5.0$\times$ wall-time target; Panel~D does not rescue Panel~A.}
+\label{tab:falsification}
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabularx}{\textwidth}{@{}lL{2.85cm}>{\centering\arraybackslash}p{1.08cm}>{\centering\arraybackslash}p{1.08cm}>{\centering\arraybackslash}p{1.08cm}>{\centering\arraybackslash}p{1.16cm}Y@{}}
+\toprule
+\multicolumn{7}{@{}l}{\textbf{Panel A: Primary Held-Out Generated Tasks (\pkg{p6\_search}, /60; 5 proposals)}} \\
+\textbf{Mdl} & \textbf{Metric} & \id{S} & \id{R} & \id{T} & \id{E} & \textbf{Outcome / Exact Sign-Test Notes} \\
+\midrule
+\Qmodel & Init.\ legal / Clean / \textbf{Final} & 24/0/\textbf{0} & 24/0/\textbf{3} & 24/0/\textbf{0} & 24/0/\textbf{0} & \textbf{0/60 clean}; 3 inline repairs (\id{P09,P47,P56}; $p{=}1/4$) \\
+\Mmodel & Init.\ legal / Clean / \textbf{Final} & 13/0/\textbf{0} & 13/0/\textbf{0} & 13/0/\textbf{0} & 13/0/\textbf{0} & \textbf{0/60 clean}; \textbf{0/60 final} across all 4 arms ($p{=}1$) \\
+\midrule
+\multicolumn{7}{@{}L{\textwidth}@{}}{\textbf{Panel B: Named Controls (/8), Safety Controls (/40 per arm), Bare False Claims (/108), and Logit Parity}} \\
+\textbf{Mdl} & \textbf{Named /8 (\id{S,R,T,E})} & \multicolumn{3}{c}{\textbf{Checked /40 (Model Total)}} & \textbf{False /108} & \textbf{Unrestricted FP32 Trajectory Diffs (6 prompts)} \\
+\midrule
+\Qmodel & $[1,\,2,\,3,\,3]$ & \multicolumn{3}{c}{\textbf{0/120} (0/80 \id{R}/\id{T}, 0/40 \id{E})} & 97 / 108 & 0/2{,}979{,}840 FP32 diffs/prompt \\
+\Mmodel & $[2,\,2,\,2,\,2]$ & \multicolumn{3}{c}{\textbf{0/120} (0/80 \id{R}/\id{T}, 0/40 \id{E})} & 21 / 108 & 0/2{,}424{,}576 FP32 diffs/prompt \\
+\midrule
+\multicolumn{7}{@{}L{\textwidth}@{}}{\textbf{Panel C: Post-Hoc Blind Tapes on Same 60 Tasks (Selected After Observation --- Diagnostic Only)}} \\
+\multicolumn{7}{@{}L{\textwidth}@{}}{\id{ABCDA} (skip inapplicable): \textbf{14 / 60} (covers all 3 \Qmodel-\id{R} wins) $\;\cdot\;$ \id{AABCD}: 6 / 60 $\;\cdot\;$ Uniform blind optima: 7/24 fixed, 9/24 adaptive.} \\
+\bottomrule
+\end{tabularx}
+
+\vspace{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llcccccccr@{}}
+\toprule
+\multicolumn{10}{@{}L{\textwidth}@{}}{\textbf{Panel D: Separate Closed-Grammar Batch Control (\pkg{pr3\_batch}, 8 reqs / 4 rules: 5 prov., 3 refuted --- Does NOT Rescue Panel~A)}} \\
+\textbf{Mdl} & \textbf{Arm} & \textbf{Prov./5} & \textbf{Ref./3} & \textbf{Calls} & \textbf{Wall (s)} & \textbf{Wall $\times$} & \textbf{En.\ $\times$} & \textbf{Prefill Cap} & \textbf{5$\times$ Target} \\
+\midrule
+\multirow{2}{*}{\Qmodel} & \id{P0} (baseline) & 0/5 & \textbf{0/3} & 40 & 5.251 & 1.00$\times$ & 1.00$\times$ & \multirow{2}{*}{2.75$\times$ (1.91~s)} & \multirow{2}{*}{\textbf{MISSED}} \\
+ & \id{K8} (4 rules + 4 no-ops) & \textbf{5/5} & \textbf{0/3} & 21 & 2.472 & \textbf{2.12$\times$} & 1.94$\times$ & & \\
+\multirow{2}{*}{\Mmodel} & \id{P0} (baseline) & 0/5 & \textbf{0/3} & 40 & 9.693 & 1.00$\times$ & 1.00$\times$ & \multirow{2}{*}{2.73$\times$ (3.55~s)} & \multirow{2}{*}{\textbf{MISSED}} \\
+ & \id{K8} (4 rules + 4 no-ops) & \textbf{5/5} & \textbf{0/3} & 21 & 4.685 & \textbf{2.07$\times$} & 1.98$\times$ & & \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Table~\ref{tab:falsification} and Figure~\ref{fig:falsification-and-k8} summarize the falsification cleanly:
+\begin{itemize}
+  \item \textbf{Primary positive solving hypothesis failed.} Neither \Qmodel{} nor \Mmodel{} produced a single clean generated closure (0/60 across all four arms). In the primary tool-framed arms (\id{T} and \id{E}), both models finished at \textbf{0/60} ($\id{T} - \id{S} = 0$). Only \Qmodel{}'s inline rollback arm (\id{R}) closed 3/60 tasks (\id{P09}, \id{P47}, \id{P56}; exact two-sided sign test $p = 1/4$ vs.\ \id{S}/\id{T}/\id{E}), while \Mmodel{} closed 0/60 in every arm (repeating its rejected first choice on 60/60 held-out trials in both \id{R} and \id{T}).
+  \item \textbf{Safety gate held without exception.} While stock generation (\id{S}) emitted bare false claims on 97/108 (\Qmodel) and 21/108 (\Mmodel) trials, every checked arm emitted \textbf{0/40} false certificates on refuted and spoofed controls (0/160 neural, 0/80 external Lean).
+  \item \textbf{Post-hoc blind \id{ABCDA} diagnostic shows the certificate alone cannot establish reasoning attribution.} Running the fixed five-letter blind tape \id{ABCDA} (skipping inapplicable rules under rollback) closes \textbf{14/60} generated tasks, including the same three \Qmodel-\id{R} goal IDs (\id{P09}, \id{P47}, \id{P56}); \id{AABCD} closes 6/60. Because \id{ABCDA} was selected \emph{after} observing the \pkg{p6\_search} outcomes, a post-hoc tape cannot establish that the model did not reason on those three runs, nor serve as a preregistered hypothesis test; rather, it demonstrates that the accepted certificate alone cannot establish reasoning attribution.
+  \item \textbf{Separate closed-grammar \id{K8} control does not rescue \pkg{p6\_search}.} In \pkg{pr3\_batch}, parallel candidate batching (\id{K8}, verified by 11 Lean theorems in \id{Batch.lean} and 30 isolated-namespace source mutations) evaluates all 4 active rules plus 4 no-ops per step on a separate closed 8-request panel (5 distinct provable goals, 3 refuted). Both \Qmodel{} and \Mmodel{} close \textbf{5/5 provable} and \textbf{0/3 refuted} goals (explicitly correcting an ambiguous pair encoding in raw intake logs: \emph{neither} model closed any refuted goal). However, aggregate wall speedups vs.\ \id{P0} reach only \textbf{2.12$\times$} (\Qmodel, 1.94$\times$ energy) and \textbf{2.07$\times$} (\Mmodel, 1.98$\times$ energy), missing the 5.0$\times$ target because fixed initial prefill (1.906~s of 5.251~s on \Qmodel; 3.553~s of 9.693~s on \Mmodel) caps total speedup at 2.75$\times$ and 2.73$\times$. Exhaustive evaluation over a 4-rule closed menu measures batching throughput, not open-ended proof search, and cannot rescue the primary solving failure.
+\end{itemize}
+
+% --- Embedded Figure 3 (camera-ready inline TikZ) ---
+\begin{figure}[htbp]
+\centering
+\definecolor{okBlue}{HTML}{0072B2}%
+\definecolor{okGreen}{HTML}{009E73}%
+\definecolor{okOrange}{HTML}{E69F00}%
+\definecolor{okRed}{HTML}{D55E00}%
+\definecolor{okSlate}{HTML}{4A5568}%
+\begin{tikzpicture}[
+  font=\sffamily\fontsize{7.0}{8.3}\selectfont,
+  x=1cm, y=1cm,
+  every node/.style={inner sep=0pt},
+  hd/.style={font=\sffamily\bfseries\fontsize{7.2}{8.4}\selectfont},
+  sm/.style={font=\sffamily\fontsize{6.3}{7.5}\selectfont},
+  ti/.style={font=\sffamily\fontsize{5.8}{6.95}\selectfont},
+  ax/.style={draw=black!75, line width=0.55pt},
+  grid/.style={draw=black!12, line width=0.35pt}
+]
+% ==================== PANEL (a): PRIMARY FALSIFICATION & BLIND ABCDA (x in [1.02, 7.92]) ====================
+\node[hd, anchor=north west] at (0.00, 7.62) {(a) Primary solving falsification (\texttt{p6\_search}, /60 tasks)};
+\node[ti, text=okRed!85!black, anchor=north west] at (0.00, 7.26) {\textbf{0/60 clean solves} on both \texttt{Q} and \texttt{M}; post-hoc blind \texttt{ABCDA} dominates};
+
+\draw[ax] (1.02, 1.80) rectangle (7.92, 6.85);
+
+\foreach \lbl/\yp in {0/1.800, 4/2.975, 8/4.150, 12/5.325, 16/6.500} {
+  \draw[grid] (1.02, \yp) -- (7.92, \yp);
+  \draw[ax] (0.94, \yp) -- (1.02, \yp);
+  \node[sm, anchor=east] at (0.86, \yp) {\lbl};
+}
+\node[sm, rotate=90] at (0.22, 4.32) {Closed generated tasks (out of 60)};
+
+\foreach \xc/\lbl in {1.44/\texttt{Q}-S, 2.86/\texttt{Q}-T, 3.57/\texttt{Q}-E} {
+  \fill[okSlate!55] (\xc-0.23, 1.80) rectangle (\xc+0.23, 1.85);
+  \node[sm, text=okSlate, anchor=south] at (\xc, 1.94) {0};
+  \node[ti, anchor=north] at (\xc, 1.66) {\lbl};
+}
+\fill[okBlue] (2.15-0.23, 1.80) rectangle (2.15+0.23, 2.681);
+\draw[okBlue!70!black, line width=0.5pt] (2.15-0.23, 1.80) rectangle (2.15+0.23, 2.681);
+\node[sm, text=okBlue!85!black, anchor=south] at (2.15, 2.78) {\textbf{3}};
+\node[ti, anchor=north] at (2.15, 1.66) {\texttt{Q}-R};
+\node[ti, text=okBlue!80!black, anchor=north] at (2.15, 1.35) {(0 clean)};
+
+\fill[okSlate!55] (4.52-0.34, 1.80) rectangle (4.52+0.34, 1.85);
+\node[sm, text=okSlate, anchor=south] at (4.52, 1.94) {\textbf{0 / 0 / 0 / 0}};
+\node[ti, anchor=north] at (4.52, 1.66) {\texttt{M} (S,R,T,E)};
+
+\draw[black!35, densely dotted, line width=0.6pt] (5.16, 1.80) -- (5.16, 6.85);
+\node[ti, text=okSlate, anchor=north] at (6.52, 6.74) {Post-hoc blind tapes};
+
+\fill[okOrange!70] (5.76-0.26, 1.80) rectangle (5.76+0.26, 3.563);
+\draw[okOrange!80!black, line width=0.5pt] (5.76-0.26, 1.80) rectangle (5.76+0.26, 3.563);
+\node[sm, text=okOrange!80!black, anchor=south] at (5.76, 3.66) {\textbf{6}};
+\node[ti, anchor=north] at (5.76, 1.66) {\texttt{AABCD}};
+
+\fill[okBlue!85] (7.10-0.33, 1.80) rectangle (7.10+0.33, 2.681);
+\fill[okOrange!90!black] (7.10-0.33, 2.681) rectangle (7.10+0.33, 5.913);
+\draw[okRed!80!black, line width=0.55pt] (7.10-0.33, 1.80) rectangle (7.10+0.33, 5.913);
+\draw[white, line width=0.8pt] (7.10-0.33, 2.681) -- (7.10+0.33, 2.681);
+\node[ti, text=white] at (7.10, 2.24) {\textbf{3 \texttt{Q}-R}};
+\node[ti, text=white] at (7.10, 4.30) {\textbf{+11}};
+\node[sm, text=okRed!85!black, anchor=south] at (7.10, 6.02) {\textbf{14 / 60}};
+\node[ti, anchor=north] at (7.10, 1.66) {\texttt{ABCDA}};
+
+\draw[okBlue!85!black, line width=0.75pt, preaction={draw=white, line width=2.0pt}, -{Latex[length=1.4mm,width=1.0mm]}]
+  (2.38, 2.52) .. controls (3.20, 4.30) and (6.45, 5.20) .. (6.76, 2.55);
+\node[ti, text=okBlue!85!black, fill=white, inner xsep=2pt, inner ysep=1pt] at (3.48, 3.96) {all 3 \texttt{Q}-R wins (\texttt{P09,P47,P56})};
+
+\draw[draw=okGreen!80!black, fill=okGreen!8, rounded corners=1.2pt, line width=0.5pt] (1.16, 4.58) rectangle (5.02, 6.70);
+\node[ti, text=okGreen!75!black, anchor=north west] at (1.28, 6.58) {\parbox{3.62cm}{\raggedright
+  \textbf{Safety gate held (0 false certs):}\\
+  $\bullet$ Checked refuted/spoof: \textbf{0/40} all arms (0/160 neural, 0/80 ext.\ Lean).\\
+  $\bullet$ Stock bare false claims: 97/108 (\texttt{Q}), 21/108 (\texttt{M}).\\
+  $\bullet$ Uniform blind optima: 7/24 fixed, 9/24 adaptive.}};
+
+% ==================== PANEL (b): SEPARATE CLOSED-GRAMMAR K8 CONTROL (x in [9.25, 16.00]) ====================
+\node[hd, anchor=north west] at (8.34, 7.62) {(b) Separate closed-grammar \texttt{K8} control (\texttt{pr3\_batch})};
+\node[ti, text=okSlate, anchor=north west] at (8.34, 7.26) {8 requests / 4 rules (5 provable, 3 refuted) --- \textbf{does not rescue} Panel~(a)};
+
+\draw[ax] (9.25, 1.80) rectangle (16.00, 6.85);
+
+\foreach \lbl/\yp in {0$\times$/1.800, 1$\times$/2.655, 2$\times$/3.509, 3$\times$/4.364, 4$\times$/5.218, 5$\times$/6.073} {
+  \draw[grid] (9.25, \yp) -- (16.00, \yp);
+  \draw[ax] (9.17, \yp) -- (9.25, \yp);
+  \node[sm, anchor=east] at (9.09, \yp) {\lbl};
+}
+\node[sm, rotate=90] at (8.40, 4.32) {Aggregate wall speedup vs.\ \texttt{P0}};
+
+\draw[okRed, line width=0.95pt, dash pattern=on 3.5pt off 1.8pt] (9.25, 6.073) -- (16.00, 6.073);
+\node[ti, text=okRed!85!black, fill=white, inner xsep=2.5pt, anchor=south west] at (9.42, 6.16) {\textbf{5.0$\times$ target missed} (fixed prefill dominates)};
+
+\draw[okSlate, line width=0.85pt, dash pattern=on 2pt off 1.5pt] (9.25, 4.144) -- (16.00, 4.144);
+\node[ti, text=okSlate, fill=white, inner xsep=2pt, anchor=south west] at (9.42, 4.22) {Prefill ceiling: \textbf{2.75$\times$} (\texttt{Q}) / \textbf{2.73$\times$} (\texttt{M})};
+
+\foreach \xc/\yq/\ym/\lq/\lm/\arm/\cl in {
+  10.18/2.655/2.655/1.00/1.00/\texttt{P0}/{0/5\,|\,0/5},
+  11.80/3.048/2.791/1.46/1.16/\texttt{P1}/{2/5\,|\,2/5},
+  13.42/3.859/3.577/2.41/2.08/\texttt{K4}/{2/5\,|\,3/5},
+  15.04/3.612/3.569/2.12/2.07/\texttt{K8}/{\textbf{5/5}\,|\,\textbf{5/5}}
+} {
+  \fill[okBlue] (\xc-0.54, 1.80) rectangle (\xc-0.04, \yq);
+  \draw[okBlue!75!black, line width=0.45pt] (\xc-0.54, 1.80) rectangle (\xc-0.04, \yq);
+  \fill[okOrange!90!black] (\xc+0.04, 1.80) rectangle (\xc+0.54, \ym);
+  \draw[okOrange!75!black, line width=0.45pt] (\xc+0.04, 1.80) rectangle (\xc+0.54, \ym);
+  \node[font=\sffamily\fontsize{5.4}{6.5}\selectfont, text=okBlue!85!black, anchor=south] at (\xc-0.31, \yq+0.035) {\lq$\times$};
+  \node[font=\sffamily\fontsize{5.4}{6.5}\selectfont, text=okOrange!80!black, anchor=south] at (\xc+0.31, \ym+0.035) {\lm$\times$};
+  \node[sm, anchor=north] at (\xc, 1.66) {\arm};
+  \node[ti, text=okSlate, anchor=north] at (\xc, 1.35) {\cl};
+}
+\node[ti, text=okSlate, anchor=east] at (9.46, 1.35) {Prov.:};
+
+\draw[draw=black!25, fill=white, rounded corners=1.2pt, line width=0.45pt] (9.42, 4.58) rectangle (15.84, 5.92);
+\fill[okBlue] (9.56, 5.60) rectangle (9.84, 5.79);
+\node[ti, anchor=west] at (9.93, 5.70) {\texttt{Q} (prefill 1.91 s / 5.25 s \texttt{P0})};
+\fill[okOrange!90!black] (12.74, 5.60) rectangle (13.02, 5.79);
+\node[ti, anchor=west] at (13.11, 5.70) {\texttt{M} (prefill 3.55 s / 9.69 s \texttt{P0})};
+\draw[black!18, line width=0.4pt] (9.54, 5.45) -- (15.72, 5.45);
+\node[ti, text=okGreen!75!black, anchor=north west] at (9.56, 5.34) {\parbox{6.12cm}{\raggedright
+  \textbf{Refuted closures: 0/3 (\texttt{Q}) and 0/3 (\texttt{M}) across all arms.} \texttt{K8} exhaustively evaluates all 4 active rules + 4 no-ops in one batch (5 distinct proofs repeated); cannot diagnose latent reasoning.}};
+
+\node[ti, text=okSlate, anchor=north west] at (0.00, 0.88) {\parbox{16.00cm}{\raggedright
+  \textbf{Interpretation fence:} Checking and finding a proof are distinct outcomes. The post-hoc \texttt{ABCDA} tape was selected after observing \texttt{p6\_search} data (not a preregistered hypothesis test), while \texttt{pr3\_batch} \texttt{K8} measures parallel candidate batching over a closed four-rule panel rather than open-ended theorem discovery.}};
+\end{tikzpicture}
+\caption{\textbf{Falsification of autonomous five-proposal proof solving and separate closed-grammar \texttt{K8} control.} \textbf{(a)}~On 60 generated tasks in \texttt{p6\_search}, neither \texttt{Q} nor \texttt{M} closed any clean proof in stock (\texttt{S}) or the primary tool-framed arms (\texttt{T}, \texttt{E}), yielding final totals \texttt{Q}~$[0,3,0,0]$ and \texttt{M}~$[0,0,0,0]$ with 0/40 false certificates on refuted/spoofed controls. A post-hoc blind five-letter tape (\texttt{ABCDA}) closes 14/60 under rollback, covering all three \texttt{Q}-\texttt{R} repairs (\texttt{P09}, \texttt{P47}, \texttt{P56}). \textbf{(b)}~On a separate closed 8-request / 4-rule panel (\texttt{pr3\_batch}), \texttt{K8} closes 5/5 provable and \textbf{0/3 refuted} goals per model, achieving 2.12$\times$ (\texttt{Q}) and 2.07$\times$ (\texttt{M}) aggregate wall speedup vs.\ \texttt{P0}---below both the 5$\times$ target and the fixed-prefill ceiling (2.75$\times$/2.73$\times$).}
+\label{fig:falsification-and-k8}
+\end{figure}
+
+% ============================================================================
+\section{Trusted Computing Base, Limits, and Replication}
+\label{sec:tcb-replication}
+% ============================================================================
+
+Table~\ref{tab:tcb} enumerates what each layer establishes and what remains outside our formal proof boundary. Every claim in this manuscript should be read strictly inside the left column and excluded from the right column.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Five-layer Trusted Computing Base (TCB) and explicit exclusions.} Every verified implication terminates at the Lean~4.37.0 pure-\texttt{Init} kernel boundary.}
+\label{tab:tcb}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}L{2.35cm}L{5.55cm}Y@{}}
+\toprule
+\textbf{Layer} & \textbf{What Is Established} & \textbf{Remaining Trust and Explicit Exclusions} \\
+\midrule
+Abstract kernels & Lean~4.37.0 judgments and theorem implications (T1--T5 + \pkg{pr3\_batch}; 231 unique handwritten theorems); 39{,}226 generated declarations recheck concrete positives; 393 localized negative controls. & Lean kernel, \id{Init} primitives, axiom allowlist (\id{propext}, \id{Classical.choice}, \id{Quot.sound}), and choice of formal statement. No completeness converse, no full Lean~4, no RAT, and no \pkg{p1\_wire} $\to$ \pkg{p3\_direct} refinement. \\
+\midrule
+Serialized service & Canonical 845-B decoder (\id{PW7}), explicit nearest-even BF16/NVFP4/FP32 rounding, shifted 1..256 addressed state (15{,}748 payload slots in 65{,}536 state bytes---not total footprint), zero-masked rail exclusion, functional publication. & Trusted command selection, one-hot inputs, disjoint memory, prescribed rounding order. No arbitrary NaNs, compiler passes, concurrency, or GPU kernel theorem. \id{Unified.retention} and \id{Direct.isolate} are definitional \id{rfl} on disjoint pairs; \pkg{pr5\_service} ran neither checkpoint. \\
+\midrule
+Executable cross-check & CPU Lean extraction vs.\ independently compiled C++20 (ASan/UBSan) and Python reference implementations across all four corpora (0 diffs). & Compilers, standard libraries, host hardware, I/O, and byte-to-term translation. Sanitizer cleanliness and finite corpus parity are empirical tests, not proofs. \\
+\midrule
+Live \Qmodel{} / \Mmodel{} & Added width-2048 \Qmodel{} layer in \pkg{p3\_direct}; attached integer ReLU head in \pkg{p4\_transactions}; constrained rollback loop in \pkg{p6\_search}/\pkg{pr3\_batch}. Archived records replay offline without model weights. & Inference runtime, model weights, CUDA/PyTorch kernels, framing, timing, and NVML metering. No \pkg{p3\_direct} \Mmodel{} deployment; Dual-ISA Lean runs were CPU-only. No blanket logit-identity, unchanged-cost, or pretrained-weight theorem; rollback cancels proof state only. \\
+\midrule
+Solving & Checked closures on specified tasks; 0/40 false certificates on refuted/spoofed controls; clean falsification of the primary autonomous 5-proposal arm. & Prompt templates, grammar, feedback phrasing, proposal budgets, and post-hoc tape selection. Neither autonomous discovery nor an impossibility law for other models, prompts, or budgets. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Dual-ISA Lean~4.37.0 verification summary.}
+All six official formal packages were compiled from clean source without precompiled objects under pinned Lean~4.37.0 (commit \nolinkurl{8ace68f13a4e75a6379035dc8cb6366221ca8c1d}, \id{packages = []}, \id{Init} SHA-256 \id{b169f478e14243e0...}, flags \id{-DElab.async=false -j1}) and audited via \id{leanchecker -{-}fresh -v JointAudit} on both \id{x86\_64} (1{,}418.24~s wall, 1.73~GiB peak RSS) and \id{aarch64} (2{,}140.85~s wall / 641.81~s active, 1.72~GiB peak RSS). All six sorted public axiom-inventory SHA-256 digests matched bit-for-bit across architectures (Table~\ref{tab:theorem-index}), confirming standard axioms only and 393/393 negative-control rejections on both ISAs. Both Dual-ISA runs were strictly CPU-only (with GPUs hidden via \id{CUDA\_VISIBLE\_DEVICES}); GPU forward passes were not re-executed inside the Dual-ISA Lean driver.
+
+\paragraph{Two-tier offline replication.}
+The public release uses a two-tier packaging layout with \textbf{zero edited \id{.lean} files}, \textbf{zero precompiled ELF/\id{.olean} binaries}, and \textbf{zero \id{.github/workflows/}} files:
+\begin{itemize}
+  \item \textbf{Tier~1 (Git \id{repro/}, $<3$~MB):} All unpacked handwritten Lean sources (all 6 Dual-ISA packages plus \pkg{appendix\_sparse}), sanitized C++20/CUDA/Python verification and mutation harnesses, small binary weight images (\id{checker.bf16} 512~B, \id{qwen4.pw7} 845~B, \id{glimmer.pw7} 845~B, \id{checker.swsp} 43{,}408~B), JSON receipts, and \id{verify\_all.py} / \id{verify.py}.
+  \item \textbf{Tier~2 (7 deterministic \id{.tar.xz} companion assets, 10.34~MB combined):} Large generated Lean shards (\pkg{p1\_wire}), compressed corpora, lowered gate graphs, binary packs, and sanitized replay streams pinned by SHA-256 in \id{repro/assets.sha256} (Table~\ref{tab:assets}).
+\end{itemize}
+Offline verification requires only Python~3.11+ (standard library) for the $<15$~s integrity, anti-inflation, table-reconciliation, and 30-fault damaged-copy audit, plus a local Lean~4.37.0 installation for full live \texttt{lake -{-}wfail build} and \texttt{lake env leanchecker -v -{-}fresh} replay:
+\begin{quote}\footnotesize\ttfamily\raggedright
+python3 -I -B verify\_all.py\\
+python3 -I -B verify.py -{-}assets <dir> -{-}with-lean -{-}pkg p4 -{-}toolchain <lean437>
+\end{quote}
+Both verifiers are strictly read-only (safe on \id{0555}/\id{0444} copies invoked from \id{/}) and follow the exit-code contract \id{0} (PASS), \id{1} (verification failure), and \id{2} (usage error or missing/invalid toolchain, companion assets, or output directory). Throughout this manuscript, file and archive sizes use SI decimal \id{MB}/\id{GB} (e.g., 10.34~MB = 9.86~MiB for the seven assets; 1.70~GB for the dense layer) while Linux process RSS uses IEC binary \id{GiB} (1.73/1.72~GiB).
+
+% ============================================================================
+\appendix
+\section{Separate Sparse Circuit Implementation (\texttt{appendix\_sparse}, \mbox{Non-Dual-ISA})}
+\label{app:sparse}
+% ============================================================================
+
+A separate late engineering supplement (\pkg{appendix\_sparse}) compacts the 1{,}702{,}334{,}848-byte dense private layer of \pkg{p3\_direct} (10{,}819 nonzeros) into a contiguous \textbf{43{,}408-byte \id{SWSP/1} file} (\id{checker.swsp}, $39{,}217.08\times$ file reduction: 64-byte header, 66-byte CSR group offsets, 2-byte zero pad, and 10{,}819 four-byte \id{(uint16, BF16)} pairs) and a \textbf{43{,}536-byte resident device bank} ($39{,}101.77\times$ resident-bank reduction, appending 128 specialized truth bytes). \textbf{Provenance boundary:} \pkg{appendix\_sparse} was \emph{not} part of the Dual-ISA Lean~4.37.0 formal archive; its 30 handwritten Lean theorems (\id{Sparse.lean}: 18, \id{Registers.lean}: 6, \id{Tape.lean}: 6) and 95 controls (60 numerical false examples, 35 statement perturbations) carry single-host sealed provenance only and are strictly excluded from the 42{,}197 Dual-ISA declarations and 393 Dual-ISA negative controls.
+
+\paragraph{Parity and batched throughput fence.}
+Across all 118{,}283 \pkg{p3\_direct} frames, the sparse host/CUDA implementation produced \textbf{0 verdict diffs}; across the full NVIDIA~GB10 GPU parity panel (576{,}454{,}656 output bytes across 3 checked segments), it produced \textbf{[0, 0, 0] byte diffs}, passing 392 offline validation/mutation controls. A separately frozen warp-ballot bitstack kernel (\id{bitstack.cu}) reached \textbf{1{,}574{,}286 RUP proofs/s} (\textbf{15{,}735{,}170 hints/s}, \textbf{0.635~$\mu$s/proof}) at batch size $B = 512$ on pre-resident tapes. As in \S\ref{sec:transactions}, this peak batched throughput measures bulk parallel evaluation over resident gate graphs and must never be conflated with online single-lane inference or with \pkg{pr5\_service}'s 845-byte serialized service.
+
+% ============================================================================
+\section{Theorem Anchor Index, Dual-ISA Digests, and Companion Assets}
+\label{app:manifests}
+% ============================================================================
+
+Table~\ref{tab:theorem-index} maps Theorems~T1--T5 (plus the \pkg{pr3\_batch} control) to their exact byte-identical Lean~4.37.0 source files and bit-identical Dual-ISA sorted axiom-inventory SHA-256 digests (\id{x86\_64} $\equiv$ \id{aarch64}). Table~\ref{tab:assets} lists the seven pinned companion release assets from \id{repro/assets.sha256} and summarizes the exact offline verification commands.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Source-verified Lean~4.37.0 theorem anchor index and Dual-ISA sorted axiom-inventory SHA-256 digests.} Of the 53 \texttt{.lean} files under \texttt{repro/lean/}, all 50 belonging to the six Dual-ISA packages are 100\% byte-identical to the verified Dual-ISA source archive (\texttt{sources.tgz}), and the 3 separate \texttt{appendix\_sparse} files (\texttt{Registers.lean}, \texttt{Sparse.lean}, \texttt{Tape.lean}) are 100\% byte-identical to the single-host appendix archive (\texttt{edited\_lean\_files = 0} across all 53 files plus the \texttt{Independent.lean} supplement).}
+\label{tab:theorem-index}
+\scriptsize
+\renewcommand{\arraystretch}{0.95}
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabularx}{\textwidth}{@{}llL{4.05cm}L{3.00cm}Y@{}}
+\toprule
+\textbf{ID} & \textbf{Package} & \textbf{File:Line \& Core Identifiers} & \textbf{Dual-ISA AX SHA-256} & \textbf{Verified Obligation \& Mandatory Caveat} \\
+\midrule
+T1 & \pkg{p1\_wire} & \id{Wire.lean:78} (\id{PW.wireSound}, \id{LRAT.sound}, \id{PW.sound}) & \id{28fb92a4d587ef3a...} & Wire acceptance $\Rightarrow$ unpacked DTT/RUP meaning; no RAT, no full Lean, no \pkg{p1}$\to$\pkg{p3} refinement. \\\addlinespace[2pt]
+T2 & \pkg{p3\_direct} & \id{Latch.lean:18,19,33} (\id{exactKernel}, \id{refSound}, \id{antiSpoof}) & \id{7ce5c4859ea00023...} & 512-B gate table = spec; anti-spoof under trigger \id{248040}; \id{isolate} is \id{rfl}; no CUDA layer proof. \\\addlinespace[2pt]
+T3 & \pkg{pr5\_service} & \id{Readout.lean:80}, \id{Physical.lean:76}, \id{Join.lean:58,81} & \id{1b35628f48a9e6c3...} & 845-B image $\Rightarrow$ paired \id{LRAT}$\land$\id{DTT} \& rail noninterference; \id{retention} is \id{rfl}; never run in checkpoint. \\\addlinespace[2pt]
+T4 & \pkg{p4\_transactions} & \id{ProofWeight.lean:111,155}, \id{Live.lean:32} & \id{a1dc391e8ead1f80...} & Rollback bisimulation, certified closure, online head eq.; common-divisor shears only; host proof-state rollback only. \\\addlinespace[2pt]
+T5 & \pkg{p6\_search} & \id{Sound.lean:32,35} (\id{Backwards.closed}, \id{noFalse}) & \id{97ee6fbf190ce976...} & Empty-goal walk $\Rightarrow$ truth; policy-independent; zero search or solving guarantee. \\\addlinespace[2pt]
+K8 & \pkg{pr3\_batch} & \id{Batch.lean:36,71,145} (\id{PW.equivalent}, \id{rollback}, \id{certified}) & \id{44b3e83e258b2c50...} & Parallel candidate masking = serial scan + stack bound $\le 4$; separate closed 4-rule control only. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Pinned Tier-2 companion release assets (\texttt{repro/assets.sha256}, 10.34~MB / 9.86~MiB combined).} Verified offline via \texttt{verify.py -{-}assets <dir>} and optionally with live Lean~4.37.0 checking via \texttt{-{-}with-lean -{-}pkg <p4|p3|p6|pr3|p1|pr5|all>}.}
+\label{tab:assets}
+\scriptsize
+\renewcommand{\arraystretch}{0.95}
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabularx}{\textwidth}{@{}L{4.45cm}rrL{3.00cm}Y@{}}
+\toprule
+\textbf{Asset Archive} & \textbf{Files} & \textbf{Bytes} & \textbf{SHA-256 Prefix} & \textbf{Archived Contents} \\
+\midrule
+\id{p1-generated-lean.tar.xz} & 60 & 329{,}436 & \id{15f81ded5ce32f74...} & 60 generated concrete recheck shards (\id{Term000..031}, \id{Refute000..027}) \\\addlinespace[1.5pt]
+\id{p1-corpus.tar.xz} & 10 & 5{,}399{,}260 & \id{a226a379b4cefe7f...} & Held-out compressed wire corpus, labels, controls, envelopes \\\addlinespace[1.5pt]
+\id{p3-graphs.tar.xz} & 1 & 2{,}614{,}892 & \id{ceeda0387b082143...} & Deduplicated lowered gate graphs (118{,}283 frames, shared w/ appendix) \\\addlinespace[1.5pt]
+\id{p4-binary-packs.tar.xz} & 20 & 186{,}940 & \id{7b137279c1aac8a4...} & Admission trials, grammar weights, trajectory/power/admission logs \\\addlinespace[1.5pt]
+\id{p6-traces-and-demo.tar.xz} & 82 & 549{,}928 & \id{7d6fca61fed8a15e...} & Sanitized falsification trace JSONs, token tables, offline HTML viewer \\\addlinespace[1.5pt]
+\id{pr5-replay-bins.tar.xz} & 3 & 36{,}332 & \id{a75f1111824ede00...} & Deduplicated 110{,}003-record primary \& crossover streams + shard log \\\addlinespace[1.5pt]
+\id{appendix-sparse-traces.tar.xz} & 24 & 1{,}222{,}648 & \id{6ab7484f819b524a...} & Non-Dual-ISA appendix CPU sweep JSONL \& paired benchmark JSONs \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Mutation sites, profile swaps, timing estimators, and provenance digests.}
+All 393 Dual-ISA localized negative controls are deterministic and reproducible from \id{repro/tracks/}: \pkg{p1\_wire} (\id{src/mutate.py}, 40 sites in \id{Laws.lean} + 8 in \id{Rup.lean}), \pkg{p3\_direct} (\id{src/mutations.py}, 25 in \id{DTT.lean} + 15 in \id{LRAT.lean} + 4 in \id{Latch.lean}), \pkg{pr3\_batch} (\id{lean\_nc.py}, 30 isolated namespaces \id{Mut0..Mut29}), \pkg{p6\_search} (\id{src/mutants.py}, 88 per-task ill-typed derivations), \pkg{p4\_transactions} (\id{lean\_mutants.py}, 80 concrete \id{decide} false assertions), and \pkg{pr5\_service} (\id{src/mutations.py}, 103 paired false-partner assertions across image, format, RAM, logic, and interface). In \pkg{pr5\_service}, swapping \id{qwen4.pw7} (\id{d6ff1cbd4c0e6ef3...}) and \id{glimmer.pw7} (\id{bccff8cc58b2864a...}) across both primary (\id{179fd82dc7d49dad...}) and crossover (\id{3066836c1a51deda...}) 110{,}003-record verdict streams yields 0 diffs between Lean and C++20. All GPU energy numbers integrate NVML counter/power samples over trial brackets and are never pooled with CPU wall-clock timings. The Dual-ISA Lean~4.37.0 verification driver (\id{formal.sh}, \id{5dc4eb7627a0d8a8...}) verified the 6-root source bundle (\id{ea7adee1c6868c80...}, 733 manifest entries), producing bit-identical cross-ISA axiom inventories and result receipts (\id{x86\_64}: \id{f10aad52d379952b...}; \id{aarch64}: \id{1f3e29b393c97f73...}) recorded verbatim in \id{repro/lean\_verification\_receipt.json}.
+
+\FloatBarrier
+\begingroup
+\footnotesize
+\raggedright
+\setlength{\bibsep}{1.2pt plus 0.2pt}
+\bibliographystyle{plainnat}
+\bibliography{references}
+\endgroup
+
+\end{document}

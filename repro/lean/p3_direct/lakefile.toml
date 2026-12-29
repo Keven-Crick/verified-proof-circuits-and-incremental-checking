@@ -1,0 +1,25 @@
+name = "p3_direct"
+version = "1.0.0"
+defaultTargets = ["Gate", "Compare", "LRAT", "DTT", "Latch", "Emit", "Audit"]
+moreLeanArgs = ["-DElab.async=false", "-Dlinter.defProp=false"]
+
+[[lean_lib]]
+name = "Gate"
+
+[[lean_lib]]
+name = "Compare"
+
+[[lean_lib]]
+name = "LRAT"
+
+[[lean_lib]]
+name = "DTT"
+
+[[lean_lib]]
+name = "Latch"
+
+[[lean_lib]]
+name = "Emit"
+
+[[lean_lib]]
+name = "Audit"

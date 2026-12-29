@@ -1,0 +1,179 @@
+{
+ "classes": {
+  "identity": {
+   "n": 1,
+   "inputs": 7,
+   "hints": 0,
+   "gates": 10,
+   "levels": 6,
+   "maxheight": 6,
+   "maxinputs": 7
+  },
+  "illtyped": {
+   "n": 1,
+   "inputs": 7,
+   "hints": 0,
+   "gates": 10,
+   "levels": 6,
+   "maxheight": 6,
+   "maxinputs": 7
+  },
+  "composition": {
+   "n": 1,
+   "inputs": 23,
+   "hints": 0,
+   "gates": 50,
+   "levels": 11,
+   "maxheight": 11,
+   "maxinputs": 23
+  },
+  "primitive": {
+   "n": 8,
+   "inputs": 35,
+   "hints": 0,
+   "gates": 68,
+   "levels": 27,
+   "maxheight": 6,
+   "maxinputs": 5
+  },
+  "chain": {
+   "n": 4096,
+   "inputs": 241568,
+   "hints": 0,
+   "gates": 573200,
+   "levels": 81896,
+   "maxheight": 29,
+   "maxinputs": 95
+  },
+  "chain-bad-var": {
+   "n": 20480,
+   "inputs": 1207840,
+   "hints": 0,
+   "gates": 2717720,
+   "levels": 409480,
+   "maxheight": 29,
+   "maxinputs": 95
+  },
+  "chain-bad-result": {
+   "n": 20480,
+   "inputs": 1207840,
+   "hints": 0,
+   "gates": 2866000,
+   "levels": 409480,
+   "maxheight": 29,
+   "maxinputs": 95
+  },
+  "fork": {
+   "n": 2048,
+   "inputs": 137152,
+   "hints": 0,
+   "gates": 327520,
+   "levels": 47088,
+   "maxheight": 32,
+   "maxinputs": 103
+  },
+  "fork-bad-var": {
+   "n": 10240,
+   "inputs": 685760,
+   "hints": 0,
+   "gates": 1579026,
+   "levels": 235440,
+   "maxheight": 32,
+   "maxinputs": 103
+  },
+  "fork-bad-result": {
+   "n": 10240,
+   "inputs": 685760,
+   "hints": 0,
+   "gates": 1637600,
+   "levels": 235440,
+   "maxheight": 32,
+   "maxinputs": 103
+  },
+  "higher": {
+   "n": 512,
+   "inputs": 57344,
+   "hints": 0,
+   "gates": 138240,
+   "levels": 16896,
+   "maxheight": 36,
+   "maxinputs": 124
+  },
+  "higher-bad": {
+   "n": 2560,
+   "inputs": 286720,
+   "hints": 0,
+   "gates": 673280,
+   "levels": 84480,
+   "maxheight": 36,
+   "maxinputs": 124
+  },
+  "higher-index": {
+   "n": 2560,
+   "inputs": 286720,
+   "hints": 0,
+   "gates": 691200,
+   "levels": 84480,
+   "maxheight": 36,
+   "maxinputs": 124
+  },
+  "transport": {
+   "n": 2048,
+   "inputs": 40960,
+   "hints": 0,
+   "gates": 555008,
+   "levels": 43008,
+   "maxheight": 21,
+   "maxinputs": 20
+  },
+  "transport-bad-base": {
+   "n": 10240,
+   "inputs": 204800,
+   "hints": 0,
+   "gates": 2775040,
+   "levels": 215040,
+   "maxheight": 21,
+   "maxinputs": 20
+  },
+  "transport-bad-index": {
+   "n": 10240,
+   "inputs": 204800,
+   "hints": 0,
+   "gates": 2775040,
+   "levels": 215040,
+   "maxheight": 21,
+   "maxinputs": 20
+  },
+  "rup": {
+   "n": 2048,
+   "inputs": 92120,
+   "hints": 20470,
+   "gates": 1891844,
+   "levels": 49132,
+   "maxheight": 32,
+   "maxinputs": 61
+  },
+  "rup-invalid": {
+   "n": 18432,
+   "inputs": 829080,
+   "hints": 184230,
+   "gates": 11693180,
+   "levels": 362376,
+   "maxheight": 32,
+   "maxinputs": 61
+  },
+  "satisfiable": {
+   "n": 2048,
+   "inputs": 92120,
+   "hints": 20470,
+   "gates": 1891844,
+   "levels": 49132,
+   "maxheight": 32,
+   "maxinputs": 61
+  }
+ },
+ "total": 118283,
+ "accepted": 10762,
+ "bytes": 65808326,
+ "digest": "6bc75420539b47453fcff1bb5135bbe605a8a2683aaa5abf937333a5351691b4"
+}
